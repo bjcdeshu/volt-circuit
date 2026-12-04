@@ -1097,7 +1097,7 @@ describe("v1.0.0 1v1 Circuit Duel & Arena Audio Suite", () => {
     }
     assert.ok(ward.subStartHz > ward.subEndHz);
 
-    // 6. 助战佬友主动技释放音: distinct 4-pillar seal chords
+    // 6. 助战单元主动技释放音: distinct 4-pillar seal chords
     const defaultAssist = computeAssistSkillParams();
     assert.equal(defaultAssist.pillar, "guardian");
     const pillarMap = new Map<AssistPillar, ReturnType<typeof computeAssistSkillParams>>();
