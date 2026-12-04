@@ -268,10 +268,10 @@ const RARITY_RANK: Record<HoloRarity, number> = {
 };
 
 const EMOTE_SEAL_MAP: Record<string, { seal: string; variant: SealVariant }> = {
-  unplug_taunt: { seal: "拔", variant: "cinnabar" },
-  qin_shield: { seal: "护", variant: "gold" },
-  question_mark: { seal: "疑", variant: "jade" },
-  mercy_boss: { seal: "揖", variant: "ink" },
+  unplug_taunt: { seal: "U", variant: "cinnabar" },
+  qin_shield: { seal: "S", variant: "gold" },
+  question_mark: { seal: "?", variant: "jade" },
+  mercy_boss: { seal: "G", variant: "ink" },
 };
 
 const EMOJI_PURGE_RE =
@@ -279,7 +279,7 @@ const EMOJI_PURGE_RE =
 
 function cleanNoEmoji(raw: string): string {
   return raw
-    .replace(/\u2764\uFE0F?/g, "道心")
+    .replace(/\u2764\uFE0F?/g, "Core")
     .replace(EMOJI_PURGE_RE, "")
     .replace(/\s{2,}/g, " ")
     .trim();
@@ -287,7 +287,7 @@ function cleanNoEmoji(raw: string): string {
 
 function cleanMultilineNoEmoji(raw: string): string {
   return raw
-    .replace(/\u2764\uFE0F?/g, "道心")
+    .replace(/\u2764\uFE0F?/g, "Core")
     .replace(EMOJI_PURGE_RE, "")
     .replace(/[ \t]{2,}/g, " ")
     .trim();
@@ -441,7 +441,7 @@ function makeFreeSeed(pulseSeed: string): string {
 function formatHpHearts(hp: number, maxHp: number): string {
   const safeMax = Math.max(1, Math.min(24, Math.round(maxHp)));
   const safeHp = Math.max(0, Math.min(safeMax, Math.round(hp)));
-  return `${safeHp}/${safeMax} 道心`;
+  return `${safeHp}/${safeMax} Core`;
 }
 
 function mountDaoHearts(
@@ -505,33 +505,43 @@ function formatResonancePill(
     el.dataset.pillar = res.pillar;
     el.dataset.chain = res.chainThunderReady ? "ready" : "idle";
     const seal = PILLAR_SEAL_CHARS[res.pillar];
-    const parts = [`${seal}同宗×${res.count}`, `道心+${res.bonusMaxHp}`];
+    const parts = [`${seal}Match ×${res.count}`, ` · Core +${res.bonusMaxHp}`];
     if (res.roundStartShield > 0) {
-      parts.push(`开幕+${res.roundStartShield}盾`);
+      parts.push(`Open +${res.roundStartShield} Shield`);
     }
     if (res.chainThunderReady) {
-      parts.push("连携待发");
+      parts.push("Link Ready");
     }
     if (storedThunderBonus > 0) {
-      parts.push(`余电+${storedThunderBonus}`);
+      parts.push(`Carry +${storedThunderBonus}`);
     }
     el.textContent = parts.join(" · ");
-    el.title = `${BUILD_PILLAR_MAP[res.pillar].label}共鸣（${res.count}位同宗）：上限 +${res.bonusMaxHp} 道心${res.roundStartShield > 0 ? ` · 每幕开局 +${res.roundStartShield} 护盾` : ""}${res.chainThunderReady ? " · 本局首次连携额外 +1 雷" : ""}`;
+    el.title = `${BUILD_PILLAR_MAP[res.pillar].label}Resonance (${res.count} matching): max Core +${res.bonusMaxHp}${res.roundStartShield > 0 ? ` · open each round with +${res.roundStartShield} shield` : ""}${res.chainThunderReady ? " · first link adds 1 to the pool" : ""}`;
   } else {
     delete el.dataset.pillar;
     el.dataset.chain = "idle";
     el.textContent =
-      storedThunderBonus > 0 ? `混编电路 · 余电+${storedThunderBonus}` : "混编电路";
-    el.title = "集齐 2 位或以上同道统命格即可激活同宗共鸣（道心上限提升、开幕护盾或连携增幅）";
+      storedThunderBonus > 0 ? `Mixed Circuit · Carry +${storedThunderBonus}` : "Mixed Circuit";
+    el.title = "Match 2 or more Units from one pillar to unlock resonance bonuses.";
   }
 }
 
-function toVfxStampChar(ch: ClashStampChar): "克" | "压" | "僵" | "斩" {
-  if (ch === "斩") return "斩";
-  if (ch === "僵") return "僵";
-  if (ch === "稳" || ch === "克") return "克";
-  return "压";
+function toVfxStampChar(ch: ClashStampChar): "\u514b" | "\u538b" | "\u50f5" | "\u65a9" {
+  if (ch === "\u65a9") return "\u65a9";
+  if (ch === "\u50f5") return "\u50f5";
+  if (ch === "\u7a33" || ch === "\u514b") return "\u514b";
+  return "\u538b";
 }
+
+const CLASH_STAMP_LABELS: Record<ClashStampChar, string> = {
+  "\u8f70": "HIT",
+  "\u7834": "BREACH",
+  "\u7a33": "HOLD",
+  "\u65a9": "FINISH",
+  "\u514b": "COUNTER",
+  "\u538b": "PRESS",
+  "\u50f5": "TIE",
+};
 
 function previewBankVolleyThunder(
   view: PublicFighterCombatView,
@@ -578,27 +588,27 @@ function formatCircuitPullNarration(
 ): { headline: string; detail: string } {
   const actorPrefix = actorLabel ? `${actorLabel} · ` : "";
   const boltTag = pull.filterUsed
-    ? "始皇净雷"
+    ? "Filtered Bolt"
     : pull.effectiveColor === "white"
-      ? "白雷"
+      ? "White Bolt"
       : pull.rawColor === "red"
-        ? "红雷"
-        : "引雷";
+        ? "Red Bolt"
+        : "Draw";
   const triggeredSteps = pull.traces
     .filter((t) => t.triggered)
-    .map((t) => `${cleanNoEmoji(t.name)}(${cleanNoEmoji(t.summary || "触发")})`);
+    .map((t) => `${cleanNoEmoji(t.name)}(${cleanNoEmoji(t.summary || "Triggered")})`);
 
   if (pull.overloaded) {
     return {
-      headline: `${actorPrefix}第 ${pull.pullIndex} 引 [${boltTag}·过载] ▸ 满 3 灯触发 429 限流泄压！`,
+      headline: `${actorPrefix}Draw ${pull.pullIndex} [${boltTag} · 429 Overload] ▸ Third Alert Lamp lit`,
       detail:
         triggeredSteps.length > 0
-          ? `${triggeredSteps.join(" ▸ ")} ▸ 蓄能雷池清零归 0`
-          : cleanNoEmoji(pull.detail) || "满 3 盏告警灯触发 429 泄压，本幕蓄能雷池归零并结算",
+          ? `${triggeredSteps.join(" ▸ ")} ▸ Pool locked at ${pull.poolAfter}`
+          : cleanNoEmoji(pull.detail) || `429 Overload locked the pool at ${pull.poolAfter}.`,
     };
   }
 
-  const head = `${actorPrefix}第 ${pull.pullIndex} 引 [${boltTag}] ▸ 入池 +${pull.boltsIntoPool} 雷（雷池 ${pull.poolAfter}）`;
+  const head = `${actorPrefix}Draw ${pull.pullIndex} [${boltTag}] ▸ Pool +${pull.boltsIntoPool} (total ${pull.poolAfter})`;
   const det =
     triggeredSteps.length > 0
       ? triggeredSteps.join(" ▸ ")
@@ -612,25 +622,25 @@ function formatCircuitPullNarration(
 function buildLivePvpReport(view: DuelRoomViewState): string {
   const won = view.winner === "player";
   const outcomeTitle = won
-    ? "【引雷大捷 · 齐射破阵】"
-    : "【惜败半招 · 改日再战】";
-  const roomBadge = view.roomCode ? `仙台暗号 #${view.roomCode}` : "全站速配";
+    ? "WIN · Rival Core breached"
+    : "LOSS · Rematch any time";
+  const roomBadge = view.roomCode ? `Room #${view.roomCode}` : "Quick Match";
   const rivalHandle = view.rivalFighter?.username ?? "rival_lao";
   const circuitLabels = view.youFighter.wheels
     .slice(0, 4)
-    .map((w, idx) => `${idx + 1}▸【${cleanNoEmoji(w.name)} ★${w.starLevel ?? 1}】`)
+    .map((w, idx) => `${idx + 1}▸ [${cleanNoEmoji(w.name)} ★${w.starLevel ?? 1}]`)
     .join(" ");
   const shareCode = view.roomCode || "8848";
   const recentLogs = view.battleLog.slice(-3).map((l) => cleanNoEmoji(l));
 
   return [
-    `**VOLT CIRCUIT · 1v1 机房引雷过阵战报**（${roomBadge}）`,
+    `**VOLT CIRCUIT · 1v1 RUN REPORT** (${roomBadge})`,
     `${outcomeTitle}`,
-    `- 对阵：**@${view.youFighter.username}** (${formatHpHearts(view.youState.hp, view.youState.maxHp)}) vs **@${rivalHandle}** (${formatHpHearts(view.rivalState.hp, view.rivalState.maxHp)})`,
-    `- 天象：【${cleanNoEmoji(view.anomaly.title)}】｜ 第 ${view.roundNumber} 幕决出胜负`,
-    `- 我方串联电路：${circuitLabels || "单卡入阵"}`,
-    ...(recentLogs.length > 0 ? [`- 终幕战况：${recentLogs.join(" → ")}`] : []),
-    `> 不服来战？打开独立版输入仙台暗号 **#${shareCode}**（或带 \`?room=${shareCode}\`）同步引雷过阵见真章！`,
+    `- Matchup: **@${view.youFighter.username}** (${formatHpHearts(view.youState.hp, view.youState.maxHp)}) vs **@${rivalHandle}** (${formatHpHearts(view.rivalState.hp, view.rivalState.maxHp)})`,
+    `- Anomaly: [${cleanNoEmoji(view.anomaly.title)}] · Decided in round ${view.roundNumber}`,
+    `- My circuit: ${circuitLabels || "Solo Core"}`,
+    ...(recentLogs.length > 0 ? [`- Final round: ${recentLogs.join(" → ")}`] : []),
+    `> Rematch? Enter room code **#${shareCode}** in Circuit Arena (or use \`?room=${shareCode}\`) to join!`,
   ].join("\n");
 }
 
@@ -867,7 +877,7 @@ async function boot(): Promise<void> {
   const globalToastEl = mustEl<HTMLElement>("#global-toast");
 
   // Mount bespoke silicon-lithography & cinnabar seal SVGs
-  brandSealMount.replaceChildren(createCinnabarSealSvg("仙", "cinnabar"));
+  brandSealMount.replaceChildren(createCinnabarSealSvg("P", "cinnabar"));
   navIconPvp.replaceChildren(createUiIconSvg("sword", 14));
   navIconAlbum.replaceChildren(createUiIconSvg("scroll", 14));
   navIconRank.replaceChildren(createUiIconSvg("crown", 14));
@@ -926,7 +936,7 @@ async function boot(): Promise<void> {
     muteIcon.replaceChildren(
       createUiIconSvg(muted ? "volume_off" : "volume_on", 14)
     );
-    muteLabel.textContent = muted ? "音律静音" : "音律开启";
+    muteLabel.textContent = muted ? "Sound muted" : "Sound on";
   }
 
   // -------------------------------------------------------------------------
@@ -968,8 +978,8 @@ async function boot(): Promise<void> {
   let currentUser: UserProfile = {
     id: "boot-guest",
     username: "vibe_crafter",
-    name: "Lv.2 活跃水友",
-    initials: "水",
+    name: "Lv.2 Circuit Regular",
+    initials: "CR",
     trustLevel: 2,
     avatarUrl: null,
     isGuest: false,
@@ -1008,13 +1018,13 @@ async function boot(): Promise<void> {
   let squadInspectContext: SquadInspectContext = "pve";
   let runState: RunState | null = null;
   let currentEndgameRank: number | undefined = undefined;
-  let currentJoyTargetWheelName = "本命真身灵牌";
+  let currentJoyTargetWheelName = "Signature Core";
 
   // Scene 2: 3D Pack & Slow-Peel runtime state
   let pack3dCtrl: Pack3DController | null = null;
   let packContext: PackContextMode = "starter";
   let packVariantIdx = 0;
-  let packBaseTitle = "结缘新手玄匣包";
+  let packBaseTitle = "Starter Casket";
   let currentPackCards: WheelDef[] = [];
   let currentPackHighestRarity: HoloRarity = "rare";
   let packBurstDone = false;
@@ -1105,17 +1115,17 @@ async function boot(): Promise<void> {
     viewportSimBtn.dataset.simActive = String(mode !== "full");
     viewportSimIcon.replaceChildren(createUiIconSvg("viewport", 14));
     if (mode === "embed") {
-      viewportSimLabel.textContent = "帖内嵌视口";
+      viewportSimLabel.textContent = "Compact View";
       simForumBezelText.textContent =
-        "VOLT CIRCUIT · Compact Viewport Preview 880×720 · 右上角玄匣可一键全屏";
+        "VOLT CIRCUIT · Compact View 880×720 · Fullscreen at top right";
       simForumBezel.hidden = Boolean(bridgeRef?.isSandbox);
     } else if (mode === "mobile") {
-      viewportSimLabel.textContent = "窄屏视口";
+      viewportSimLabel.textContent = "Mobile View";
       simForumBezelText.textContent =
-        "VOLT CIRCUIT · Mobile Viewport Preview 390×740 · 右上角玄匣可一键全屏";
+        "VOLT CIRCUIT · Mobile View 390×740 · Fullscreen at top right";
       simForumBezel.hidden = Boolean(bridgeRef?.isSandbox);
     } else {
-      viewportSimLabel.textContent = "满屏视口";
+      viewportSimLabel.textContent = "Full View";
       simForumBezel.hidden = true;
     }
 
@@ -1143,8 +1153,8 @@ async function boot(): Promise<void> {
     fullscreenBtn.setAttribute("aria-pressed", String(active));
     fullscreenIcon.replaceChildren(createUiIconSvg("fullscreen", 14));
     fullscreenBtn.title = active
-      ? "退出全屏模式 (Shift+F)"
-      : "一键全屏沉浸模式 (Shift+F)";
+      ? "Exit Fullscreen (Shift+F)"
+      : "Enter Fullscreen (Shift+F)";
   }
 
   async function handleToggleFullscreen(): Promise<void> {
@@ -1374,8 +1384,8 @@ async function boot(): Promise<void> {
     const claimed = Boolean(dailyPackClaimedMap[dailyBonusClaimKey()]);
     dailyPackDot.hidden = claimed;
     claimDailyPackBtn.textContent = claimed
-      ? "再启一匣赐福灵牌"
-      : "开启今日赐福灵匣";
+      ? "Open Another Pack"
+      : "Open Daily Pack";
   }
 
   // -------------------------------------------------------------------------
@@ -1386,9 +1396,9 @@ async function boot(): Promise<void> {
     pvpNetBadge.dataset.netLive = String(online);
     pvpNetBadge.textContent = online
       ? remoteCommunityTotal > 0
-        ? `全站联机 · ${remoteCommunityTotal} 尊真身在池`
-        : "实时联机在线"
-      : "本地守擂模式";
+        ? `Live Pool · ${remoteCommunityTotal} Signature Cores`
+        : "Live Relay"
+      : "Local Scrimmage";
   }
 
   net.onStatusChange(() => {
@@ -1405,7 +1415,7 @@ async function boot(): Promise<void> {
         username: card.username,
         trustLevel: card.trustLevel,
         avatarSeed: card.avatarSeed,
-        actionText: `的真身灵牌【${cleanNoEmoji(card.displayName)}】已入驻全站卡池`,
+        actionText: ` joined the live pool with [${cleanNoEmoji(card.displayName)}].`,
         rarity: card.rarity,
       }));
     liveFeedItems = [...remoteItems, ...baseFeed];
@@ -1415,7 +1425,7 @@ async function boot(): Promise<void> {
 
   function renderCurrentTickerItem(): void {
     if (liveFeedItems.length === 0) {
-      plazaTickerText.textContent = "仙友名录广场在线";
+      plazaTickerText.textContent = "Pilot Roster Online";
       return;
     }
     const item = liveFeedItems[liveFeedCursor % liveFeedItems.length]!;
@@ -1431,27 +1441,27 @@ async function boot(): Promise<void> {
     const mine = lb.find(
       (entry) => entry.isPlayer || entry.username === currentUser.username
     );
-    rankPillLabel.textContent = mine ? `#${mine.rank}` : "金榜";
+    rankPillLabel.textContent = mine ? `#${mine.rank}` : "RANK";
   }
 
   function syncTopBar(overrideRep?: number): void {
     if (activeScene === "pvp" && !pvpDuelStage.hidden) {
       if (liveConn && liveView) {
         topStageBadge.textContent = liveView.roomCode
-          ? `对撞 #${liveView.roomCode}`
-          : "全站速配对撞";
+          ? `Match #${liveView.roomCode}`
+          : "Quick Match";
         mountDaoHearts(topHeroHearts, liveView.youState.hp, liveView.youState.maxHp, {
           compact: true,
         });
         const fellowCnt = Math.max(0, liveView.youState.slots.length - 1);
-        topSquadPill.textContent = `1本命 · ${fellowCnt}道友`;
-        topRepPill.textContent = `第 ${liveView.roundNumber} / ${liveView.maxRounds} 幕`;
+        topSquadPill.textContent = `1 Signature Core · ${fellowCnt} Units`;
+        topRepPill.textContent = `Round ${liveView.roundNumber} / ${liveView.maxRounds}`;
         return;
       }
       if (pvpState) {
         topStageBadge.textContent = pvpState.roomCode
-          ? `对撞 #${pvpState.roomCode}`
-          : "演武对撞";
+          ? `Match #${pvpState.roomCode}`
+          : "Ghost Scrimmage";
         mountDaoHearts(
           topHeroHearts,
           pvpState.duel.seatA.hp,
@@ -1459,8 +1469,8 @@ async function boot(): Promise<void> {
           { compact: true }
         );
         const fellowCnt = Math.max(0, pvpState.duel.seatA.slots.length - 1);
-        topSquadPill.textContent = `1本命 · ${fellowCnt}道友`;
-        topRepPill.textContent = `第 ${pvpState.duel.roundNumber} / ${pvpState.duel.maxRounds} 幕`;
+        topSquadPill.textContent = `1 Signature Core · ${fellowCnt} Units`;
+        topRepPill.textContent = `Round ${pvpState.duel.roundNumber} / ${pvpState.duel.maxRounds}`;
         return;
       }
     }
@@ -1471,17 +1481,17 @@ async function boot(): Promise<void> {
         ? previewCard.archetypeId
         : "arch_3am_warlord";
       const maxHp = ARCHETYPE_DEFS[archId].maxHp;
-      topStageBadge.textContent = "Lv.0 → Lv.1 · 初试锋芒";
+      topStageBadge.textContent = "Lv.0 → Lv.1 · Boot Run";
       mountDaoHearts(topHeroHearts, maxHp, maxHp, { compact: true });
-      topSquadPill.textContent = "1本命 · 0道友";
-      topRepPill.textContent = "声望 0";
+      topSquadPill.textContent = "1 Signature Core · 0 Units";
+      topRepPill.textContent = "Score 0";
       return;
     }
 
     if (runState.phase === "victory") {
-      topStageBadge.textContent = "T4 终阶超频";
+      topStageBadge.textContent = "T4 Overclock";
     } else if (runState.stage >= 4) {
-      topStageBadge.textContent = cleanNoEmoji(`无尽 · ${getStageName(runState.stage)}`);
+      topStageBadge.textContent = cleanNoEmoji(`Endless · ${getStageName(runState.stage)}`);
     } else {
       topStageBadge.textContent = cleanNoEmoji(getStageName(runState.stage));
     }
@@ -1502,11 +1512,11 @@ async function boot(): Promise<void> {
     const totalSquad = runState.wheels.length;
     topSquadPill.textContent =
       totalSquad > 0
-        ? `1本命 · ${Math.max(0, totalSquad - 1)}道友`
-        : "待结缘";
+        ? `1 Signature Core · ${Math.max(0, totalSquad - 1)} Units`
+        : "Open Slot";
 
     const shownRep = overrideRep ?? runState.reputation;
-    topRepPill.textContent = `声望 ${shownRep.toLocaleString()}`;
+    topRepPill.textContent = `Score ${shownRep.toLocaleString()}`;
   }
 
   async function syncMyCardAndSquad(opts?: {
@@ -1524,7 +1534,7 @@ async function boot(): Promise<void> {
     remoteCommunityTotal = res.totalRegistered;
     syncNetStatusUi();
     if (opts?.toastOnFirstOnline) {
-      showGlobalToast("真身灵牌已同步全站卡池 · 其他道友拆匣可抽到你");
+      showGlobalToast("Signature Core synced. Other pilots can draw it from the live pool.");
     }
   }
 
@@ -1625,7 +1635,7 @@ async function boot(): Promise<void> {
     refs.clashStage.dataset.hitstop = "false";
     delete refs.dropZone.dataset.dragActive;
     refs.dropZone.classList.remove("is-drag-over");
-    refs.arenaVsStamp.textContent = "引雷";
+    refs.arenaVsStamp.textContent = "Draw";
     refs.cutinBanner.hidden = true;
   }
 
@@ -1721,7 +1731,7 @@ async function boot(): Promise<void> {
           MEME_CLOSERS.length
         : (baseDefault.closerIdx ?? 0);
     const displayName = studioUseArchTitle
-      ? arch.title.slice(0, 10)
+      ? arch.title
       : cleanUserCardNickname(arch.title);
 
     return {
@@ -1752,8 +1762,8 @@ async function boot(): Promise<void> {
     const pillarInfo = BUILD_PILLAR_MAP[arch.pillar];
 
     onboardingKicker.textContent = currentUser.isGuest
-      ? `访客本命真身【${arch.title}】（${arch.maxHp}道心 · ${PILLAR_SEAL_CHARS[arch.pillar]}系${cleanNoEmoji(pillarInfo.shortLabel)}）`
-      : `@${currentUser.username} · 命格【${arch.title}】（${arch.maxHp}道心 · ${PILLAR_SEAL_CHARS[arch.pillar]}系${cleanNoEmoji(pillarInfo.shortLabel)}）`;
+      ? `Guest Signature Core · ${arch.title} · ${arch.maxHp} Core · ${pillarInfo.shortLabel}`
+      : `@${currentUser.username} · ${arch.title} · ${arch.maxHp} Core · ${pillarInfo.shortLabel}`;
 
     flushCleanups(onboardingTiltCleanups);
     const previewWheel = trueCardToWheel(draftTrueCardPreview);
@@ -1789,8 +1799,8 @@ async function boot(): Promise<void> {
     const closerIdx = draftTrueCardPreview.closerIdx ?? 0;
 
     studioNameToggleBtn.textContent = studioUseArchTitle
-      ? "冠名：命格"
-      : "冠名：昵称";
+      ? "Name: Archetype"
+      : "Name: Callsign";
     studioNameToggleBtn.classList.toggle("is-arch-title", studioUseArchTitle);
 
     studioTabArchBtn.classList.toggle("is-active", studioTab === "arch");
@@ -1835,7 +1845,7 @@ async function boot(): Promise<void> {
       btn.className = `studio-arch-btn${isSel ? " is-selected" : ""}`;
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", String(isSel));
-      btn.title = `${arch.title} (${arch.maxHp}道心) — 电路特性【${arch.heroSkillName}】：${cleanNoEmoji(arch.shortSkill)} ｜ ★2 蜕变：${cleanNoEmoji(arch.star2Short)}`;
+      btn.title = `${arch.title} (${arch.maxHp} Core) · Circuit: [${arch.heroSkillName}]: ${cleanNoEmoji(arch.shortSkill)} · ★2: ${cleanNoEmoji(arch.star2Short)}`;
 
       const head = document.createElement("div");
       head.className = "studio-arch-btn__top";
@@ -1875,13 +1885,13 @@ async function boot(): Promise<void> {
 
     const selectedArch = ARCHETYPE_DEFS[curArchId];
     const pillarLabel = BUILD_PILLAR_MAP[selectedArch.pillar].label;
-    studioArchHeroLine.textContent = `本命命格 (${selectedArch.maxHp}道心 · ${PILLAR_SEAL_CHARS[selectedArch.pillar]}系${cleanNoEmoji(pillarLabel)})：★3 满星晋升额外 +2 道心`;
-    studioArchAssistLine.textContent = `电路特性【${cleanNoEmoji(selectedArch.heroSkillName)}】：${cleanNoEmoji(selectedArch.shortSkill)}`;
-    studioArchCardLine.textContent = `★2 蜕变强化：${cleanNoEmoji(selectedArch.star2Short)} ｜ ★3 质变：${cleanNoEmoji(selectedArch.star3Short)}`;
+    studioArchHeroLine.textContent = `Signature Core · ${selectedArch.maxHp} Core · ${pillarLabel} · ★3: +2 max Core`;
+    studioArchAssistLine.textContent = `Circuit: [${cleanNoEmoji(selectedArch.heroSkillName)}]: ${cleanNoEmoji(selectedArch.shortSkill)}`;
+    studioArchCardLine.textContent = `★2: ${cleanNoEmoji(selectedArch.star2Short)} · ★3: ${cleanNoEmoji(selectedArch.star3Short)}`;
 
-    memeOpenerText.textContent = `上半句 (${openerIdx + 1}/${MEME_OPENERS.length})：${cleanNoEmoji(MEME_OPENERS[openerIdx] ?? "")}`;
-    memeCloserText.textContent = `下半句 (${closerIdx + 1}/${MEME_CLOSERS.length})：${cleanNoEmoji(MEME_CLOSERS[closerIdx] ?? "")}`;
-    memeComposedPreview.textContent = `「${cleanNoEmoji(draftTrueCardPreview.quote)}」`;
+    memeOpenerText.textContent = `Quote start (${openerIdx + 1}/${MEME_OPENERS.length}): ${cleanNoEmoji(MEME_OPENERS[openerIdx] ?? "")}`;
+    memeCloserText.textContent = `Quote end (${closerIdx + 1}/${MEME_CLOSERS.length}): ${cleanNoEmoji(MEME_CLOSERS[closerIdx] ?? "")}`;
+    memeComposedPreview.textContent = `“${cleanNoEmoji(draftTrueCardPreview.quote)}”`;
 
     studioAccessoryGrid.replaceChildren();
     for (const acc of PERSONA_ACCESSORIES) {
@@ -1941,8 +1951,8 @@ async function boot(): Promise<void> {
     sceneOnboarding.classList.toggle("is-studio-open", open);
     togglePersonaStudioBtn.setAttribute("aria-expanded", String(open));
     togglePersonaStudioBtn.textContent = open
-      ? "收起定制仙坊"
-      : "定制十六命格与法相";
+      ? "Hide Core Studio"
+      : "Customize Signature Core";
     if (open) {
       renderStudioPanel();
     }
@@ -2043,7 +2053,7 @@ async function boot(): Promise<void> {
         ? ARCHETYPE_DEFS[existing.archetypeId]
         : null;
       studioUseArchTitle = Boolean(
-        existingArch && existing.displayName === existingArch.title.slice(0, 10)
+        existingArch && existing.displayName === existingArch.title
       );
       draftTrueCardPreview = normalizeTrueCardForStudio(existing);
       studioPillar = draftTrueCardPreview.pillar ?? "berserk";
@@ -2106,7 +2116,7 @@ async function boot(): Promise<void> {
   }
 
   function syncPackVariantLabel(): void {
-    packVariantLabel.textContent = `择匣 ${packVariantIdx + 1} / 3`;
+    packVariantLabel.textContent = `Casket ${packVariantIdx + 1} / 3`;
   }
 
   function ensureCommunityCardInPack(
@@ -2192,33 +2202,33 @@ async function boot(): Promise<void> {
       : rawWeatherTitle;
 
     let visualTier: PackVisualTier = "starter";
-    let packSubtitle = "内含 3 尊 星海牌手全息灵牌";
+    let packSubtitle = "3 Holo Unit Cards";
 
     if (mode === "starter") {
       starterPackNonce += 1;
       visualTier = "starter";
-      packBaseTitle = "结缘初入玄匣包";
-      packStageKicker.textContent = "新局启程 · 360° 把玩选匣并右划金线启封";
+      packBaseTitle = "Starter Casket";
+      packStageKicker.textContent = "Rotate the casket. Swipe right on the gold seam to rip.";
     } else if (mode === "breakthrough" && runState) {
       visualTier =
         runState.stage >= 3 ? "lv3" : runState.stage === 2 ? "lv2" : "lv1";
       const nextStageLabel = cleanNoEmoji(getStageName(runState.stage + 1));
-      packStageKicker.textContent = `破阵过关【${cleanNoEmoji(getStageName(runState.stage))}】→ 备战【${nextStageLabel}】`;
+      packStageKicker.textContent = `Cleared [${cleanNoEmoji(getStageName(runState.stage))}] → Next [${nextStageLabel}]`;
       packBaseTitle =
         runState.stage >= 4
-          ? "无尽天劫黑金包"
+          ? "Endless Overclock Pack"
           : visualTier === "lv3"
-            ? "Lv.3 镇宗黑金包"
+            ? "Lv.3 Black Gold Pack"
             : visualTier === "lv2"
-              ? "Lv.2 紫霄星芒包"
-              : "Lv.1 玄铁补给包";
-      packSubtitle = "同命格结义晋升 ★2 / ★3 · 齐聚同宗激发道心共鸣";
+              ? "Lv.2 Starline Pack"
+              : "Lv.1 Iron Supply Pack";
+      packSubtitle = "Match archetypes for ★2/★3. Match pillars for resonance.";
     } else {
       dailyPackNonce += 1;
       visualTier = "daily";
-      packBaseTitle = "今日墨金加赠包";
-      packStageKicker.textContent = "今日仙缘福利 · 免费全息珍藏加赠包";
-      packSubtitle = "3 尊高罕全息灵牌拆封即入你的全站名录";
+      packBaseTitle = "Daily Black Gold Pack";
+      packStageKicker.textContent = "Daily drop · Free holo pack";
+      packSubtitle = "3 high-rarity holos go straight to your roster.";
     }
 
     currentPackCards = rollCardsForCurrentVariant(mode, packVariantIdx);
@@ -2273,7 +2283,7 @@ async function boot(): Promise<void> {
       currentPackHighestRarity = pickHighestRarity(currentPackCards);
     }
 
-    const suffix = ["甲号封口", "乙号封口", "丙号封口"][packVariantIdx] ?? "";
+    const suffix = ["Seal A", "Seal B", "Seal C"][packVariantIdx] ?? "";
     pack3dCtrl?.setPackVariant(packVariantIdx, `${packBaseTitle} · ${suffix}`);
     audio.playPackSpin(0.62);
   }
@@ -2331,24 +2341,24 @@ async function boot(): Promise<void> {
     }
 
     let spotlightKind: "rare" | "phantom" | "legendary" | "merge" = "rare";
-    let badgeText = "稀有道友现世";
+    let badgeText = "RARE UNIT";
     if (mergeInfo) {
       spotlightKind = "merge";
       badgeText = mergeInfo.isSwornMerge
-        ? `同命格结义 → 晋升 ★${mergeInfo.nextStar}`
-        : `同名共鸣 → 晋升 ★${mergeInfo.nextStar}`;
+        ? `Archetype Match → ★${mergeInfo.nextStar}`
+        : `Name Match → ★${mergeInfo.nextStar}`;
     } else if (card.rarity === "legendary") {
       spotlightKind = "legendary";
-      badgeText = "镇站传说出世";
+      badgeText = "LEGENDARY UNIT";
     } else if (card.rarity === "phantom") {
       spotlightKind = "phantom";
-      badgeText = "道友真身降临";
+      badgeText = "UNIT REVEAL";
     }
 
     heroPullBanner.dataset.spotlight = spotlightKind;
     heroPullBanner.dataset.rarity = card.rarity;
     heroPullBadge.textContent = badgeText;
-    heroPullName.textContent = `【${cleanNoEmoji(card.name)}】`;
+    heroPullName.textContent = ` [${cleanNoEmoji(card.name)}]`;
     heroPullBanner.hidden = false;
 
     playSpringPop(
@@ -2407,11 +2417,11 @@ async function boot(): Promise<void> {
 
     packPeelKicker.textContent =
       remaining.length > 1
-        ? `慢搓顶牌窥探下张罕贵灵光 · 或轻点揭开 (${peelStepIdx + 1} / ${currentPackCards.length})`
-        : `压轴灵牌已现世 · 轻点展开三卡扇面 (${currentPackCards.length} / ${currentPackCards.length})`;
+        ? `Peel the top card to peek, or tap to reveal (${peelStepIdx + 1} / ${currentPackCards.length})`
+        : `Final card revealed. Tap to fan out (${currentPackCards.length} / ${currentPackCards.length})`;
 
     peelNextCardBtn.textContent =
-      remaining.length > 1 ? "揭开此牌" : "展开选牌扇面";
+      remaining.length > 1 ? "Reveal Card" : "Fan Out Cards";
 
     let topLayerEl: HTMLElement | null = null;
     let topHoloEl: HTMLElement | null = null;
@@ -2541,7 +2551,7 @@ async function boot(): Promise<void> {
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", String(idx === selectedReplaceSlot));
       const starMark = (w.starLevel ?? 1) > 1 ? `★${w.starLevel}` : "";
-      const rolePrefix = idx === 0 ? "本命" : `道友${idx}`;
+      const rolePrefix = idx === 0 ? "Signature Core" : `Unit${idx}`;
       btn.textContent = `${rolePrefix} · ${cleanNoEmoji(w.name)}${starMark}`;
       btn.addEventListener("click", () => {
         audio.playMicroSwitch();
@@ -2571,20 +2581,20 @@ async function boot(): Promise<void> {
         }
       }
       packPickPrompt.textContent =
-        "三尊全息灵牌已收入名录（点选牌面可开启 3D 巨幅鉴赏）";
+        "Added 3 holos to the roster. Tap a card for 3D inspection.";
       packReplaceBar.hidden = true;
       skipDraftTeaBtn.hidden = true;
       finishDailyPackBtn.hidden = false;
     } else if (packContext === "breakthrough") {
       packPickPrompt.textContent =
-        "择 1 尊道友编入串联电路 · 同命格结义晋升 ★2/★3（数字键 1 / 2 / 3 速选）";
+        "Pick a Unit. Match archetypes for ★2/★3. Press 1–3 to choose.";
       selectedReplaceSlot = runState && runState.wheels.length > 1 ? 1 : 0;
       renderReplaceSlotPills();
       skipDraftTeaBtn.hidden = false;
       finishDailyPackBtn.hidden = true;
     } else {
       packPickPrompt.textContent =
-        "择 1 尊道友领衔结缘 · 自动补齐 1▸2▸3 三槽串联电路（数字键 1 / 2 / 3 速选）";
+        "Pick a lead Unit to fill three slots. Press 1–3 to choose.";
       packReplaceBar.hidden = true;
       skipDraftTeaBtn.hidden = true;
       finishDailyPackBtn.hidden = true;
@@ -2607,14 +2617,14 @@ async function boot(): Promise<void> {
           ? "merge-star-badge is-sworn-merge"
           : "merge-star-badge";
         mergeBadge.textContent = mergeInfo.isSwornMerge
-          ? `同命格结义 → ★${mergeInfo.nextStar}`
-          : `共鸣升星 ★${mergeInfo.nextStar}`;
+          ? `Archetype Match → ★${mergeInfo.nextStar}`
+          : `Resonance → ★${mergeInfo.nextStar}`;
         slot.appendChild(mergeBadge);
       }
 
       slot.setAttribute(
         "aria-label",
-        `第 ${idx + 1} 张全息灵牌：${RARITY_BADGE_TEXT[card.rarity]} ${cleanNoEmoji(card.name)}${mergeInfo ? ` 可升星至${mergeInfo.nextStar}星` : ""}`
+        `Card ${idx + 1}: ${RARITY_BADGE_TEXT[card.rarity]} ${cleanNoEmoji(card.name)}${mergeInfo ? ` can reach ★${mergeInfo.nextStar}` : ""}`
       );
 
       const flipper = document.createElement("div");
@@ -2784,9 +2794,9 @@ async function boot(): Promise<void> {
       enterPlayTableScene(
         isStarterMerge
           ? mergeInfo?.isSwornMerge
-            ? `同命格结义 · 本命直升 ★2 · 1▸2▸3 三槽电路成阵`
-            : `本命共鸣 ·【${cleanNoEmoji(myWheel.name)}】直升 ★2 · 三槽电路成阵`
-          : `道友 @${picked.fellow?.username ?? cleanNoEmoji(picked.name)} 入列 · 1▸2▸3 三槽串联电路启程`,
+            ? `Archetype match · Signature Core at ★2 · Three slots wired`
+            : `Core resonance · [${cleanNoEmoji(myWheel.name)}] reaches ★2 · Three slots wired`
+          : `Unit @${picked.fellow?.username ?? cleanNoEmoji(picked.name)} joined · Three slots wired`,
         true
       );
       return;
@@ -2812,13 +2822,13 @@ async function boot(): Promise<void> {
         audio.playStarUpgrade(mergeInfo.nextStar);
         enterPlayTableScene(
           mergeInfo.isSwornMerge
-            ? `同命格结义 ·【${cleanNoEmoji(targetBeforeMerge?.name ?? picked.name)}】携 @${picked.fellow?.username ?? cleanNoEmoji(picked.name)} 晋升 ★${mergeInfo.nextStar}`
-            : `同名融合 ·【${cleanNoEmoji(picked.name)}】晋升 ★${mergeInfo.nextStar} 金边命格`,
+            ? `Archetype match · [${cleanNoEmoji(targetBeforeMerge?.name ?? picked.name)}] links with @${picked.fellow?.username ?? cleanNoEmoji(picked.name)} and reaches ★${mergeInfo.nextStar}`
+            : `Name match · [${cleanNoEmoji(picked.name)}] reaches ★${mergeInfo.nextStar}`,
           true
         );
       } else {
         audio.playMicroSwitch();
-        enterPlayTableScene(`新道友【${cleanNoEmoji(picked.name)}】入阵同行`, true);
+        enterPlayTableScene(`New Unit [${cleanNoEmoji(picked.name)}] wired in`, true);
       }
     }
   }
@@ -2836,7 +2846,7 @@ async function boot(): Promise<void> {
       getActiveCardPool(),
       getActiveWheelPool()
     );
-    enterPlayTableScene("静心调谐 · 道心圆满回满，额外获赠 +180 声望", true);
+    enterPlayTableScene("Capacitor tuned · Core restored · +180 Score", true);
   }
 
   // -------------------------------------------------------------------------
@@ -2886,15 +2896,15 @@ async function boot(): Promise<void> {
     podEl.dataset.status = view.roundStatus;
     statusTagEl.dataset.status = view.roundStatus;
     if (view.roundStatus === "banked") {
-      statusTagEl.textContent = "已收功锁池";
+      statusTagEl.textContent = "Banked";
     } else if (view.roundStatus === "overloaded") {
-      statusTagEl.textContent = "429 泄压";
+      statusTagEl.textContent = "429 Overload";
     } else if (view.filterArmed) {
-      statusTagEl.textContent = "滤波待发";
+      statusTagEl.textContent = "Filter Ready";
     } else if (view.lamps >= 2) {
-      statusTagEl.textContent = "2灯高危";
+      statusTagEl.textContent = "2 Lamps · Risk";
     } else {
-      statusTagEl.textContent = "引雷蓄势";
+      statusTagEl.textContent = "Draw Ready";
     }
 
     poolValEl.textContent = String(view.thunderPool);
@@ -2912,10 +2922,10 @@ async function boot(): Promise<void> {
     });
     lampLabelEl.textContent =
       view.roundStatus === "overloaded"
-        ? "429 泄压!"
+        ? "429 Overload"
         : isDanger
-          ? "告警 2/3!"
-          : `告警 ${clampedLamps}/3`;
+          ? "Alert 2/3!"
+          : `Alert ${clampedLamps}/3`;
   }
 
   function appendSlotCircuitBadges(
@@ -2936,7 +2946,7 @@ async function boot(): Promise<void> {
       capBadge.className = "capacitor-badge";
       capBadge.dataset.charged = String(slot.capacitorCharge > 0);
       capBadge.setAttribute("aria-hidden", "true");
-      capBadge.textContent = `电容 ${slot.capacitorCharge}/3`;
+      capBadge.textContent = `Charge ${slot.capacitorCharge}/3`;
       wrapEl.appendChild(capBadge);
     }
   }
@@ -3014,12 +3024,12 @@ async function boot(): Promise<void> {
     refs.rivalLockBadge.dataset.locked = String(rivalStopped);
     refs.rivalLockBadge.textContent =
       vm.rivalView.roundStatus === "banked"
-        ? "已收功锁池"
+        ? "Banked"
         : vm.rivalView.roundStatus === "overloaded"
-          ? "429 泄压"
+          ? "429 Overload"
           : vm.rivalView.lamps >= 2
-            ? "2灯高危蓄势"
-            : "引雷蓄势";
+            ? "2 Lamps · Risk"
+            : "Draw Ready";
 
     refs.rivalRail.replaceChildren();
     const rivalSlotCount = vm.rivalView.slots.length;
@@ -3029,7 +3039,7 @@ async function boot(): Promise<void> {
         const empty = document.createElement("div");
         empty.className = "clash-rail-slot clash-rail-slot--empty";
         empty.setAttribute("role", "listitem");
-        empty.title = `敌方电路槽位 ${i + 1} · 空置`;
+        empty.title = `Rival slot ${i + 1} · Empty`;
         refs.rivalRail.appendChild(empty);
         continue;
       }
@@ -3041,7 +3051,7 @@ async function boot(): Promise<void> {
       wrap.dataset.hero = String(slot.isHero);
       wrap.dataset.resting = "false";
       wrap.dataset.committed = "false";
-      wrap.title = `敌方第 ${i + 1} 槽 @${slot.handle} ·【${cleanNoEmoji(slot.name)} ★${slot.starLevel}】(${PILLAR_SEAL_CHARS[slot.pillar]}系 · ${cleanNoEmoji(slot.skillName)})：${cleanNoEmoji(slot.shortSkill)}（点击开启 3D 鉴赏）`;
+      wrap.title = `Rival slot ${i + 1} @${slot.handle} · ${cleanNoEmoji(slot.name)} ★${slot.starLevel} · ${BUILD_PILLAR_MAP[slot.pillar].label} · ${cleanNoEmoji(slot.shortSkill)} (inspect in 3D)`;
 
       const cardEl = renderClashSlotCard(slot, railTiltBucket, {
         size: "enemy",
@@ -3066,13 +3076,13 @@ async function boot(): Promise<void> {
     // 2. Band 2 — 3-Bay Reactor Pods & Interactive Thunder Cloud Core
     refs.roundBadge.textContent =
       vm.phase === "finished"
-        ? `第 ${vm.roundNumber} 幕 · 胜负已分`
-        : `第 ${vm.roundNumber} / ${vm.maxRounds} 幕`;
+        ? `Round ${vm.roundNumber} · Match Ended`
+        : `Round ${vm.roundNumber} / ${vm.maxRounds}`;
 
     refs.anomalyPill.dataset.anomaly =
       vm.anomaly.id === "clear_rack" ? "normal" : vm.anomaly.id;
-    refs.anomalyPill.textContent = `天象 · ${cleanNoEmoji(vm.anomaly.title)}`;
-    refs.anomalyPill.title = `${cleanNoEmoji(vm.anomaly.title)}（${cleanNoEmoji(vm.anomaly.shortLabel)}）：${cleanNoEmoji(vm.anomaly.desc)}`;
+    refs.anomalyPill.textContent = `Anomaly · ${cleanNoEmoji(vm.anomaly.title)}`;
+    refs.anomalyPill.title = `${cleanNoEmoji(vm.anomaly.title)} (${cleanNoEmoji(vm.anomaly.shortLabel)}): ${cleanNoEmoji(vm.anomaly.desc)}`;
 
     refs.stakePill.dataset.allin = vm.playerView.filterArmed ? "2" : "1";
     refs.stakePill.dataset.hot = String(
@@ -3080,9 +3090,9 @@ async function boot(): Promise<void> {
     );
     refs.stakePill.textContent =
       vm.bankBonusThunder > 0
-        ? `收功加成 · +${vm.bankBonusThunder} 雷`
-        : `抽空劫云 · +${CLOUD_EXHAUST_BONUS} 雷`;
-    refs.stakePill.title = `本幕主动收功额外 +${vm.bankBonusThunder} 雷 · 抽空全部劫云额外 +${CLOUD_EXHAUST_BONUS} 雷`;
+        ? `Bank Bonus · +${vm.bankBonusThunder}`
+        : `Empty Cloud · +${CLOUD_EXHAUST_BONUS}`;
+    refs.stakePill.title = `Bank adds ${vm.bankBonusThunder} to the pool · Emptying the cloud adds ${CLOUD_EXHAUST_BONUS}`;
 
     if (!vm.isBusy) {
       renderReactorPod({
@@ -3125,20 +3135,20 @@ async function boot(): Promise<void> {
       refs.cloudSafePct.dataset.risk = riskLevel;
       refs.cloudSafePct.textContent =
         vm.playerView.filterArmed && totalLeft > 0
-          ? "滤波净雷 100%"
+          ? "Phase Filter · 100%"
           : totalLeft > 0
-            ? `安全率 ${effectiveSafePct}%`
-            : "劫云已空";
+            ? `Safe ${effectiveSafePct}%`
+            : "Cloud Empty";
 
-      refs.arenaVsMult.textContent = `余${totalLeft}道`;
+      refs.arenaVsMult.textContent = `${totalLeft} Left`;
       refs.arenaVsStamp.textContent =
         vm.playerView.roundStatus === "banked"
-          ? "锁池"
+          ? "Banked"
           : vm.playerView.roundStatus === "overloaded"
-            ? "泄压"
+            ? "Overload"
             : vm.playerView.filterArmed
-              ? "净雷"
-              : "引雷";
+              ? "Filter"
+              : "Draw";
 
       refs.cloudWhite.textContent = `×${whiteLeft}`;
       refs.cloudRed.textContent = `×${redLeft}`;
@@ -3162,13 +3172,13 @@ async function boot(): Promise<void> {
       refs.arenaVsCore.setAttribute("aria-disabled", String(!canDraw));
       refs.cloudBonusHint.textContent = canDraw
         ? vm.playerView.lamps >= 2 && !vm.playerView.filterArmed
-          ? "2灯高危 · 慎引 [Space]"
-          : "点此引雷 [Space]"
+          ? "2 Lamps · Risk [Space]"
+          : "Draw [Space]"
         : vm.playerView.roundStatus === "banked"
-          ? "已锁池候齐射"
+          ? "Banked · Await Volley"
           : vm.playerView.roundStatus === "overloaded"
-            ? "429 限流泄压"
-            : "请收功结算 [S]";
+            ? "429 Overload"
+            : "Bank [S]";
     }
 
     const cleanBanner = cleanNoEmoji(vm.bannerTitle);
@@ -3188,7 +3198,7 @@ async function boot(): Promise<void> {
       vm.playerView.resonance,
       vm.playerView.nextWinThunderBonus
     );
-    refs.squadBtn.textContent = vm.canReorder ? "调序" : "电路";
+    refs.squadBtn.textContent = vm.canReorder ? "Reorder" : "Circuit";
 
     // Button 1: Draw Bolt
     refs.drawBtn.disabled = !canDraw;
@@ -3196,18 +3206,18 @@ async function boot(): Promise<void> {
       canDraw && vm.playerView.lamps >= 2 && !vm.playerView.filterArmed
     );
     refs.drawMain.textContent = vm.playerView.filterArmed
-      ? "引净白雷"
+      ? "Draw Filtered"
       : vm.playerView.lamps >= 2 && canDraw
-        ? "搏命引雷!"
-        : "引雷过阵";
+        ? "Risk a Draw"
+        : "Draw Surge";
     refs.drawSub.textContent = !canDraw
       ? totalLeft === 0
-        ? "劫云已空"
-        : "本幕已停手"
+        ? "Cloud Empty"
+        : "Draws Closed"
       : vm.playerView.filterArmed
-        ? "必化白雷×2 [Space]"
-        : `安全 ${effectiveSafePct}% [Space]`;
-    refs.drawBtn.title = "从机房劫雷云引 1 道雷顺次穿过 1▸2▸3▸4 串联电路 [快捷键 Space]";
+        ? "2 White Pulses [Space]"
+        : `Safe ${effectiveSafePct}% [Space]`;
+    refs.drawBtn.title = "Draw a bolt through circuit slots 1–4 [Space]";
 
     // Button 2: Bank & Fire Volley
     const previewBank = previewBankVolleyThunder(
@@ -3219,39 +3229,39 @@ async function boot(): Promise<void> {
       canBank &&
         (previewBank >= 4 || (vm.playerView.lamps >= 2 && previewBank > 0))
     );
-    refs.bankMain.textContent = `收功轰击 · ${previewBank}雷`;
+    refs.bankMain.textContent = `Bank & Fire · ${previewBank}`;
     refs.bankSub.textContent = !canBank
-      ? "候齐射揭晓"
+      ? "Awaiting Volley"
       : vm.playerView.pullsThisRound > 0 && vm.bankBonusThunder > 0
-        ? `含收功+${vm.bankBonusThunder} [S]`
+        ? `Bank Bonus +${vm.bankBonusThunder} [S]`
         : vm.playerView.pullsThisRound > 0
-          ? "稳锁雷池 [S]"
-          : "0引稳守 [S]";
-    refs.bankBtn.title = `稳妥锁定当前反应釜蓄能并发起本幕双釜对轰（预计输出 ${previewBank} 道劫雷）[快捷键 S / Enter]`;
+          ? "Lock Pool [S]"
+          : "Hold at 0 Draws [S]";
+    refs.bankBtn.title = `Lock your pool for the volley (projected output: ${previewBank}) [S / Enter]`;
 
     // Button 3: Qin Filter (once per match)
     if (vm.playerView.allInUsed && !vm.playerView.filterArmed) {
       refs.allinBtn.disabled = true;
       refs.allinBtn.dataset.used = "true";
       refs.allinBtn.setAttribute("aria-pressed", "false");
-      refs.allinMain.textContent = "滤波已耗";
-      refs.allinSub.textContent = "本局已用";
-      refs.allinBtn.title = "本局一次性始皇滤波已使用";
+      refs.allinMain.textContent = "Filter Spent";
+      refs.allinSub.textContent = "Used This Match";
+      refs.allinBtn.title = "Phase Filter has already been used.";
     } else if (vm.playerView.filterArmed) {
       refs.allinBtn.disabled = true;
       delete refs.allinBtn.dataset.used;
       refs.allinBtn.setAttribute("aria-pressed", "true");
-      refs.allinMain.textContent = "滤波护航";
-      refs.allinSub.textContent = "下引净雷×2";
-      refs.allinBtn.title = "始皇滤波已护航：下一道劫雷必净化为纯白双脉冲";
+      refs.allinMain.textContent = "Filter Armed";
+      refs.allinSub.textContent = "Next: 2 White Pulses";
+      refs.allinBtn.title = "Phase Filter armed. The next bolt fires two white pulses.";
     } else {
       refs.allinBtn.disabled = !canFilter;
       delete refs.allinBtn.dataset.used;
       refs.allinBtn.setAttribute("aria-pressed", "false");
-      refs.allinMain.textContent = "始皇滤波";
-      refs.allinSub.textContent = "净雷×2 [F]";
+      refs.allinMain.textContent = "Phase Filter";
+      refs.allinSub.textContent = "2 White Pulses [F]";
       refs.allinBtn.title =
-        "开启始皇滤波（整局一次）：下一引无论黑白均净化为纯白双脉冲过阵 [快捷键 F]";
+        "Arm Phase Filter once per match. The next bolt fires two white pulses [F].";
     }
 
     const notifyRailToast = (msg: string) => {
@@ -3272,7 +3282,7 @@ async function boot(): Promise<void> {
         const empty = document.createElement("div");
         empty.className = "clash-rail-slot clash-rail-slot--empty";
         empty.setAttribute("role", "listitem");
-        empty.title = `串联槽位 ${i + 1} · 破关拆匣后可编入新道友`;
+        empty.title = `Slot ${i + 1} · Add a Unit after the next pack`;
         refs.playerRail.appendChild(empty);
         continue;
       }
@@ -3288,9 +3298,9 @@ async function boot(): Promise<void> {
       slotEl.dataset.reorderable = String(allowDragSwap);
 
       const reorderHint = allowDragSwap
-        ? "左右拖拽可调换串联槽位 · 轻点开启 3D 鉴赏"
-        : "轻点开启 3D 鉴赏（下幕未引雷前可自由调序）";
-      slotEl.title = `串联第 ${i + 1} 槽 ·【${cleanNoEmoji(slot.name)} ★${slot.starLevel}】(${PILLAR_SEAL_CHARS[slot.pillar]}系 · ${cleanNoEmoji(slot.skillName)})：${cleanNoEmoji(slot.shortSkill)} [${reorderHint}]`;
+        ? "Drag to reorder. Tap to inspect in 3D."
+        : "Tap to inspect. Reorder before the next round’s first draw.";
+      slotEl.title = `Slot ${i + 1} · ${cleanNoEmoji(slot.name)} ★${slot.starLevel} · ${BUILD_PILLAR_MAP[slot.pillar].label} · ${cleanNoEmoji(slot.shortSkill)} [${reorderHint}]`;
 
       const cardEl = renderClashSlotCard(slot, railTiltBucket, {
         size: "rail",
@@ -3361,7 +3371,7 @@ async function boot(): Promise<void> {
             window.setTimeout(() => {
               suppressNextClick = false;
             }, 120);
-            notifyRailToast("本幕电路已通电，下幕未引雷前可自由调序");
+            notifyRailToast("Circuit live. Reorder before the next round’s first draw.");
           }
           return;
         }
@@ -3472,7 +3482,7 @@ async function boot(): Promise<void> {
     const poolDiff = pull.poolAfter - pull.poolBefore;
     if (pull.overloaded) {
       deltaEl.dataset.sign = "neg";
-      deltaEl.textContent = "清零!";
+      deltaEl.textContent = "429";
       deltaEl.hidden = false;
       audio.playCrash();
       vfx.shakeStage("medium");
@@ -3544,9 +3554,9 @@ async function boot(): Promise<void> {
       const cut = pull.star3CutIn;
       refs.cutinBanner.dataset.pillar = cut.pillar;
       refs.cutinTitle.textContent = cleanNoEmoji(
-        `★3 满星显圣 · @${cut.handle}【${cut.name} · ${cut.archetypeTitle}】`
+        `★3 OVERCLOCK · @${cut.handle} [${cut.name} · ${cut.archetypeTitle}]`
       );
-      refs.cutinQuote.textContent = `「${cleanNoEmoji(cut.quote || "电路全开，万雷归宗！")}」`;
+      refs.cutinQuote.textContent = `“${cleanNoEmoji(cut.quote || "Circuit wide open. Send the storm!")}”`;
       refs.cutinBanner.hidden = false;
       audio.playAssistSkill(cut.pillar);
       const hideCutTimer = window.setTimeout(() => {
@@ -3636,7 +3646,7 @@ async function boot(): Promise<void> {
     refs.arenaSlotPlayer.dataset.status = myStatus;
     refs.playerStatusTag.dataset.status = myStatus;
     refs.playerStatusTag.textContent =
-      myStatus === "overloaded" ? "429 泄压" : "齐射释放";
+      myStatus === "overloaded" ? "429 Overload" : "Volley Fired";
     refs.playerPoolVal.textContent = String(myPool);
     refs.playerShieldPill.dataset.active = String(myShieldBefore > 0);
     refs.playerShieldVal.textContent = String(myShieldBefore);
@@ -3644,14 +3654,14 @@ async function boot(): Promise<void> {
     refs.arenaSlotRival.dataset.status = rivalStatus;
     refs.rivalStatusTag.dataset.status = rivalStatus;
     refs.rivalStatusTag.textContent =
-      rivalStatus === "overloaded" ? "429 泄压" : "齐射释放";
+      rivalStatus === "overloaded" ? "429 Overload" : "Volley Fired";
     refs.rivalPoolVal.textContent = String(rivalPool);
     refs.rivalShieldPill.dataset.active = String(rivalShieldBefore > 0);
     refs.rivalShieldVal.textContent = String(rivalShieldBefore);
 
     refs.rivalLockBadge.dataset.locked = "true";
     refs.rivalLockBadge.textContent =
-      rivalStatus === "overloaded" ? "429 泄压" : "齐射对轰";
+      rivalStatus === "overloaded" ? "429 Overload" : "Volley";
     refs.cutinBanner.hidden = true;
 
     // Beat 1: Reactor Windup (~180ms)
@@ -3659,12 +3669,12 @@ async function boot(): Promise<void> {
     refs.clashStage.dataset.winner = "none";
     refs.clashStage.dataset.hitstop = "false";
     refs.arenaVsMult.textContent = `${myPool} : ${rivalPool}`;
-    refs.arenaVsStamp.textContent = "齐射";
-    refs.stepBanner.textContent = `第 ${outcome.round} 幕 · 双釜齐射（我方 ${myPool} 雷 vs 敌方 ${rivalPool} 雷）`;
+    refs.arenaVsStamp.textContent = "Volley";
+    refs.stepBanner.textContent = `Round ${outcome.round} volley · Your pool ${myPool} vs rival pool ${rivalPool}`;
     refs.stepDetail.textContent =
       myShieldAbsorbed > 0 || rivalShieldAbsorbed > 0
-        ? `护盾拦截就绪（我方抵消 ${myShieldAbsorbed} · 敌方抵消 ${rivalShieldAbsorbed}）`
-        : "反应釜全功率开闸对轰";
+        ? `Shield absorbed · Yours ${myShieldAbsorbed} · Rival ${rivalShieldAbsorbed}`
+        : "Both circuits fire at full power";
     refs.stepDetail.hidden = false;
     audio.playClashCharge(outcome.round);
 
@@ -3745,7 +3755,7 @@ async function boot(): Promise<void> {
     refs.clashStage.dataset.winner = winnerPerspective;
     refs.clashStage.dataset.hitstop = "true";
     refs.arenaVsMult.textContent = `${myPool} : ${rivalPool}`;
-    refs.arenaVsStamp.textContent = outcome.stampChar;
+    refs.arenaVsStamp.textContent = CLASH_STAMP_LABELS[outcome.stampChar];
 
     vfx.impact({
       x: impactX,
@@ -3908,9 +3918,9 @@ async function boot(): Promise<void> {
       const cut = outcome.star3CutIn;
       refs.cutinBanner.dataset.pillar = cut.pillar;
       refs.cutinTitle.textContent = cleanNoEmoji(
-        `★3 真身降临 · @${cut.handle}【${cut.name} · ${cut.archetypeTitle}】`
+        `★3 SIGNATURE · @${cut.handle} [${cut.name} · ${cut.archetypeTitle}]`
       );
-      refs.cutinQuote.textContent = `「${cleanNoEmoji(cut.quote || "此道通神，天劫退散！")}」`;
+      refs.cutinQuote.textContent = `“${cleanNoEmoji(cut.quote || "Full power. Burn through.")}”`;
       refs.cutinBanner.hidden = false;
       audio.playAssistSkill(cut.pillar);
       playSpringPop(
@@ -3941,9 +3951,9 @@ async function boot(): Promise<void> {
     if (!runState || !runState.duel) return;
     const duel = runState.duel;
     const boss = runState.boss;
-    const bossName = boss ? `镇守 · 【${cleanNoEmoji(boss.name)}】` : "守关真君";
+    const bossName = boss ? `Gatekeeper · [${cleanNoEmoji(boss.name)}]` : "Gatekeeper";
     const bossBadge = boss
-      ? `${cleanNoEmoji(getStageName(runState.stage))} · +${boss.rewardRep}声望`
+      ? `${cleanNoEmoji(getStageName(runState.stage))} · +${boss.rewardRep}Score`
       : cleanNoEmoji(getStageName(runState.stage));
 
     const playerView = toPublicFighterView(duel.seatA);
@@ -3960,13 +3970,13 @@ async function boot(): Promise<void> {
     } else if (lastOut && duel.roundNumber > 1) {
       bannerTitle = lastOut.headline;
       bannerDetail =
-        "新幕劫雷云已重置 · 未引雷前可左右拖拽下方卡牌调换 1▸2▸3▸4 串联顺序";
+        "Cloud refreshed. Drag circuit cards to reorder before drawing.";
     } else {
       bannerTitle = boss
-        ? `${cleanNoEmoji(boss.name)}：「${cleanNoEmoji(boss.taunt)}」`
-        : `第 ${duel.roundNumber} 幕 · 点击雷云或【引雷过阵】通电蓄能`;
+        ? `${cleanNoEmoji(boss.name)}: “${cleanNoEmoji(boss.taunt)}”`
+        : `Round ${duel.roundNumber} · Tap the cloud or Draw Surge`;
       bannerDetail =
-        "白雷顺 1▸2▸3▸4 串联放大入池，红雷亮告警灯（满 3 灯触发 429 泄压）；未引雷前可拖拽调序";
+        "White Bolts feed your circuit. Red Bolts light Alert Lamps. Three lamps trigger 429 Overload. Reorder before drawing.";
     }
 
     const canReorder =
@@ -4043,14 +4053,14 @@ async function boot(): Promise<void> {
     }
     if (!canArmCircuitFilter(runState.duel, "a")) {
       if (runState.duel.seatA.allInUsed) {
-        showTableToast("本局一次性始皇滤波已耗尽", false, 1500);
+        showTableToast("Phase Filter already used.", false, 1500);
       }
       return;
     }
     void audio.unlock();
     runState = applyPvECircuitFilter(runState);
     audio.playAllInHorn();
-    showTableToast("始皇滤波已启 · 下一引必化净白双脉冲过阵", true, 1800);
+    showTableToast("Phase Filter armed. Next draw fires two white pulses.", true, 1800);
     renderPvETable();
   }
 
@@ -4261,7 +4271,7 @@ async function boot(): Promise<void> {
       showTableToast(cleanNoEmoji(welcomeToast), false, 2300);
     } else if (runState?.boss) {
       showTableToast(
-        `迎战【${cleanNoEmoji(runState.boss.name)}】— 引雷蓄池轰碎其道心即可破关拆匣`,
+        `Facing [${cleanNoEmoji(runState.boss.name)}] · Fill your pool and breach their Core to open the next casket.`,
         false,
         2300
       );
@@ -4306,8 +4316,8 @@ async function boot(): Promise<void> {
     prevBtn.type = "button";
     prevBtn.className = `dock-swap-btn${idx === 0 ? " is-hidden" : ""}`;
     prevBtn.textContent = "‹";
-    prevBtn.title = "前移串联槽位";
-    prevBtn.setAttribute("aria-label", `将第 ${idx + 1} 槽卡牌左移`);
+    prevBtn.title = "Move Slot Left";
+    prevBtn.setAttribute("aria-label", `Move slot ${idx + 1} left`);
     prevBtn.addEventListener("click", (ev) => {
       ev.stopPropagation();
       onSwap(idx, idx - 1);
@@ -4317,8 +4327,8 @@ async function boot(): Promise<void> {
     nextBtn.type = "button";
     nextBtn.className = `dock-swap-btn${idx >= totalCount - 1 ? " is-hidden" : ""}`;
     nextBtn.textContent = "›";
-    nextBtn.title = "后移串联槽位";
-    nextBtn.setAttribute("aria-label", `将第 ${idx + 1} 槽卡牌右移`);
+    nextBtn.title = "Move Slot Right";
+    nextBtn.setAttribute("aria-label", `Move slot ${idx + 1} right`);
     nextBtn.addEventListener("click", (ev) => {
       ev.stopPropagation();
       onSwap(idx, idx + 1);
@@ -4341,8 +4351,8 @@ async function boot(): Promise<void> {
 
     const swapAllowed = canSwapSquadNow(squadInspectContext);
     squadSwapHint.textContent = swapAllowed
-      ? "本幕尚未引雷（0引）：可点 ‹ › 自由调整 1▸2▸3▸4 串联电路顺序（调序不改变道心上限）；轻触牌面开启 3D 鉴赏"
-      : "白雷自左向右顺次流经 1▸2▸3▸4 槽放大入池；下幕开局未引雷前可再次自由调序（轻触牌面开启 3D 鉴赏）";
+      ? "Before drawing, use ‹ › to reorder slots 1–4. Max Core stays fixed. Tap a card to inspect."
+      : "White Bolts move left to right. Reorder before the next round’s first draw. Tap to inspect.";
 
     for (let i = 0; i < MAX_WHEELS; i++) {
       const wheel = wheels[i];
@@ -4350,7 +4360,7 @@ async function boot(): Promise<void> {
         const emptySlot = document.createElement("div");
         emptySlot.className = "dock-slot dock-slot--empty";
         emptySlot.setAttribute("role", "listitem");
-        emptySlot.textContent = `串联槽 ${i + 1} · 待结缘`;
+        emptySlot.textContent = `Slot ${i + 1} · Empty`;
         squadModalGrid.appendChild(emptySlot);
         continue;
       }
@@ -4363,7 +4373,7 @@ async function boot(): Promise<void> {
       const crown = document.createElement("span");
       crown.className = `dock-role-crown${i === 0 ? " dock-role-crown--hero" : ""}`;
       crown.textContent =
-        i < wheels.length - 1 ? `${i + 1}▸ 串联槽` : `${i + 1} 尾槽`;
+        i < wheels.length - 1 ? `${i + 1} ▸ Slot` : `${i + 1} · End`;
 
       const holo = buildHoloCardElement(wheel, squadModalTiltCleanups, {
         showQuote: false,
@@ -4457,10 +4467,10 @@ async function boot(): Promise<void> {
       }
 
       const epitaphSummary = isVictory
-        ? `${targetRun.wheels.length} 将同心阵 · 轰破 T4 终审超频`
+        ? `${targetRun.wheels.length} Units wired · T4 Overclock cleared`
         : isEndlessAfterAscend
-          ? `渡劫圆满 · 闯至【${cleanNoEmoji(getStageName(targetRun.stage))}】`
-          : cleanNoEmoji(targetRun.death?.title ?? "半途陨落");
+          ? `Run cleared · Reached [${cleanNoEmoji(getStageName(targetRun.stage))}]`
+          : cleanNoEmoji(targetRun.death?.title ?? "Run Ended");
 
       const playerEntry: Omit<LeaderboardEntry, "rank"> = {
         username: targetRun.user.username,
@@ -4512,7 +4522,7 @@ async function boot(): Promise<void> {
           }
           syncRankBadge();
           if (activeScene === "endgame" && runState === targetRun) {
-            endgameMetaPill.textContent = `${didAscend ? "峰值声望" : "定格声望"} ${submittedRep.toLocaleString()} · 全站金榜 #${res.rank}`;
+            endgameMetaPill.textContent = `${didAscend ? "Peak Score" : "Final Score"} ${submittedRep.toLocaleString()} · Overclock Leaderboard #${res.rank}`;
           }
         });
     }
@@ -4523,29 +4533,29 @@ async function boot(): Promise<void> {
     endgameShowcase.replaceChildren();
     endgameFeedback.hidden = true;
 
-    const rankText = currentEndgameRank ? `今日金榜 #${currentEndgameRank}` : "自由渡劫";
+    const rankText = currentEndgameRank ? `Daily Rank #${currentEndgameRank}` : "Free Overclock";
 
     enterEndlessBtn.hidden = !isVictory;
     playAgainBtn.className = isVictory ? "ghost-pill" : "gold-cta-btn";
 
     if (isVictory) {
       endgameKicker.textContent = "T4 OVERCLOCK · CIRCUIT ASCENDED";
-      endgameHeading.textContent = "四将同心 · 轰破 T4 终审超频";
-      endgameMetaPill.textContent = `峰值声望 ${targetRun.reputation.toLocaleString()} · ${rankText}`;
+      endgameHeading.textContent = "Four slots wired · T4 Overclock cleared";
+      endgameMetaPill.textContent = `Peak Score${targetRun.reputation.toLocaleString()} · ${rankText}`;
 
       const peerWheel = targetRun.wheels.find(
         (w) => (w.fellow?.username ?? w.author?.username) !== targetRun.user.username
       );
       currentJoyTargetWheelName = cleanNoEmoji(
-        peerWheel?.name ?? artifact.wheel?.name ?? targetRun.wheels[0]?.name ?? "飞升真身灵牌"
+        peerWheel?.name ?? artifact.wheel?.name ?? targetRun.wheels[0]?.name ?? "Signature Core Holo"
       );
 
       if (artifact.pmSimulation) {
         const firstLine = cleanNoEmoji(artifact.pmSimulation.split("\n")[0] ?? "");
-        endgamePmBanner.textContent = `助阵回响已就绪 · ${firstLine}`;
+        endgamePmBanner.textContent = `Assist Report Ready · ${firstLine}`;
         endgamePmBanner.hidden = false;
       } else {
-        endgamePmBanner.textContent = `已将飞升真身灵牌【${cleanNoEmoji(artifact.wheel?.name ?? currentJoyTargetWheelName)}】铸入全站卡池`;
+        endgamePmBanner.textContent = `Minted Signature Core [${cleanNoEmoji(artifact.wheel?.name ?? currentJoyTargetWheelName)}] into the live pool`;
         endgamePmBanner.hidden = false;
       }
 
@@ -4557,7 +4567,7 @@ async function boot(): Promise<void> {
       targetRun.wheels.forEach((w, idx) => {
         const wrap = document.createElement("div");
         wrap.className = "album-item";
-        wrap.title = `点击 3D 鉴赏【${cleanNoEmoji(w.name)}】`;
+        wrap.title = `Inspect [${cleanNoEmoji(w.name)}]`;
         wrap.appendChild(
           buildHoloCardElement(w, endgameTiltCleanups, {
             showQuote: true,
@@ -4570,29 +4580,29 @@ async function boot(): Promise<void> {
       endgameShowcase.appendChild(squadGrid);
     } else {
       endgameKicker.textContent = isEndlessAfterAscend
-        ? "无尽天劫 · 仙台留名"
-        : "道心受挫 · 残碑铭文";
+        ? "Endless Overclock · Run Archive"
+        : "Core Breached · Run Archive";
       endgameHeading.textContent = isEndlessAfterAscend
-        ? `渡劫圆满 · 止步 ${cleanNoEmoji(getStageName(targetRun.stage))}`
-        : cleanNoEmoji(targetRun.death?.title ?? "渡劫半途抱憾陨落");
-      endgameMetaPill.textContent = `${isEndlessAfterAscend ? "天劫峰值" : "定格声望"} ${targetRun.reputation.toLocaleString()} · ${rankText}`;
+        ? `Run cleared · Ended at ${cleanNoEmoji(getStageName(targetRun.stage))}`
+        : cleanNoEmoji(targetRun.death?.title ?? "Run ended at the gate");
+      endgameMetaPill.textContent = `${isEndlessAfterAscend ? "Peak Depth" : "Final Score"} ${targetRun.reputation.toLocaleString()} · ${rankText}`;
       endgamePmBanner.hidden = true;
       sendJoyPmBtn.hidden = true;
       openVictoryUgcBtn.hidden = !isEndlessAfterAscend;
 
       const tombCard: EventCard = artifact.tombstone ?? {
         id: "tomb-fallback",
-        title: `@${targetRun.user.username} 的遗落仙台`,
-        category: "牌手墓碑",
-        body: targetRun.death?.epitaph ?? "已化作社区残碑传说，静待后辈道友再战。",
+        title: `@${targetRun.user.username}’s Run Archive`,
+        category: "Pilot Tombstone",
+        body: targetRun.death?.epitaph ?? "This circuit lives on in the community archive.",
         isTombstone: true,
         left: {
-          label: "薪火相传",
+          label: "Carry the Signal",
           hint: "",
           impact: { baseRep: 20, flavorOutcome: "" },
         },
         right: {
-          label: "稳健护道",
+          label: "Hold the Line",
           hint: "",
           impact: { baseRep: 20, flavorOutcome: "" },
         },
@@ -4608,10 +4618,10 @@ async function boot(): Promise<void> {
       head.className = "tarot-card__head";
       const chipLeft = document.createElement("span");
       chipLeft.className = "tarot-chip";
-      chipLeft.textContent = `共引雷 ${targetRun.totalTurn} 幕`;
+      chipLeft.textContent = `Rounds: ${targetRun.totalTurn}`;
       const chipRight = document.createElement("span");
       chipRight.className = "tarot-chip tarot-chip--special";
-      chipRight.textContent = "残碑铭文";
+      chipRight.textContent = "Tombstone Note";
       head.append(chipLeft, chipRight);
 
       const artDiv = document.createElement("div");
@@ -4631,7 +4641,7 @@ async function boot(): Promise<void> {
       const foot = document.createElement("footer");
       foot.className = "tarot-card__choices-hint";
       const fSpan = document.createElement("span");
-      fSpan.textContent = "重整四槽串联电路 · 再登机房渡劫台";
+      fSpan.textContent = "Rewire your four slots and run the gates again.";
       foot.appendChild(fSpan);
 
       tarotArticle.append(head, artDiv, contentDiv, foot);
@@ -4697,7 +4707,7 @@ async function boot(): Promise<void> {
       trustLevel: currentUser.trustLevel,
       avatarSeed: myTrueCard?.avatarSeed ?? currentUser.username,
       avatarUrl: currentUser.avatarUrl,
-      taunt: myTrueCard?.quote ?? "串联四槽已就位，引雷过阵见真章！",
+      taunt: myTrueCard?.quote ?? "Four slots wired. Send the storm!",
       wheels: pvpLineupWheels,
     };
   }
@@ -4824,7 +4834,7 @@ async function boot(): Promise<void> {
     pvpPlayerEmoteBubble.hidden = true;
     pvpRivalEmoteBubble.hidden = true;
     pvpRematchBtn.disabled = false;
-    pvpRematchBtn.textContent = "再战一局";
+    pvpRematchBtn.textContent = "Rematch";
   }
 
   function syncPvpLobbyModeUi(): void {
@@ -4863,12 +4873,12 @@ async function boot(): Promise<void> {
     } catch {
       // Keep relative query fallback.
     }
-    const shareText = `《VOLT CIRCUIT》真人仙台暗号 #${code} 已设擂，打开同链接同步引雷过阵：${inviteUrl}`;
+    const shareText = `VOLT CIRCUIT · Live room #${code} is open. Join here: ${inviteUrl}`;
     const ok = await bridgeRef.copyText(shareText);
     showGlobalToast(
       ok
-        ? `已复制仙台 #${code} 邀战口令 · 发给道友或双开标签页即刻引雷过阵`
-        : "当前环境剪贴板受限，请重试复制"
+        ? `Room #${code} invite copied. Share it or open it in another tab.`
+        : "Clipboard unavailable. Try copying again."
     );
   }
 
@@ -4881,7 +4891,7 @@ async function boot(): Promise<void> {
     if (!cleanIcon || trimmed.startsWith(cleanIcon)) {
       return trimmed;
     }
-    return `【${cleanIcon}】${trimmed}`;
+    return ` [${cleanIcon}]${trimmed}`;
   }
 
   function showPvpEmoteBubble(target: "you" | "rival", bubbleText: string): void {
@@ -4917,12 +4927,12 @@ async function boot(): Promise<void> {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "emote-chip-btn";
-      const sealSpec = EMOTE_SEAL_MAP[emote.id] ?? { seal: "传", variant: "cinnabar" };
+      const sealSpec = EMOTE_SEAL_MAP[emote.id] ?? { seal: "TX", variant: "cinnabar" };
       btn.appendChild(createCinnabarSealSvg(sealSpec.seal, sealSpec.variant));
       const cleanLabel = cleanNoEmoji(emote.label);
       const cleanBubble = cleanNoEmoji(emote.bubbleText);
-      btn.title = `传音【${cleanLabel}】：「${cleanBubble}」`;
-      btn.setAttribute("aria-label", `传音：${cleanLabel}`);
+      btn.title = `Emote [${cleanLabel}]: “${cleanBubble}”`;
+      btn.setAttribute("aria-label", `Emote: ${cleanLabel}`);
       btn.addEventListener("click", () => {
         void audio.unlock();
         if (liveConn && liveView && liveView.status !== "waiting_for_rival") {
@@ -4938,7 +4948,7 @@ async function boot(): Promise<void> {
               : emote.id === "mercy_boss"
                 ? getEmoteDef("question_mark")
                 : getEmoteDef("unplug_taunt");
-          const replySeal = EMOTE_SEAL_MAP[replyEmote.id]?.seal ?? "应";
+          const replySeal = EMOTE_SEAL_MAP[replyEmote.id]?.seal ?? "RX";
           window.setTimeout(() => {
             if (activeScene === "pvp" && !pvpDuelStage.hidden && !liveConn) {
               audio.playEmotePop();
@@ -4958,12 +4968,12 @@ async function boot(): Promise<void> {
     if (!liveConn || !liveView) {
       pvpRivalStatusPill.hidden = false;
       pvpRivalStatusPill.classList.remove("is-rival-locked", "is-ghost", "is-reconnecting");
-      pvpRivalStatusPill.textContent = "道友守擂";
+      pvpRivalStatusPill.textContent = "Ghost Scrimmage";
       pvpTimerPill.hidden = true;
       pvpRatingPill.hidden = true;
       pvpRematchStatus.hidden = true;
       pvpRematchBtn.disabled = false;
-      pvpRematchBtn.textContent = "再战一局";
+      pvpRematchBtn.textContent = "Rematch";
       return;
     }
 
@@ -4977,17 +4987,17 @@ async function boot(): Promise<void> {
       pvpRivalStatusPill.classList.add("is-rival-locked");
       pvpRivalStatusPill.textContent =
         liveView.rivalState.roundStatus === "overloaded"
-          ? "对手429泄压"
-          : "对手已收功";
+          ? "Rival Overloaded"
+          : "Rival Banked";
     } else if (liveView.isGhostRival) {
       pvpRivalStatusPill.classList.add("is-ghost");
-      pvpRivalStatusPill.textContent = "道友残影";
+      pvpRivalStatusPill.textContent = "Ghost Pilot";
     } else if (!liveView.rivalConnected && liveView.status !== "finished") {
       pvpRivalStatusPill.classList.add("is-reconnecting");
       pvpRivalStatusPill.textContent =
-        liveConnPhase === "reconnecting" ? "重连同步中" : "对手重连中";
+        liveConnPhase === "reconnecting" ? "Syncing" : "Rival Reconnecting";
     } else {
-      pvpRivalStatusPill.textContent = "真人在线";
+      pvpRivalStatusPill.textContent = "Live Pilot";
     }
 
     if (liveView.status === "finished") {
@@ -4995,7 +5005,7 @@ async function boot(): Promise<void> {
         const delta = liveView.ratingDelta;
         pvpRatingPill.hidden = false;
         pvpRatingPill.dataset.sign = delta < 0 ? "neg" : "pos";
-        pvpRatingPill.textContent = `论剑天梯 ${delta >= 0 ? `+${delta}` : delta}`;
+        pvpRatingPill.textContent = `Arena Rating ${delta >= 0 ? `+${delta}` : delta}`;
       } else {
         pvpRatingPill.hidden = true;
       }
@@ -5003,22 +5013,22 @@ async function boot(): Promise<void> {
       if (liveRematchState) {
         pvpRematchStatus.hidden = false;
         if (liveRematchState.youReady && !liveRematchState.rivalReady) {
-          pvpRematchStatus.textContent = "已发起再战邀约 · 静候道友应战";
+          pvpRematchStatus.textContent = "Rematch sent. Waiting for your rival.";
           pvpRematchBtn.disabled = true;
-          pvpRematchBtn.textContent = "静候对手";
+          pvpRematchBtn.textContent = "Waiting for Rival";
         } else if (liveRematchState.rivalReady && !liveRematchState.youReady) {
-          pvpRematchStatus.textContent = "对手邀你再战一局 · 点击下方应战";
+          pvpRematchStatus.textContent = "Your rival wants a rematch.";
           pvpRematchBtn.disabled = false;
-          pvpRematchBtn.textContent = "应战重开";
+          pvpRematchBtn.textContent = "Accept Rematch";
         } else {
-          pvpRematchStatus.textContent = "双方已应战 · 即将重启引雷对决";
+          pvpRematchStatus.textContent = "Both pilots ready. Restarting.";
           pvpRematchBtn.disabled = true;
-          pvpRematchBtn.textContent = "即将开局";
+          pvpRematchBtn.textContent = "Starting Soon";
         }
       } else {
         pvpRematchStatus.hidden = true;
         pvpRematchBtn.disabled = false;
-        pvpRematchBtn.textContent = "再战一局";
+        pvpRematchBtn.textContent = "Rematch";
       }
     } else {
       pvpRatingPill.hidden = true;
@@ -5050,7 +5060,7 @@ async function boot(): Promise<void> {
         Math.ceil((liveView.turnDeadlineMs - nowServer) / 1000)
       );
       pvpTimerPill.hidden = false;
-      pvpTimerPill.textContent = `余 ${remSec}s`;
+      pvpTimerPill.textContent = `Left: ${remSec}s`;
       const needMyAction = liveView.youState.roundStatus === "pulling";
       const urgent = remSec <= 4;
       pvpTimerPill.classList.toggle("is-urgent", urgent && needMyAction);
@@ -5081,12 +5091,12 @@ async function boot(): Promise<void> {
       const slotEl = document.createElement("div");
       slotEl.className = "dock-slot dock-slot--filled";
       slotEl.setAttribute("role", "listitem");
-      slotEl.title = `串联槽 ${idx + 1}【${cleanNoEmoji(wheel.name)}】· 点击 3D 鉴赏 · 点 ‹ › 或拖拽调整 1▸2▸3▸4 顺序`;
+      slotEl.title = `Slot ${idx + 1} [${cleanNoEmoji(wheel.name)}] · Inspect in 3D · Use ‹ › or drag to reorder`;
 
       const crown = document.createElement("span");
       crown.className = `dock-role-crown${idx === 0 ? " dock-role-crown--hero" : ""}`;
       crown.textContent =
-        idx < pvpLineupWheels.length - 1 ? `${idx + 1}▸ 槽` : `${idx + 1} 尾槽`;
+        idx < pvpLineupWheels.length - 1 ? `${idx + 1} ▸ Slot` : `${idx + 1} · End`;
 
       const holo = buildHoloCardElement(wheel, pvpTiltCleanups, {
         showQuote: false,
@@ -5134,14 +5144,14 @@ async function boot(): Promise<void> {
     };
 
     pvpRivalList.appendChild(
-      makeRivalChip("随机守擂", -1, "随机迎战一位 竞技场守擂道友")
+      makeRivalChip("Random Ghost", -1, "Face a random Circuit Arena ghost.")
     );
     pvpRivalsPool.forEach((riv, idx) => {
       pvpRivalList.appendChild(
         makeRivalChip(
           `${riv.displayName} Lv.${riv.trustLevel}`,
           idx,
-          `@${riv.username}：「${riv.taunt}」`
+          `@${riv.username}: “${riv.taunt}”`
         )
       );
     });
@@ -5198,11 +5208,11 @@ async function boot(): Promise<void> {
         return;
       }
       if (liveView.youState.allInUsed) {
-        showGlobalToast("本局一次性始皇滤波已耗尽", 1500);
+        showGlobalToast("Phase Filter already used.", 1500);
         return;
       }
       if (liveView.youState.filterArmed) {
-        showGlobalToast("始皇滤波已就绪，请点击引雷过阵", 1500);
+        showGlobalToast("Phase Filter ready. Draw when set.", 1500);
         return;
       }
       void audio.unlock();
@@ -5220,7 +5230,7 @@ async function boot(): Promise<void> {
     }
     if (!canArmCircuitFilter(pvpState.duel, "a")) {
       if (pvpState.duel.seatA.allInUsed) {
-        showGlobalToast("本局一次性始皇滤波已耗尽", 1500);
+        showGlobalToast("Phase Filter already used.", 1500);
       }
       return;
     }
@@ -5234,7 +5244,7 @@ async function boot(): Promise<void> {
     }
     pvpState = res.state;
     audio.playAllInHorn();
-    showGlobalToast("始皇滤波已启 · 下一引必化净白双脉冲过阵", 1800);
+    showGlobalToast("Phase Filter armed. Next draw fires two white pulses.", 1800);
     renderPvpDuelStage();
   }
 
@@ -5260,24 +5270,24 @@ async function boot(): Promise<void> {
       } else if (!youPulling && rivalPulling) {
         bannerTitle =
           liveView.youState.roundStatus === "overloaded"
-            ? "我方已触发 429 过载泄压 · 等待对手 6s 收尾齐射"
-            : "我方已收功锁池 · 对手 6 秒紧迫倒计时中";
-        bannerDetail = "双方均停手或倒计时归零后，立即开启双釜齐射对轰";
+            ? "You triggered 429 Overload. Rival has 6s before the volley."
+            : "You banked. Rival has 6s before the volley.";
+        bannerDetail = "The volley fires when both pilots stop or time runs out.";
       } else if (!rivalPulling && youPulling) {
         bannerTitle =
           liveView.rivalState.roundStatus === "overloaded"
-            ? "对手已 429 过载泄压！紧迫倒计时内稳妥收功或乘胜追击"
-            : "对手已收功锁池 · 紧迫倒计时内可继续引雷反超或收功";
+            ? "Rival overloaded. Draw or Bank before the timer expires."
+            : "Rival banked. Draw to overtake or Bank before time runs out.";
         bannerDetail =
-          "白雷顺 1▸2▸3▸4 串联放大入池，红雷亮告警灯（满 3 灯触发 429 泄压）";
+          "White Bolts feed the pool. Red Bolts light Alert Lamps. Three lamps trigger 429 Overload.";
       } else if (liveView.lastOutcome && liveView.roundNumber > 1) {
         bannerTitle = liveView.lastOutcome.headline;
         bannerDetail =
-          "新幕劫雷云已重置 · 未引雷前可左右拖拽下方卡牌调换 1▸2▸3▸4 串联顺序";
+          "Cloud refreshed. Drag circuit cards to reorder before drawing.";
       } else {
-        bannerTitle = `第 ${liveView.roundNumber} 幕 · 18 秒同云引雷过阵`;
+        bannerTitle = `Round ${liveView.roundNumber} · 18s to Draw or Bank`;
         bannerDetail =
-          "点击雷云或【引雷过阵】通电蓄能；未引雷前可拖拽调换 1▸2▸3▸4 串联顺序";
+          "Tap the cloud or Draw Surge. Drag to reorder before your first draw.";
       }
 
       const canReorder =
@@ -5301,10 +5311,10 @@ async function boot(): Promise<void> {
         canReorder,
         rivalDisplayName: rivSnap
           ? `@${rivSnap.username} · ${cleanNoEmoji(rivSnap.displayName)}`
-          : "在线道友",
+          : "Live Pilot",
         rivalRoleBadge: liveView.roomCode
-          ? `仙台 #${liveView.roomCode}`
-          : "全站速配",
+          ? `Room #${liveView.roomCode}`
+          : "Quick Match",
         rivalView: liveView.rivalState,
         playerView: liveView.youState,
         bannerTitle,
@@ -5324,12 +5334,12 @@ async function boot(): Promise<void> {
         const won = liveView.winner === "player";
         pvpResultPanel.hidden = false;
         pvpResultTitle.textContent = won
-          ? "齐射大捷 · 劫雷破阵"
-          : "惜败半招 · 改日再战";
-        const rName = rivSnap ? `@${rivSnap.username}` : "对手";
+          ? "Victory · Core Breached"
+          : "Defeat · Rematch?";
+        const rName = rivSnap ? `@${rivSnap.username}` : "Rival";
         pvpResultSummary.textContent = won
-          ? `第 ${liveView.roundNumber} 幕轰碎 ${rName} 道心 · 己方剩余 ${formatHpHearts(liveView.youState.hp, liveView.youState.maxHp)}`
-          : `第 ${liveView.roundNumber} 幕惜败于 ${rName}（对手剩余 ${formatHpHearts(liveView.rivalState.hp, liveView.rivalState.maxHp)}）`;
+          ? `Round ${liveView.roundNumber} · Breached the Core of ${rName} · Your Core: ${formatHpHearts(liveView.youState.hp, liveView.youState.maxHp)}`
+          : `Round ${liveView.roundNumber} · Lost to ${rName} (rival Core: ${formatHpHearts(liveView.rivalState.hp, liveView.rivalState.maxHp)})`;
       } else {
         pvpResultPanel.hidden = true;
       }
@@ -5353,11 +5363,11 @@ async function boot(): Promise<void> {
     } else if (lastOut && duel.roundNumber > 1) {
       bannerTitle = lastOut.headline;
       bannerDetail =
-        "新幕劫雷云已重置 · 未引雷前可左右拖拽下方卡牌调换 1▸2▸3▸4 串联顺序";
+        "Cloud refreshed. Drag circuit cards to reorder before drawing.";
     } else {
-      bannerTitle = `@${pvpState.rival.username}：「${cleanNoEmoji(pvpState.rival.taunt)}」`;
+      bannerTitle = `@${pvpState.rival.username}: “${cleanNoEmoji(pvpState.rival.taunt)}”`;
       bannerDetail =
-        "点击雷云或【引雷过阵】通电蓄能；未引雷前可拖拽下方四槽调整串联顺序";
+        "Tap the cloud or Draw Surge. Reorder your slots before drawing.";
     }
 
     const canReorder =
@@ -5377,8 +5387,8 @@ async function boot(): Promise<void> {
       canReorder,
       rivalDisplayName: `@${pvpState.rival.username} · ${cleanNoEmoji(pvpState.rival.displayName)}`,
       rivalRoleBadge: pvpState.roomCode
-        ? `同种仙台 #${pvpState.roomCode}`
-        : `Lv.${pvpState.rival.trustLevel} 守擂演武`,
+        ? `Seeded Room #${pvpState.roomCode}`
+        : `Lv.${pvpState.rival.trustLevel} Ghost Scrimmage`,
       rivalView,
       playerView,
       bannerTitle,
@@ -5398,11 +5408,11 @@ async function boot(): Promise<void> {
       const won = pvpState.winner === "player";
       pvpResultPanel.hidden = false;
       pvpResultTitle.textContent = won
-        ? "齐射大捷 · 劫雷破阵"
-        : "惜败半招 · 改日再战";
+        ? "Victory · Core Breached"
+        : "Defeat · Rematch?";
       pvpResultSummary.textContent = won
-        ? `第 ${pvpState.duel.roundNumber} 幕轰碎 @${pvpState.rival.username} 道心 · 己方剩余 ${formatHpHearts(pvpState.duel.seatA.hp, pvpState.duel.seatA.maxHp)}`
-        : `第 ${pvpState.duel.roundNumber} 幕惜败于 @${pvpState.rival.username}（对手剩余 ${formatHpHearts(pvpState.duel.seatB.hp, pvpState.duel.seatB.maxHp)}）`;
+        ? `Round ${pvpState.duel.roundNumber} · Breached the Core of @${pvpState.rival.username} · Your Core: ${formatHpHearts(pvpState.duel.seatA.hp, pvpState.duel.seatA.maxHp)}`
+        : `Round ${pvpState.duel.roundNumber} · Lost to @${pvpState.rival.username} (rival Core: ${formatHpHearts(pvpState.duel.seatB.hp, pvpState.duel.seatB.maxHp)})`;
     } else {
       pvpResultPanel.hidden = true;
     }
@@ -5654,22 +5664,22 @@ async function boot(): Promise<void> {
     pvpWaitAiFallbackBtn.hidden = true;
 
     if (mode === "room") {
-      pvpWaitTitle.textContent = `仙台暗号 #${cleanCode} 已设擂 · 静候道友入席`;
+      pvpWaitTitle.textContent = `Room #${cleanCode} open · Waiting for a pilot`;
       pvpWaitSub.textContent =
-        "新开浏览器标签页打开同链接，或复制邀战口令发给道友即可实时引雷对决";
+        "Finding a live pilot (";
       pvpWaitCopyBtn.hidden = false;
     } else {
       liveWaitCountdownSec = 8;
-      pvpWaitTitle.textContent = `正在全站寻觅真人道友 (${liveWaitCountdownSec}s)`;
+      pvpWaitTitle.textContent = `Finding a live pilot (${liveWaitCountdownSec}s)`;
       pvpWaitSub.textContent =
-        "优先配对在线真人；若 8 秒内无空闲对手，自动唤醒真实道友阵容残影迎战";
+        "Matching a live pilot. After 8 seconds, a ghost takes the slot.";
       pvpWaitCopyBtn.hidden = true;
       liveWaitIntervalId = window.setInterval(() => {
         if (liveWaitCountdownSec > 1) {
           liveWaitCountdownSec -= 1;
-          pvpWaitTitle.textContent = `正在全站寻觅真人道友 (${liveWaitCountdownSec}s)`;
+          pvpWaitTitle.textContent = `Finding a live pilot (${liveWaitCountdownSec}s)`;
         } else {
-          pvpWaitTitle.textContent = "正在唤醒全站道友阵容残影";
+          pvpWaitTitle.textContent = "Loading a pilot’s ghost circuit";
         }
       }, 1000);
     }
@@ -5696,9 +5706,9 @@ async function boot(): Promise<void> {
           startPvpDuel(fallbackRival, cleanCode);
           return;
         }
-        pvpWaitTitle.textContent = "暂未连上实时论剑服 · 可一键切换道友守擂";
+        pvpWaitTitle.textContent = "Live Arena offline. Ghost Scrimmage is available.";
         pvpWaitSub.textContent = cleanNoEmoji(
-          `${reason}（或终端运行 bun run dev:worker 开启 8787 实时联机）`
+          `${reason}(Run bun run dev:worker to start the live relay on port 8787.)`
         );
         pvpWaitAiFallbackBtn.hidden = false;
       },
@@ -5808,7 +5818,7 @@ async function boot(): Promise<void> {
           pvpDuelStage.hidden = true;
           pvpWaitPanel.hidden = false;
           if (mode === "room") {
-            pvpWaitTitle.textContent = `仙台暗号 #${msg.state.roomCode} 已设擂 · 静候道友入席`;
+            pvpWaitTitle.textContent = `Room #${msg.state.roomCode} open · Waiting for a pilot`;
           }
           syncPvpLobbyModeUi();
           return;
@@ -5901,9 +5911,9 @@ async function boot(): Promise<void> {
         void audio.unlock();
         audio.playAllInHorn();
         if (msg.actor === "you") {
-          showGlobalToast("始皇滤波已启 · 下一引必化净白双脉冲过阵", 1800);
+          showGlobalToast("Phase Filter armed. Next draw fires two white pulses.", 1800);
         } else {
-          showGlobalToast("对手已开启【始皇滤波】！", 1600);
+          showGlobalToast("Rival armed Phase Filter!", 1600);
         }
         if (!isDrainingLiveClash) {
           renderPvpDuelStage();
@@ -5916,10 +5926,10 @@ async function boot(): Promise<void> {
         void audio.unlock();
         if (msg.reason === "overloaded") {
           audio.playCrash();
-          showGlobalToast("对手触发 429 过载泄压！紧迫倒计时开启", 1800);
+          showGlobalToast("Rival triggered 429 Overload. Countdown started.", 1800);
         } else {
           audio.playOpponentLocked();
-          showGlobalToast("对手已收功锁池 · 紧迫倒计时开启", 1600);
+          showGlobalToast("Rival banked. Countdown started.", 1600);
         }
         if (!isDrainingLiveClash) {
           renderPvpDuelStage();
@@ -6010,25 +6020,25 @@ async function boot(): Promise<void> {
       const arch = ARCHETYPE_DEFS[archKey];
       const pillar = BUILD_PILLAR_MAP[arch.pillar];
       metaBits.push(
-        `【${PILLAR_SEAL_CHARS[arch.pillar]}系${cleanNoEmoji(pillar.label)} · ${cleanNoEmoji(arch.title)} · ${arch.maxHp}道心】`
+        `[${pillar.label} · ${cleanNoEmoji(arch.title)} · ${arch.maxHp} Core]`
       );
       metaBits.push(
-        `电路特性【${cleanNoEmoji(arch.heroSkillName)}】：${cleanNoEmoji(arch.shortSkill)}`
+        `Circuit: [${cleanNoEmoji(arch.heroSkillName)}]: ${cleanNoEmoji(arch.shortSkill)}`
       );
-      metaBits.push(`★2 蜕变强化：${cleanNoEmoji(arch.star2Short)}`);
-      metaBits.push(`★3 质变：${cleanNoEmoji(arch.star3Short)}`);
+      metaBits.push(`★2: ${cleanNoEmoji(arch.star2Short)}`);
+      metaBits.push(`★3: ${cleanNoEmoji(arch.star3Short)}`);
     } else {
       metaBits.push(cleanNoEmoji(wheel.desc));
     }
     if (wheel.swornPartners && wheel.swornPartners.length > 0) {
       metaBits.push(
-        `结义羁绊：${wheel.swornPartners.map((u) => `@${u}`).join("、")}`
+        `Bonds: ${wheel.swornPartners.map((u) => `@${u}`).join(", ")}`
       );
     }
     if (wheel.assistCount && wheel.assistCount > 0) {
-      metaBits.push(`全站助阵渡劫 / 引雷大捷：${wheel.assistCount} 次`);
+      metaBits.push(`Assists / Arena Wins: ${wheel.assistCount}`);
     }
-    jumboCardDetail.textContent = metaBits.join(" ｜ ");
+    jumboCardDetail.textContent = metaBits.join(" | ");
     jumboCardModal.hidden = false;
 
     playSpringPop(jumboCard, [
@@ -6068,9 +6078,9 @@ async function boot(): Promise<void> {
     albumCountNum.textContent = `${ownedCount}/${catalog.length}`;
 
     if (myTrueCard) {
-      albumMyCardTitle.textContent = `我的真身灵牌：${RARITY_BADGE_TEXT[myTrueCard.rarity]} ${myTrueCard.serialNo}【${cleanNoEmoji(myTrueCard.displayName)}】`;
+      albumMyCardTitle.textContent = `My Signature Core: ${RARITY_BADGE_TEXT[myTrueCard.rarity]} ${myTrueCard.serialNo} [${cleanNoEmoji(myTrueCard.displayName)}]`;
     } else {
-      albumMyCardTitle.textContent = "尚未铸造本命真身灵牌 · 点击右侧一键铸造";
+      albumMyCardTitle.textContent = "Mint your Signature Core using the button on the right.";
     }
 
     for (const wheel of catalog) {
@@ -6079,7 +6089,7 @@ async function boot(): Promise<void> {
       itemWrap.className = `album-item${isOwned ? "" : " is-unowned"}`;
       itemWrap.setAttribute("role", "listitem");
       itemWrap.tabIndex = 0;
-      itemWrap.title = `${isOwned ? "已收录" : "待结缘"} · 点击 3D 鉴赏【${cleanNoEmoji(wheel.name)}】`;
+      itemWrap.title = `${isOwned ? "Collected" : "Uncollected"} · Inspect [${cleanNoEmoji(wheel.name)}]`;
 
       itemWrap.appendChild(
         buildHoloCardElement(wheel, albumTiltCleanups, {
@@ -6114,7 +6124,7 @@ async function boot(): Promise<void> {
 
       const previewWrap = document.createElement("div");
       previewWrap.className = "album-item";
-      previewWrap.title = `点击 3D 鉴赏【${cleanNoEmoji(offer.offeredWheel.name)}】`;
+      previewWrap.title = `Inspect [${cleanNoEmoji(offer.offeredWheel.name)}]`;
       previewWrap.appendChild(
         buildHoloCardElement(offer.offeredWheel, albumTiltCleanups, {
           showQuote: false,
@@ -6138,10 +6148,10 @@ async function boot(): Promise<void> {
       swapBtn.type = "button";
       swapBtn.className = swapped ? "ghost-pill" : "gold-cta-btn gold-cta-btn--sm";
       swapBtn.disabled = swapped;
-      const wantedClean = cleanNoEmoji(TAG_META[offer.wantedTag].label).slice(0, 4);
+      const wantedClean = cleanNoEmoji(TAG_META[offer.wantedTag].label);
       swapBtn.textContent = swapped
-        ? "已结缘互换入册"
-        : `以【${wantedClean}】灵牌结缘换入`;
+        ? "Traded and Added"
+        : `Trade [${wantedClean}] for this card`;
 
       swapBtn.addEventListener("click", () => {
         void audio.unlock();
@@ -6176,7 +6186,7 @@ async function boot(): Promise<void> {
 
         renderTradeWallGrid();
         showGlobalToast(
-          `结缘成功 · ${RARITY_BADGE_TEXT[offer.offeredWheel.rarity]}【${cleanNoEmoji(offer.offeredWheel.name)}】已收入名录与卡池`
+          `Trade complete · ${RARITY_BADGE_TEXT[offer.offeredWheel.rarity]} [${cleanNoEmoji(offer.offeredWheel.name)}] added to your roster and pool`
         );
       });
 
@@ -6208,8 +6218,8 @@ async function boot(): Promise<void> {
 
     if (activeLeaderboardTab === "pvp") {
       lbWeatherCaption.textContent = net.isBackendOnline()
-        ? "全站实时引雷论剑榜（大捷 +24 / 惜败 -12）"
-        : "宗门引雷论剑积分榜";
+        ? "Overclock Leaderboard · Win +24 / Loss -12"
+        : "Overclock Leaderboard";
 
       const pvpEntries: PvpLeaderboardEntry[] =
         remotePvpLeaderboard.length > 0
@@ -6237,15 +6247,15 @@ async function boot(): Promise<void> {
         const centerDiv = document.createElement("div");
         const userStrong = document.createElement("div");
         userStrong.className = "rank-user";
-        const streakTag = entry.streak >= 2 ? ` · ${entry.streak}连捷` : "";
-        userStrong.textContent = `@${entry.username} · Lv.${entry.trustLevel} (${entry.wins}胜 ${entry.losses}负${streakTag})`;
+        const streakTag = entry.streak >= 2 ? ` · ${entry.streak}Streak` : "";
+        userStrong.textContent = `@${entry.username} · Lv.${entry.trustLevel} (${entry.wins}Wins ${entry.losses} · Losses${streakTag})`;
 
         const subDiv = document.createElement("div");
         subDiv.className = "rank-sub";
         subDiv.textContent =
           entry.signatureWheels.length > 0
-            ? `主力阵容：${entry.signatureWheels.map((w) => cleanNoEmoji(w)).join(" ▸ ")}`
-            : `${cleanNoEmoji(entry.displayName)} 的四槽串联电路`;
+            ? `Main Circuit: ${entry.signatureWheels.map((w) => cleanNoEmoji(w)).join(" ▸ ")}`
+            : `${cleanNoEmoji(entry.displayName)}’s four-slot circuit`;
         centerDiv.append(userStrong, subDiv);
 
         const scoreSpan = document.createElement("span");
@@ -6258,7 +6268,7 @@ async function boot(): Promise<void> {
       return;
     }
 
-    lbWeatherCaption.textContent = `${cleanNoEmoji(currentPulse.weather.title)} (${currentPulse.weather.date})${net.isBackendOnline() ? " · 全站同步" : ""}`;
+    lbWeatherCaption.textContent = `${cleanNoEmoji(currentPulse.weather.title)} (${currentPulse.weather.date})${net.isBackendOnline() ? " · Live" : ""}`;
     const saved = leaderboardsBySeed[currentPulse.seed] ?? [];
     const entries =
       remotePveLeaderboard.length > 0
@@ -6282,7 +6292,7 @@ async function boot(): Promise<void> {
       const centerDiv = document.createElement("div");
       const userStrong = document.createElement("div");
       userStrong.className = "rank-user";
-      userStrong.textContent = `@${entry.username} · Lv.${entry.trustLevel}${entry.ascended ? " · 飞升" : ""}`;
+      userStrong.textContent = `@${entry.username} · Lv.${entry.trustLevel}${entry.ascended ? " · T4 Clear" : ""}`;
 
       const subDiv = document.createElement("div");
       subDiv.className = "rank-sub";
@@ -6353,13 +6363,13 @@ async function boot(): Promise<void> {
       const textCol = document.createElement("div");
       const titleH4 = document.createElement("h4");
       titleH4.className = "ws-item__title";
-      titleH4.textContent = `${cleanNoEmoji(item.title)} · @${item.author}${remoteIds.has(item.id) ? " · 云帖" : ""}`;
+      titleH4.textContent = `${cleanNoEmoji(item.title)} · @${item.author}${remoteIds.has(item.id) ? " · Live Post" : ""}`;
 
       const bodyP = document.createElement("p");
       bodyP.className = "ws-item__body";
       const choicesSpan = document.createElement("span");
       choicesSpan.className = "ws-item__choices";
-      choicesSpan.textContent = `（‹ ${cleanNoEmoji(item.leftLabel)} ｜ ${cleanNoEmoji(item.rightLabel)} ›）`;
+      choicesSpan.textContent = ` (‹ ${cleanNoEmoji(item.leftLabel)} | ${cleanNoEmoji(item.rightLabel)} ›)`;
       bodyP.append(document.createTextNode(`${cleanNoEmoji(item.body)} `), choicesSpan);
       textCol.append(titleH4, bodyP);
 
@@ -6372,7 +6382,7 @@ async function boot(): Promise<void> {
       voteBtn.className = voted ? "ghost-pill ghost-pill--gold" : "ghost-pill";
       voteBtn.append(
         createUiIconSvg("spark", 12),
-        document.createTextNode(` 赞 ${shownVotes}`)
+        document.createTextNode(` Likes ${shownVotes}`)
       );
       voteBtn.addEventListener("click", () => {
         audio.playMicroSwitch();
@@ -6432,8 +6442,8 @@ async function boot(): Promise<void> {
   function renderSettingsDrawerContent(): void {
     const isSandbox = Boolean(bridgeRef?.isSandbox);
     settingsEnvCaption.textContent = isSandbox
-      ? `Standalone WebGL2 Runtime · 当前身份 @${currentUser.username} (Lv.${currentUser.trustLevel})`
-      : `本地推演模式 · 当前身份 @${currentUser.username} (Lv.${currentUser.trustLevel}) · Tab ${tabSessionId.slice(-4)}`;
+      ? `Standalone WebGL2 · Pilot @${currentUser.username} (Lv.${currentUser.trustLevel})`
+      : `Local Mode · Pilot @${currentUser.username} (Lv.${currentUser.trustLevel}) · Tab ${tabSessionId.slice(-4)}`;
 
     setModeDailyBtn.classList.toggle("is-active", gameMode === "daily");
     setModeFreeBtn.classList.toggle("is-active", gameMode === "free");
@@ -6457,7 +6467,7 @@ async function boot(): Promise<void> {
         syncDailyBonusBadge();
         closeAllDrawers();
         openPackStage("starter");
-        showGlobalToast(`已切换天时「${cleanNoEmoji(currentPulse.weather.title)}」，请拆开新玄匣`);
+        showGlobalToast(`Anomaly set to [${cleanNoEmoji(currentPulse.weather.title)}]. Open a new casket.`);
       });
       settingsPulseList.appendChild(btn);
     });
@@ -6492,10 +6502,10 @@ async function boot(): Promise<void> {
 
           if (!myTrueCard) {
             openOnboardingScene();
-            showGlobalToast(`已切换身份为 @${currentUser.username}，请铸造本命真身灵牌`);
+            showGlobalToast(`Switched to @${currentUser.username}. Mint your Signature Core.`);
           } else {
             openPackStage("starter");
-            showGlobalToast(`已切换身份为 @${currentUser.username}，开启新玄匣`);
+            showGlobalToast(`Switched to @${currentUser.username}. Open a new casket.`);
           }
         });
         settingsProfileList.appendChild(btn);
@@ -6914,7 +6924,7 @@ async function boot(): Promise<void> {
     audio.playStageClear(4);
     vfx.flashStage("legendary", 0.55);
     vfx.shakeStage("medium");
-    enterPlayTableScene("已踏入无尽天劫第 1 重 · 迎战传说守关真君", true);
+    enterPlayTableScene("Endless Overclock 1 · A legendary Gatekeeper awaits", true);
   });
 
   playAgainBtn.addEventListener("click", () => {
@@ -6944,8 +6954,8 @@ async function boot(): Promise<void> {
     const report = cleanMultilineNoEmoji(formatBattleReport(runState, currentEndgameRank));
     const copied = await bridgeRef.copyText(report);
     const msg = copied
-      ? "已复制渡劫战报 · 可直接前往讨论帖粘贴留念"
-      : "当前环境剪贴板受限，请重试复制";
+      ? "Run report copied. Paste it into a thread to share."
+      : "Clipboard unavailable. Try copying again.";
     endgameFeedback.hidden = true;
     endgameFeedback.textContent = "";
     showGlobalToast(msg);
@@ -7027,7 +7037,7 @@ async function boot(): Promise<void> {
 
   pvpRoomInput.addEventListener("input", () => {
     const cleaned = sanitizeRoomInput(pvpRoomInput.value) ?? "8848";
-    pvpRoomShareHint.textContent = `双开标签页或发给牌手同输 #${cleaned}（?room=${cleaned}）即可实时引雷过阵`;
+    pvpRoomShareHint.textContent = `Open another tab or share room code #${cleaned} (?room=${cleaned}) to start a live match.`;
   });
 
   pvpRoomInput.addEventListener("keydown", (ev) => {
@@ -7041,7 +7051,7 @@ async function boot(): Promise<void> {
     const raw = pvpRoomInput.value.trim();
     const code = sanitizeRoomInput(raw || "8848");
     if (!code) {
-      showGlobalToast("房间暗号需为 4–8 位字母或数字（例如 8848）");
+      showGlobalToast("Enter a room code of 4–8 letters or digits, such as 8848.");
       return;
     }
     pvpRoomInput.value = code;
@@ -7103,8 +7113,8 @@ async function boot(): Promise<void> {
     const ok = await bridgeRef.copyText(report);
     showGlobalToast(
       ok
-        ? "已复制引雷论剑战报与仙台暗号，快去分享约战"
-        : "当前环境剪贴板受限，请重试复制"
+        ? "Arena report and room code copied."
+        : "Clipboard unavailable. Try copying again."
     );
   });
 
@@ -7263,11 +7273,11 @@ async function boot(): Promise<void> {
 
     audio.playResonance(3);
     ugcFeedback.textContent = net.isBackendOnline()
-      ? "投稿成功 · 新名场面已同步至全站仙坊"
-      : "投稿成功 · 新名场面已保存至本地仙坊";
+      ? "Submission published to Card Foundry."
+      : "Submission saved locally to Card Foundry.";
     ugcFeedback.className = "ugc-feedback is-ok";
     renderWorkshopDrawerContent();
-    showGlobalToast("造梗投稿已题榜上墙");
+    showGlobalToast("Card Foundry entry posted");
   });
 
   closeSettingsBtn.addEventListener("click", () => {
@@ -7284,7 +7294,7 @@ async function boot(): Promise<void> {
     }
     closeAllDrawers();
     openPackStage("starter");
-    showGlobalToast("已切换至「今日天时同种挑战」，重新拆匣启程");
+    showGlobalToast("Daily Pulse Trial selected. Open a casket to start.");
   });
 
   setModeFreeBtn.addEventListener("click", () => {
@@ -7296,7 +7306,7 @@ async function boot(): Promise<void> {
     }
     closeAllDrawers();
     openPackStage("starter");
-    showGlobalToast("已切换至「自由随机渡劫」，每局全新天象与守关配置");
+    showGlobalToast("Free Overclock selected. Each run rolls a new anomaly and gate lineup.");
   });
 
   settingsRecastBtn.addEventListener("click", () => {
@@ -7647,7 +7657,7 @@ async function boot(): Promise<void> {
       pvpRoomInput.value = launchRoom;
       pvpLineupWheels = buildDefaultPvpSquad();
       connectAndEnterLiveDuel("room", launchRoom, { silentOfflineFallback: true });
-      showGlobalToast(`已按仙台暗号 #${launchRoom} 连入引雷仙台`);
+      showGlobalToast(`Joined room #${launchRoom}`);
     } else if (myTrueCard) {
       openPackStage("starter");
     } else {
@@ -7661,7 +7671,7 @@ async function boot(): Promise<void> {
         pvpRoomInput.value = hashRoom;
         pvpLineupWheels = buildDefaultPvpSquad();
         connectAndEnterLiveDuel("room", hashRoom, { silentOfflineFallback: true });
-        showGlobalToast(`已按仙台暗号 #${hashRoom} 连入引雷仙台`);
+        showGlobalToast(`Joined room #${hashRoom}`);
       }
     });
   } finally {

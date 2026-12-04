@@ -125,11 +125,11 @@ export {
 export const STAGE_TARGETS = [300, 900, 2100, 4500] as const;
 
 export const STAGE_NAMES = [
-  "Lv.0 萌新入站",
-  "Lv.1 初窥门径",
-  "Lv.2 造轮熟手",
-  "Lv.3 社区中坚",
-  "T4 超频传说",
+  "Lv.0 Boot Sandbox",
+  "Lv.1 Relay Gate",
+  "Lv.2 Redline Rack",
+  "Lv.3 Final Audit",
+  "T4 Overclock",
 ] as const;
 
 export const TURNS_PER_STAGE = 4;
@@ -139,19 +139,6 @@ export const MIN_STARTER_SQUAD_SIZE = 3;
 export const PVE_MAX_FINAL_MULT = 3.2;
 export const PVP_MAX_FINAL_MULT = 2.6;
 export const SHIELD_REVIVE_VALUE = 22;
-
-const CN_TIERS = [
-  "一",
-  "二",
-  "三",
-  "四",
-  "五",
-  "六",
-  "七",
-  "八",
-  "九",
-  "十",
-] as const;
 
 export function getTurnsForStage(stage: number): number {
   if (stage <= 0) return 4;
@@ -171,9 +158,7 @@ export function getStageStatDrainScale(stage: number): number {
 export function getStageName(stage: number): string {
   if (stage <= 0) return STAGE_NAMES[0];
   if (stage <= 3) return STAGE_NAMES[stage]!;
-  const tier = stage - 3;
-  const label = CN_TIERS[tier - 1] ?? `${tier}`;
-  return `T4 · 无尽超频${label}重`;
+  return `T4 · Endless Overclock ${stage - 3}`;
 }
 
 export function getStageTarget(stage: number, weather?: DailyWeather): number {
@@ -395,7 +380,7 @@ function makeBossWheel(
   name: string,
   handle: string,
   starLevel: 1 | 2 | 3 = 1,
-  quote = "过得了我这关，再谈飞升！"
+  quote = "Clear my gate before you talk overclock."
 ): WheelDef {
   const arch = ARCHETYPE_DEFS[archId];
   const shortSkill =
@@ -442,34 +427,34 @@ export function buildPveBossProfile(
     const hero = makeBossWheel(
       "boss-s0-hero",
       "arch_iced_americano",
-      "复读水帖怪",
+      "Echo Bot",
       "spam_repeater",
       1,
-      "沙发！顶帖！抽两道劫雷就收工打卡！"
+      "First post! Draw twice and punch out."
     );
     const fellow1 = makeBossWheel(
       "boss-s0-a1",
       "arch_melon_rep",
-      "潜水围观号",
+      "Ghost Spectator",
       "lurk_melon",
       1,
-      "前排搬板凳看大佬引雷！"
+      "Front-row seat for the sparks."
     );
     const fighter: PvpFighter = {
       id: "boss-stage-0",
       username: "spam_repeater",
-      displayName: "复读水帖怪",
+      displayName: "Echo Bot",
       trustLevel: 1,
       avatarSeed: "boss:spam_repeater",
-      taunt: "沙发！顶帖！这片沙盒劫云红雷稀少，有本事把我轰下线！",
+      taunt: "First post! The sandbox is light on Red Bolts. Think you can knock me offline?",
       wheels: [hero, fellow1],
     };
     return {
       stage: 0,
       id: "boss-stage-0",
-      name: "复读水帖怪",
-      title: "新手沙盒 · 复读水帖怪",
-      subtitle: "8 道心 · 2 槽电路 · 清朗劫云",
+      name: "Echo Bot",
+      title: "Boot Sandbox · Echo Bot",
+      subtitle: "8 Core · 2 Slots · Clear Cloud",
       taunt: fighter.taunt,
       difficulty: "rookie",
       anomalyId: "boss_repeater",
@@ -483,42 +468,42 @@ export function buildPveBossProfile(
     const hero = makeBossWheel(
       "boss-s1-hero",
       "arch_429_router",
-      "白嫖伸手党",
+      "Free Tier Raider",
       "freebie_seeker",
       1,
-      "求源码！求喂饭！顺手切走你的雷池！"
+      "Drop the source. Write me a tutorial. I will take your pool too."
     );
     const fellow1 = makeBossWheel(
       "boss-s1-a1",
       "arch_iced_americano",
-      "催更夜猫子",
+      "Midnight Pinger",
       "night_urger",
       1,
-      "怎么还不更新？急用！"
+      "Patch live yet? I needed it yesterday."
     );
     const fellow2 = makeBossWheel(
       "boss-s1-a2",
       "arch_pantry_immortal",
-      "潜水白嫖仙",
+      "Silent Scavenger",
       "lurk_leech",
       1,
-      "默默凝好护盾转身就收功！"
+      "Raise the shield. Bank before they see it coming."
     );
     const fighter: PvpFighter = {
       id: "boss-stage-1",
       username: "freebie_seeker",
-      displayName: "白嫖伸手党",
+      displayName: "Free Tier Raider",
       trustLevel: 2,
       avatarSeed: "boss:freebie_seeker",
-      taunt: "求源码！求喂饭！红雷净白再凝盾，看谁攒雷更快！",
+      taunt: "I turn red to white and run behind shield. Race me to a full pool.",
       wheels: [hero, fellow1, fellow2],
     };
     return {
       stage: 1,
       id: "boss-stage-1",
-      name: "白嫖伸手党",
-      title: "Lv.1 守关者 · 白嫖伸手党",
-      subtitle: "11 道心 · 3 槽电路 · 净流稳守",
+      name: "Free Tier Raider",
+      title: "Lv.1 Gatekeeper · Free Tier Raider",
+      subtitle: "11 Core · 3 Slots · Clean Switch",
       taunt: fighter.taunt,
       difficulty: "normal",
       anomalyId: "boss_counter",
@@ -532,42 +517,42 @@ export function buildPveBossProfile(
     const hero = makeBossWheel(
       "boss-s2-hero",
       "arch_3am_warlord",
-      "429 熔断狂魔",
+      "429 Breaker",
       "rate_limit_fiend",
       1,
-      "红灯越亮并发越猛，小心你的雷池429泄压！"
+      "The hotter the lamps, the harder I push. Watch for 429 Overload."
     );
     const fellow1 = makeBossWheel(
       "boss-s2-a1",
       "arch_redlog_alchemist",
-      "红温显卡精",
+      "Redline GPU",
       "gpu_burner",
       1,
-      "满屏红灯正好炼丹倍增！"
+      "A rack full of red lamps is my kind of fuel."
     );
     const fellow2 = makeBossWheel(
       "boss-s2-a2",
       "arch_edge_walker",
-      "压线收功客",
+      "Razor Banker",
       "edge_runner",
       1,
-      "两盏红灯精准收功，一炮定乾坤！"
+      "Two lamps. One Bank. One clean hit."
     );
     const fighter: PvpFighter = {
       id: "boss-stage-2",
       username: "rate_limit_fiend",
-      displayName: "429 熔断狂魔",
+      displayName: "429 Breaker",
       trustLevel: 3,
       avatarSeed: "boss:rate_limit_fiend",
-      taunt: "429 高峰限流已拉响——敢不敢顶着两盏红灯跟我赌下一抽？",
+      taunt: "Peak throttle is on. Two lamps lit. Care to risk another draw?",
       wheels: [hero, fellow1, fellow2],
     };
     return {
       stage: 2,
       id: "boss-stage-2",
-      name: "429 熔断狂魔",
-      title: "Lv.2 守关者 · 429 熔断狂魔",
-      subtitle: "13 道心 · 3 槽电路 · 红温炼雷",
+      name: "429 Breaker",
+      title: "Lv.2 Gatekeeper · 429 Breaker",
+      subtitle: "13 Core · 3 Slots · Redline Forge",
       taunt: fighter.taunt,
       difficulty: "veteran",
       anomalyId: "boss_429_allin",
@@ -581,50 +566,50 @@ export function buildPveBossProfile(
     const hero = makeBossWheel(
       "boss-s3-hero",
       "arch_spoonfeed_guru",
-      "T4 终审主控",
+      "T4 Auditor",
       "sandbox_inquisitor",
       1,
-      "终审机房零容忍，开幕白雷验你成色！"
+      "Final audit. Your rig starts taking hits on boot."
     );
     const fellow1 = makeBossWheel(
       "boss-s3-a1",
       "arch_429_router",
-      "铁面切流卫",
+      "Trunk Guard",
       "gate_router",
       1,
-      "首红净白，顺手削平你的雷池！"
+      "First Red Bolt turns white. Say goodbye to some of your pool."
     );
     const fellow2 = makeBossWheel(
       "boss-s3-a2",
       "arch_vibe_allin",
-      "压测并发机",
+      "Stress Tester",
       "stress_cannon",
       1,
-      "全负荷压测，带灯并发倍增！"
+      "Full load. Every alert throws more power into my threads."
     );
     const fellow3 = makeBossWheel(
       "boss-s3-a3",
       "arch_sandbox_pass",
-      "终审绿盾官",
+      "Aegis Auditor",
       "audit_hammer",
       1,
-      "绿盾护体，收功化雷轰穿全场！"
+      "Boot with shield. Bank and send it all right back."
     );
     const fighter: PvpFighter = {
       id: "boss-stage-3",
       username: "sandbox_inquisitor",
-      displayName: "T4 终审主控",
+      displayName: "T4 Auditor",
       trustLevel: 4,
       avatarSeed: "boss:sandbox_inquisitor",
-      taunt: "终审天劫大阵已开——拼过本座四槽电路，便准你突破 T4 超频！",
+      taunt: "Final Audit is live. Beat my four-slot circuit and T4 is yours.",
       wheels: [hero, fellow1, fellow2, fellow3],
     };
     return {
       stage: 3,
       id: "boss-stage-3",
-      name: "T4 终审主控",
-      title: "渡劫终审真君 · T4 终审主控",
-      subtitle: "15 道心 · 4 槽电路 · 满压劫云",
+      name: "T4 Auditor",
+      title: "Final Audit · T4 Auditor",
+      subtitle: "15 Core · 4 Slots · Full Cloud",
       taunt: fighter.taunt,
       difficulty: "master",
       anomalyId: "boss_judge",
@@ -647,10 +632,10 @@ export function buildPveBossProfile(
     makeBossWheel(
       `boss-endless-${stage}-hero`,
       heroArch,
-      `天劫${CN_TIERS[tier - 1] ?? tier}重剑仙`,
+      `Depth ${tier} Blade`,
       `tribulation_lord_${tier}`,
       star,
-      `踏入天劫${CN_TIERS[tier - 1] ?? tier}重，且接满编串联重雷！`
+      `You reached depth ${tier}. Now take a fully wired volley.`
     ),
   ];
 
@@ -679,10 +664,10 @@ export function buildPveBossProfile(
   const fighter: PvpFighter = {
     id: `boss-endless-${stage}`,
     username: `tribulation_lord_${tier}`,
-    displayName: `${stageLabel}镇守仙`,
+    displayName: `${stageLabel} Warden`,
     trustLevel: 4,
     avatarSeed: `boss:endless:${seed}:${stage}`,
-    taunt: `欢迎踏入${stageLabel}！满编 ★${star} 四槽大阵在此恭候！`,
+    taunt: `Welcome to ${stageLabel}. Four slots at ★${star} are waiting for you.`,
     wheels: bossWheels,
   };
 
@@ -690,8 +675,8 @@ export function buildPveBossProfile(
     stage,
     id: fighter.id,
     name: fighter.displayName,
-    title: `${stageLabel} · 镇界真仙`,
-    subtitle: `${bossHp} 道心 · 4 槽 ★${star} · 天劫雷池`,
+    title: `${stageLabel} · Depth Warden`,
+    subtitle: `${bossHp} Core · 4 Slots ★${star} · Full Cloud`,
     taunt: fighter.taunt,
     difficulty: "master",
     anomalyId: "surge_open",
@@ -708,11 +693,11 @@ function makePlayerCombatFighter(
   return {
     id: user.id || `pve-${user.username}`,
     username: user.username || "daoist",
-    displayName: user.name || user.username || "本命道友",
+    displayName: user.name || user.username || "Signature Core",
     trustLevel: user.trustLevel,
     avatarSeed: `player:${user.username}`,
     avatarUrl: user.avatarUrl,
-    taunt: "四槽引雷，何惜一战！",
+    taunt: "Four slots live. Send the storm.",
     wheels: wheels
       .slice(0, MAX_WHEELS)
       .map((w) => ({ ...w, tags: [...w.tags] })),
@@ -860,8 +845,8 @@ export interface ReplayRunOptions extends CreateRunOptions {
 const DEFAULT_USER_PROFILE: UserProfile = {
   id: "guest-ascender",
   username: "ascender",
-  name: "渡劫道友",
-  initials: "渡",
+  name: "Circuit Pilot",
+  initials: "CP",
   trustLevel: 1,
   avatarUrl: null,
   isGuest: true,
@@ -873,9 +858,9 @@ const DEFAULT_DAILY_PULSE: DailyPulse = {
   weather: {
     id: "clear_rack",
     date: "2026-11-15",
-    title: "标准机房",
-    subtitle: "全绿在线 · 标准雷云",
-    desc: "标准机房渡劫环境，凭四槽串联电路与收功博弈定胜负。",
+    title: "Standard Rack",
+    subtitle: "All Green · Standard Cloud",
+    desc: "A four-slot circuit and a standard cloud. Win by timing your Bank.",
   },
 };
 
@@ -993,7 +978,7 @@ function finalizeDuelOutcomeIfFinished(
     const lastRes: TurnResolution = {
       cardId: boss.id,
       side: "left",
-      outcomeText: `成功引雷轰破【${boss.name}】，斩获 +${gainedRep} 渡劫声望！`,
+      outcomeText: `Defeated [${boss.name}] · +${gainedRep} Score`,
       statsBefore: state.stats,
       statsAfter: nextStats,
       baseAdded: boss.rewardRep,
@@ -1052,8 +1037,8 @@ function finalizeDuelOutcomeIfFinished(
     stat: "energy",
     turn: turnInStage,
     stage: state.stage,
-    title: `道心破碎 · 惜败于【${boss.name}】`,
-    epitaph: `在第 ${duel.roundNumber} 幕齐射被 @${boss.fighter.username} 劫雷击碎道心，止步 ${getStageName(state.stage)}。`,
+    title: `Core breached · Lost to [${boss.name}]`,
+    epitaph: `Round ${duel.roundNumber} volley from @${boss.fighter.username} breached your Core. Run ended at ${getStageName(state.stage)}。`,
   };
 
   return {
@@ -1485,13 +1470,13 @@ export function previewChoice(
 ): ChoicePreview {
   return {
     side,
-    label: side === "left" ? "继续引雷" : "主动收功",
+    label: side === "left" ? "Draw Surge" : "Bank & Fire",
     impactDots: { energy: 0, sanity: 0, quota: 0 },
     triggeredSlotIndices: [],
     slotPreviews: state.wheels.map((w, slotIndex) => ({
       slotIndex,
       wheelName: w.name,
-      badge: `${slotIndex + 1}号槽`,
+      badge: `${slotIndex + 1} Slot`,
     })),
   };
 }

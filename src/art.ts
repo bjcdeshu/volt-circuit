@@ -7,6 +7,7 @@ import type {
   HoloRarity,
   WheelDef,
 } from "./types";
+import { BUILD_PILLAR_MAP } from "./data/archetypes.ts";
 import { attachHoloCardPhysics, type HoloTiltHandle } from "./pack3d";
 import {
   createCardBackTalismanSvg,
@@ -116,7 +117,7 @@ function pickTarotTheme(card: EventCard, h: number): TarotTheme {
   }
 
   const cat = `${card.category}${card.title}`;
-  if (/咖啡|摸鱼|睡|茶|养生|日常/.test(cat)) {
+  if (/coffee|off grid|tea|break|sleep|\u5496\u5561|\u6478\u9c7c|\u7761|\u8336|\u517b\u751f|\u65e5\u5e38/i.test(cat)) {
     return {
       bgTop: "#0a1c1d",
       bgBot: "#05070e",
@@ -126,7 +127,7 @@ function pickTarotTheme(card: EventCard, h: number): TarotTheme {
       motif: "oasis",
     };
   }
-  if (/开源|仓库|Star|文档|社区/.test(cat)) {
+  if (/open source|repo|star|docs|community|\u5f00\u6e90|\u4ed3\u5e93|\u6587\u6863|\u793e\u533a/i.test(cat)) {
     return {
       bgTop: "#0c1828",
       bgBot: "#05070e",
@@ -136,7 +137,7 @@ function pickTarotTheme(card: EventCard, h: number): TarotTheme {
       motif: "constellation",
     };
   }
-  if (/算力|额度|节点|账单|白嫖|抽风/.test(cat)) {
+  if (/compute|quota|node|invoice|scavenger|free tier|\u7b97\u529b|\u989d\u5ea6|\u8282\u70b9|\u8d26\u5355|\u767d\u5ad6|\u62bd\u98ce/i.test(cat)) {
     return {
       bgTop: "#0e1528",
       bgBot: "#05070e",
@@ -146,7 +147,7 @@ function pickTarotTheme(card: EventCard, h: number): TarotTheme {
       motif: "lightning",
     };
   }
-  if (/硬核|源码|重构|环境|性能|沙盒/.test(cat)) {
+  if (/bare metal|source|refactor|environment|performance|sandbox|\u786c\u6838|\u6e90\u7801|\u91cd\u6784|\u73af\u5883|\u6027\u80fd|\u6c99\u76d2/i.test(cat)) {
     return {
       bgTop: "#181012",
       bgBot: "#05070e",
@@ -698,7 +699,7 @@ export function createTarotIllustration(card: EventCard): SVGSVGElement {
     "letter-spacing": isBoss ? "1.6" : "2",
     opacity: isBoss ? "0.96" : "0.82",
   });
-  numText.textContent = isBoss ? "镇关主将 · 守关考官" : `ARCANA · ${roman}`;
+  numText.textContent = isBoss ? "BOSS · GATEKEEPER" : `ARCANA · ${roman}`;
   svg.appendChild(numText);
 
   return svg;
@@ -1421,7 +1422,7 @@ function renderExplicitForegroundAccessory(
         "font-weight": "900",
         "letter-spacing": "0.4",
       });
-      badgeText.textContent = "雷429";
+      badgeText.textContent = "429";
 
       fgLayer.append(
         svgEl("path", {
@@ -2592,7 +2593,7 @@ export function buildHoloCardElement(
   if (opts?.isHero) {
     const heroTag = document.createElement("span");
     heroTag.className = "holo-hero-tag";
-    heroTag.textContent = "主将";
+    heroTag.textContent = "CORE";
     topLeft.appendChild(heroTag);
   }
 
@@ -2600,6 +2601,8 @@ export function buildHoloCardElement(
   pillarBadge.className = "holo-pillar-badge";
   pillarBadge.dataset.pillar = pillar;
   pillarBadge.textContent = PILLAR_SEAL_CHARS[pillar];
+  pillarBadge.title = BUILD_PILLAR_MAP[pillar].label;
+  pillarBadge.setAttribute("aria-label", BUILD_PILLAR_MAP[pillar].label);
 
   const rarityBadge = document.createElement("span");
   rarityBadge.className = "holo-rarity-badge";
@@ -2608,7 +2611,7 @@ export function buildHoloCardElement(
 
   const starPips = document.createElement("span");
   starPips.className = "holo-star-pips";
-  starPips.setAttribute("aria-label", `${starLevel}星`);
+  starPips.setAttribute("aria-label", `${starLevel} Star Rating`);
   starPips.textContent = "★".repeat(starLevel);
 
   topLeft.append(pillarBadge, rarityBadge, starPips);
@@ -2616,7 +2619,7 @@ export function buildHoloCardElement(
   const serialSpan = document.createElement("span");
   serialSpan.className = "holo-serial";
   const baseSerial = stripPictographs(wheel.fellow?.serialNo || wheel.code);
-  serialSpan.textContent = opts?.isRemote ? `云池 · ${baseSerial}` : baseSerial;
+  serialSpan.textContent = opts?.isRemote ? `Cloud · ${baseSerial}` : baseSerial;
 
   topRow.append(topLeft, serialSpan);
 
@@ -2662,15 +2665,15 @@ export function buildHoloCardElement(
       const firstPartner = stripPictographs(swornPartners[0]!);
       swornPill.textContent =
         swornPartners.length > 1
-          ? `结义 @${firstPartner}+${swornPartners.length - 1}`
-          : `结义 @${firstPartner}`;
+          ? `Bond @${firstPartner}+${swornPartners.length - 1}`
+          : `Bond @${firstPartner}`;
       metaStrip.appendChild(swornPill);
     }
 
     if (assistCount > 0) {
       const assistBadge = document.createElement("span");
       assistBadge.className = "holo-assist-badge";
-      assistBadge.textContent = `助阵 ${assistCount}`;
+      assistBadge.textContent = `Assists ${assistCount}`;
       metaStrip.appendChild(assistBadge);
     }
 
@@ -2711,7 +2714,7 @@ export function buildHoloCardElement(
   if (opts?.showQuote !== false && quoteText) {
     const quoteP = document.createElement("p");
     quoteP.className = "holo-quote";
-    quoteP.textContent = `「${quoteText}」`;
+    quoteP.textContent = `“${quoteText}”`;
     inner.appendChild(quoteP);
   }
 
@@ -2724,7 +2727,7 @@ export function buildHoloCardElement(
   if (restTurns > 0) {
     const restBadge = document.createElement("div");
     restBadge.className = "holo-rest-badge";
-    restBadge.textContent = `调息 · ${restTurns}回合`;
+    restBadge.textContent = `Rest · ${restTurns} R`;
     cardEl.appendChild(restBadge);
   }
 

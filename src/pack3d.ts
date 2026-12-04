@@ -114,8 +114,8 @@ const TIER_PALETTES: Record<PackVisualTier, TierPalette> = {
     accentMain: "#7FD1C1",
     accentSub: "#C9A45C",
     foilTint: [0.5, 0.82, 0.76],
-    crestGlyph: "启",
-    editionTag: "机房初铸 · 启灵光刻黑匣",
+    crestGlyph: "B",
+    editionTag: "Boot Wafer Casket",
   },
   lv1: {
     bgDeep: "#05070E",
@@ -124,8 +124,8 @@ const TIER_PALETTES: Record<PackVisualTier, TierPalette> = {
     accentMain: "#7FB2D8",
     accentSub: "#C9A45C",
     foilTint: [0.5, 0.7, 0.85],
-    crestGlyph: "算",
-    editionTag: "筑基上机 · 冰硅阵列灵匣",
+    crestGlyph: "C",
+    editionTag: "Cryo Silicon Array",
   },
   lv2: {
     bgDeep: "#05070E",
@@ -134,8 +134,8 @@ const TIER_PALETTES: Record<PackVisualTier, TierPalette> = {
     accentMain: "#D8863E",
     accentSub: "#E2C280",
     foilTint: [0.85, 0.64, 0.36],
-    crestGlyph: "破",
-    editionTag: "金丹破阵 · 赤铜流火灵匣",
+    crestGlyph: "R",
+    editionTag: "Redline Copper Casket",
   },
   lv3: {
     bgDeep: "#05070E",
@@ -144,8 +144,8 @@ const TIER_PALETTES: Record<PackVisualTier, TierPalette> = {
     accentMain: "#E2C280",
     accentSub: "#C9A45C",
     foilTint: [0.89, 0.76, 0.48],
-    crestGlyph: "劫",
-    editionTag: "机房渡劫 · 黑金光刻天命匣",
+    crestGlyph: "O",
+    editionTag: "Black Gold Overclock",
   },
   daily: {
     bgDeep: "#05070E",
@@ -154,8 +154,8 @@ const TIER_PALETTES: Record<PackVisualTier, TierPalette> = {
     accentMain: "#7FD1C1",
     accentSub: "#E2C280",
     foilTint: [0.5, 0.82, 0.76],
-    crestGlyph: "印",
-    editionTag: "值守赐福 · 青玉校验灵匣",
+    crestGlyph: "J",
+    editionTag: "Jade Audit Casket",
   },
 };
 
@@ -305,7 +305,7 @@ function renderFrontPackCanvas(
 
   const pal = TIER_PALETTES[tier];
   const vIdx = ((variantIndex % 3) + 3) % 3;
-  const lotCode = ["批次·甲壹", "批次·乙贰", "批次·丙叁"][vIdx] ?? "批次·甲壹";
+  const lotCode = ["LOT A01", "LOT B02", "LOT C03"][vIdx] ?? "LOT A01";
 
   // 1. Obsidian Silicon-Wafer & Matte-Gold Foil Base Gradient
   const baseGrad = ctx.createLinearGradient(0, 0, W * 0.85, H);
@@ -381,7 +381,7 @@ function renderFrontPackCanvas(
   ctx.font = `700 18px ${SANS_STACK}`;
   ctx.fillStyle = "rgba(243, 234, 214, 0.88)";
   ctx.textAlign = "left";
-  ctx.fillText("机房渡劫 · 黑金光刻灵匣", 44, 152);
+  ctx.fillText("BLACK GOLD · WAFER CASKET", 44, 152);
   ctx.textAlign = "right";
   ctx.fillStyle = pal.accentMain;
   ctx.fillText(lotCode, W - 44, 152);
@@ -428,7 +428,7 @@ function renderFrontPackCanvas(
   ctx.font = `800 22px ${SANS_STACK}`;
   ctx.fillStyle = "#E2C280";
   ctx.textAlign = "center";
-  ctx.fillText("敕封 · 横划破匣启阵  >>", W * 0.5, tearY + 5);
+  ctx.fillText("SLIDE TO RIP  >>", W * 0.5, tearY + 5);
   ctx.restore();
 
   // 4. Double Matte-Gold Wafer Alignment Frame (tightened 4px-6px wafer radius)
@@ -469,7 +469,7 @@ function renderFrontPackCanvas(
   if (weatherChip) {
     ctx.save();
     ctx.font = `700 22px ${SANS_STACK}`;
-    const chipLabel = fitText(ctx, `「${weatherChip}」`, W - 180);
+    const chipLabel = fitText(ctx, `“${weatherChip}”`, W - 180);
     const textW = ctx.measureText(chipLabel).width;
     const plaqueW = Math.max(220, textW + 52);
     const plaqueH = 46;
@@ -578,7 +578,7 @@ function renderFrontPackCanvas(
   // Lower seal inscription plaque
   ctx.font = `700 15px ${SANS_STACK}`;
   ctx.fillStyle = "#E2C280";
-  ctx.fillText("道法即代码 · 光刻灵印", 0, 66);
+  ctx.fillText("VOLT CIRCUIT · WAFER SEAL", 0, 66);
   ctx.restore();
 
   // 7. Edition Tag, Hot-Stamped Classical Title & Subtitle
@@ -588,7 +588,7 @@ function renderFrontPackCanvas(
   ctx.fillStyle = pal.accentMain;
   ctx.fillText(pal.editionTag, W * 0.5, 756);
 
-  const rawTitle = title || "机房渡劫光刻灵匣";
+  const rawTitle = title || "HOLO WAFER CASKET";
   const maxTitleW = W - 108;
   let titleFontPx = 54;
   ctx.font = `600 ${titleFontPx}px ${SERIF_STACK}`;
@@ -632,7 +632,7 @@ function renderFrontPackCanvas(
 
   ctx.font = `700 17px ${SANS_STACK}`;
   ctx.fillStyle = "#E2C280";
-  ctx.fillText("匣藏三尊道友全息卡 · 可周天翻转鉴宝", W * 0.5, 929);
+  ctx.fillText("3 HOLO UNIT CARDS · ROTATE TO INSPECT", W * 0.5, 929);
   ctx.restore();
 
   return canvas;
@@ -706,10 +706,10 @@ function renderBackPackCanvas(
   ctx.textAlign = "center";
   ctx.font = `600 26px ${SERIF_STACK}`;
   ctx.fillStyle = "#F3EAD6";
-  ctx.fillText("机房渡劫 · 黑金光刻护道灵匣", W * 0.5, 304);
+  ctx.fillText("VOLT CIRCUIT · BLACK GOLD SERIES", W * 0.5, 304);
   ctx.font = `700 18px ${SANS_STACK}`;
   ctx.fillStyle = pal.accentMain;
-  ctx.fillText(`规制 · 内封三尊道友全息卡 · 晶圆批次 0x0${vIdx + 1}`, W * 0.5, 344);
+  ctx.fillText(`CONTENTS: 3 HOLO UNITS · WAFER LOT 0x0${vIdx + 1}`, W * 0.5, 344);
   ctx.restore();
 
   // Rarity Seal-Rate Plaque
@@ -724,13 +724,13 @@ function renderBackPackCanvas(
   ctx.textAlign = "left";
   ctx.font = `800 22px ${SANS_STACK}`;
   ctx.fillStyle = "#E2C280";
-  ctx.fillText("【晶圆灵匣品阶封入率公示】", 104, 458);
+  ctx.fillText("WAFER DROP RATES", 104, 458);
 
   const rows: Array<[string, string, string]> = [
-    ["传世天命 · 黑金主宰", "4.5%", "#E2C280"],
-    ["洞天真君 · 青玉宗师", "16.5%", "#7FD1C1"],
-    ["筑基剑修 · 冰硅干员", "39.0%", "#7FB2D8"],
-    ["江湖散修 · 结缘牌手", "40.0%", "#CBD5E1"],
+    ["Black Gold", "4.5%", "#E2C280"],
+    ["Jade Master", "16.5%", "#7FD1C1"],
+    ["Cryo Operative", "39.0%", "#7FB2D8"],
+    ["Grid Runner", "40.0%", "#CBD5E1"],
   ];
   rows.forEach(([label, pct, col], idx) => {
     const ry = 512 + idx * 46;
@@ -771,10 +771,10 @@ function renderBackPackCanvas(
   ctx.textAlign = "center";
   ctx.font = `600 26px ${SERIF_STACK}`;
   ctx.fillStyle = "#F3EAD6";
-  ctx.fillText("天劫敕封", sx, sy - 6);
+  ctx.fillText("FACTORY SEAL", sx, sy - 6);
   ctx.font = `700 16px ${SANS_STACK}`;
   ctx.fillStyle = "#E2C280";
-  ctx.fillText("机房道院监制", sx, sy + 28);
+  ctx.fillText("RACK CONTROL", sx, sy + 28);
 
   // 3-Bit Binary Trigram Lithography Verification Plaque at right
   const bx = 348;
@@ -833,13 +833,13 @@ function renderBackPackCanvas(
   ctx.font = `600 22px ${SERIF_STACK}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText("验", bx + bw - 46, by + 45);
+  ctx.fillText("V", bx + bw - 46, by + 45);
   ctx.textBaseline = "alphabetic";
 
   ctx.fillStyle = "#E2C280";
   ctx.font = `700 15px ${SANS_STACK}`;
   ctx.textAlign = "center";
-  ctx.fillText(`三爻光刻校验 · 卷字 0x403-${vIdx + 1}`, bx + bw * 0.5, by + bh - 18);
+  ctx.fillText(`WAFER CHECKSUM · 0x403-${vIdx + 1}`, bx + bw * 0.5, by + bh - 18);
   ctx.restore();
 
   // Center Vertical Foil-Seal Fin Overlay (Authentic booster pack center weld seam)
@@ -1070,7 +1070,7 @@ vec3 evalPackSurface(vec2 uv, float side, float strip, out float peelOut) {
     smoothstep(0.09, 0.18, uClamped) *
     smoothstep(0.09, 0.18, 1.0 - uClamped) *
     smoothstep(0.12, 0.20, vClamped) *
-    (1.0 - smoothstep(0.75, 0.81, vClamped));
+ (1.0 - smoothstep(0.75, 0.81, vClamped));
 
   float mylarCrease = 0.0036 *
     sin(uClamped * 27.0 + vClamped * 19.0) *
@@ -1507,7 +1507,7 @@ vec3 rainbowSpectrum(float t) {
 void main() {
   // Smooth radial screen-edge fade: strictly 0.0 before reaching within 12% of expanded canvas edge!
   float edgeFade = (1.0 - smoothstep(0.64, 0.88, abs(vNdc.x))) *
-                   (1.0 - smoothstep(0.64, 0.88, abs(vNdc.y)));
+ (1.0 - smoothstep(0.64, 0.88, abs(vNdc.y)));
   if (edgeFade <= 0.0005) {
     discard;
   }
@@ -1974,7 +1974,7 @@ export function mountPack3DStage(options: Pack3DSceneOptions): Pack3DController 
   const canvas = document.createElement("canvas");
   canvas.className = "pack3d-canvas";
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", `${options.title} 3D 铝箔卡包`);
+  canvas.setAttribute("aria-label", `${options.title} 3D Foil Pack`);
   stageWrap.appendChild(canvas);
   container.appendChild(stageWrap);
 

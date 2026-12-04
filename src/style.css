@@ -3059,7 +3059,7 @@ button:disabled {
 
 .clash-drop-zone[data-drag-active="true"]::after,
 .clash-drop-zone.is-drag-over::after {
-  content: "松手落印出战";
+  content: "Release to deploy";
   position: absolute;
   left: 50%;
   bottom: 8px;

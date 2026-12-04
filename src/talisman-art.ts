@@ -56,10 +56,10 @@ export const PILLAR_LITH_COLORS: Record<BuildPillarId, string> = {
 };
 
 export const PILLAR_SEAL_CHARS: Record<BuildPillarId, string> = {
-  berserk: "狂",
-  drama: "破",
-  hoarder: "奇",
-  guardian: "镇",
+  berserk: "F",
+  drama: "B",
+  hoarder: "S",
+  guardian: "A",
 };
 
 const P = TALISMAN_PALETTE;
@@ -431,7 +431,7 @@ export function createCinnabarSealSvg(label: string, variant: SealVariant = "cin
   const v: SealVariant = variant in SEAL_COLORS ? variant : "cinnabar";
   const colors = SEAL_COLORS[v];
   const text = (label ?? "").trim();
-  const chars = Array.from(text.length > 0 ? text : "印").slice(0, 4);
+  const chars = Array.from(text.length > 0 ? text : "V").slice(0, 4);
   const svg = makeSvg("0 0 36 36", `talisman-seal talisman-seal--${v}`, chars.join(""));
   const seed = hashStr(`${chars.join("")}|${v}`);
   const rnd = rngFrom(seed ^ 0x9e3779b9);
@@ -511,33 +511,33 @@ export function createCinnabarSealSvg(label: string, variant: SealVariant = "cin
 export function getCardSealChar(kind: CombatCardKind): { seal: string; variant: SealVariant } {
   switch (kind) {
     case "strike":
-      return { seal: "狂", variant: "cinnabar" };
+      return { seal: "F", variant: "cinnabar" };
     case "espresso":
-      return { seal: "狂", variant: "gold" };
+      return { seal: "F", variant: "gold" };
     case "repeater":
-      return { seal: "狂", variant: "gold" };
+      return { seal: "F", variant: "gold" };
     case "duel":
-      return { seal: "破", variant: "cinnabar" };
+      return { seal: "B", variant: "cinnabar" };
     case "melon":
-      return { seal: "破", variant: "cinnabar" };
+      return { seal: "B", variant: "cinnabar" };
     case "storm429":
-      return { seal: "奇", variant: "cinnabar" };
+      return { seal: "S", variant: "cinnabar" };
     case "steal":
-      return { seal: "奇", variant: "ink" };
+      return { seal: "S", variant: "ink" };
     case "unplug":
-      return { seal: "奇", variant: "jade" };
+      return { seal: "S", variant: "jade" };
     case "mute":
-      return { seal: "奇", variant: "cinnabar" };
+      return { seal: "S", variant: "cinnabar" };
     case "qin_ward":
-      return { seal: "镇", variant: "gold" };
+      return { seal: "A", variant: "gold" };
     case "vps_shield":
-      return { seal: "镇", variant: "jade" };
+      return { seal: "A", variant: "jade" };
     case "dodge":
-      return { seal: "镇", variant: "jade" };
+      return { seal: "A", variant: "jade" };
     case "peach":
-      return { seal: "镇", variant: "jade" };
+      return { seal: "A", variant: "jade" };
     default:
-      return { seal: "克", variant: "gold" };
+      return { seal: "C", variant: "gold" };
   }
 }
 
@@ -641,7 +641,7 @@ export function createJadeHpBarElement(
   bar.setAttribute("data-hp", String(cur));
   bar.setAttribute("data-max-hp", String(max));
   bar.setAttribute("role", "img");
-  bar.setAttribute("aria-label", `道心 ${cur}/${max}`);
+  bar.setAttribute("aria-label", `Core ${cur}/${max}`);
   for (let i = 0; i < max; i++) {
     const pip = document.createElement("span");
     const full = i < cur;
@@ -1387,7 +1387,7 @@ const paintMute: ArtPainter = (ctx) => {
     "dominant-baseline": "central",
     fill: ETCH_PAPER,
   });
-  t.textContent = "禁";
+  t.textContent = "X";
   line(g, "M56 94 V90 A4 4 0 0 1 64 90 V94", ETCH_GOLD, 2);
   el(g, "rect", { x: 53, y: 93, width: 14, height: 11, rx: 1.5, fill: bronzeFill(defs), stroke: ETCH_GOLD, "stroke-width": W2 });
   el(g, "circle", { cx: 60, cy: 98, r: 1.4, fill: WAFER_DEEP });
@@ -1667,7 +1667,7 @@ export function createEtchedCrestSvg(kind: CombatCardKind, pillar?: BuildPillarI
 /* PvE boss portraits (viewBox 0 0 120 120, obsidian wafer shrine)     */
 /* ------------------------------------------------------------------ */
 
-const BOSS_NAMES = ["复读水帖怪", "白嫖伸手党", "429熔断狂魔", "T4终审主控"] as const;
+const BOSS_NAMES = ["Echo Bot", "Free Tier Raider", "429 Breaker", "T4 Auditor"] as const;
 const DARK = "#05070e";
 
 function bossBase(stage: number, aura: string): { svg: SVGSVGElement; defs: SVGDefsElement; g: SVGGElement } {
@@ -2158,8 +2158,8 @@ export function createCardBackTalismanSvg(): SVGSVGElement {
   }
   el(svg, "circle", { cx: 40, cy: 56, r: 13.5, fill: "#05070e", stroke: P.jade, "stroke-width": 0.75 });
   for (const [ch, y] of [
-    ["渡", 50.8],
-    ["劫", 61.4],
+    ["V", 50.8],
+    ["C", 61.4],
   ] as Array<[string, number]>) {
     const t = el(svg, "text", {
       x: 40,

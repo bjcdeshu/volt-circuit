@@ -168,14 +168,21 @@ export type ShakeIntensity =
   | 4;
 
 export type ClashImpactTier = 1 | 2 | 3 | 4;
-export type ClashStampChar = "克" | "压" | "僵" | "斩";
+export type ClashStampChar = "\u514b" | "\u538b" | "\u50f5" | "\u65a9";
+
+const CLASH_STAMP_LABELS: Record<ClashStampChar, string> = {
+  "\u514b": "COUNTER",
+  "\u538b": "PRESS",
+  "\u50f5": "TIE",
+  "\u65a9": "FINISH",
+};
 
 export interface ClashImpactOptions {
   x: number;
   y: number;
   tier: 1 | 2 | 3 | 4;
   color?: string;
-  stampChar?: "克" | "压" | "僵" | "斩";
+  stampChar?: "\u514b" | "\u538b" | "\u50f5" | "\u65a9";
   isFinisher?: boolean;
 }
 
@@ -302,7 +309,7 @@ export interface StageVfxController {
     y: number;
     tier: 1 | 2 | 3 | 4;
     color?: string;
-    stampChar?: "克" | "压" | "僵" | "斩";
+    stampChar?: "\u514b" | "\u538b" | "\u50f5" | "\u65a9";
     isFinisher?: boolean;
   }): void;
   shakeStage(intensity?: ShakeIntensity): void;
@@ -321,13 +328,13 @@ function resolveImpactAccentColor(opts: ClashImpactOptions): string {
   if (opts.color && opts.color.trim().length > 0) {
     return opts.color;
   }
-  if (opts.isFinisher || opts.stampChar === "斩") {
+  if (opts.isFinisher || opts.stampChar === "\u65a9") {
     return "#d84b3e";
   }
-  if (opts.stampChar === "克") {
+  if (opts.stampChar === "\u514b") {
     return "#e2c280";
   }
-  if (opts.stampChar === "僵") {
+  if (opts.stampChar === "\u50f5") {
     return "#7fd1c1";
   }
   return opts.tier >= 3 ? "#e2c280" : "#c9a45c";
@@ -683,27 +690,28 @@ export function createStageVfx(
     c.lineTo(innerHalf - 4, innerHalf - 4 - tick);
     c.stroke();
 
-    // Calligraphic single-character decree glyph (weight 600 + bold etched outline)
-    const fontPx = Math.round(st.baseSize * 0.78);
-    c.font = `600 ${fontPx}px "Kaiti SC", "STKaiti", "Songti SC", "Noto Serif SC", serif`;
+    const label = CLASH_STAMP_LABELS[st.char];
+    const labelWidth = innerHalf * 2 - 18;
+    const fontPx = Math.round(st.baseSize * 0.35);
+    c.font = `600 ${fontPx}px monospace`;
     c.textAlign = "center";
     c.textBaseline = "middle";
     c.lineJoin = "round";
 
     c.strokeStyle = "#05070e";
     c.lineWidth = Math.max(7, fontPx * 0.09);
-    c.strokeText(st.char, 0, fontPx * 0.03);
+    c.strokeText(label, 0, fontPx * 0.03, labelWidth);
 
     c.strokeStyle = st.accentColor;
     c.lineWidth = Math.max(2.4, fontPx * 0.032);
-    c.strokeText(st.char, 0, fontPx * 0.03);
+    c.strokeText(label, 0, fontPx * 0.03, labelWidth);
 
     const glyphGrad = c.createLinearGradient(0, -fontPx * 0.46, 0, fontPx * 0.48);
     glyphGrad.addColorStop(0, "#f3ead6");
     glyphGrad.addColorStop(0.52, "#e2c280");
     glyphGrad.addColorStop(1, st.accentColor);
     c.fillStyle = glyphGrad;
-    c.fillText(st.char, 0, fontPx * 0.03);
+    c.fillText(label, 0, fontPx * 0.03, labelWidth);
 
     c.restore();
   }
@@ -1154,7 +1162,7 @@ export function createStageVfx(
       const isFinisher = Boolean(opts.isFinisher);
       const accentColor = resolveImpactAccentColor(opts);
       const secondaryColor =
-        isFinisher || opts.stampChar === "斩" ? "#e2c280" : "#c9a45c";
+        isFinisher || opts.stampChar === "\u65a9" ? "#e2c280" : "#c9a45c";
       const reduced = isReducedMotion();
 
       const rawX = toStageX(opts.x);

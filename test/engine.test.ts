@@ -648,7 +648,7 @@ describe("All 16 Circuit Component Archetypes (★1 / ★2 / ★3)", () => {
     expect(burst.pull?.boltsIntoPool).toBe(6);
     expect(burst.duel.seatA.shield).toBe(1);
     expect(burst.duel.seatA.hp).toBe(11);
-    expect(burst.pull?.star3CutIn?.archetypeTitle).toBe("续命冰美式");
+    expect(burst.pull?.star3CutIn?.archetypeTitle).toBe("Cold Brew Boost");
     duel = burst.duel;
 
     // Force mutual lethal volley where Seat A has higher pool (20 vs 16): higher volley locks 1 HP and wins!

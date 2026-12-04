@@ -349,7 +349,7 @@ export type AiDifficulty = "afk" | "rookie" | "normal" | "veteran" | "master";
 
 export type ClashVerdict = "counter" | "star" | "standoff" | "sudden_death";
 
-export type ClashStampChar = "轰" | "破" | "稳" | "斩" | "克" | "压" | "僵";
+export type ClashStampChar = "\u8f70" | "\u7834" | "\u7a33" | "\u65a9" | "\u514b" | "\u538b" | "\u50f5";
 
 export type CircuitBoltColor = "white" | "red";
 

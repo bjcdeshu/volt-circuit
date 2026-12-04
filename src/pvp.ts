@@ -343,7 +343,7 @@ export function applyOfflinePvpDraw(
       playerPull: null,
       rivalPull: null,
       volleyOutcome: null,
-      error: "本局引雷已结束",
+      error: "This match has ended.",
     };
   }
 
@@ -355,7 +355,7 @@ export function applyOfflinePvpDraw(
       playerPull: null,
       rivalPull: null,
       volleyOutcome: null,
-      error: playerRes.error ?? "当前无法继续引雷",
+      error: playerRes.error ?? "Draw unavailable.",
     };
   }
 
@@ -421,7 +421,7 @@ export function applyOfflinePvpBank(
       state,
       ok: false,
       volleyOutcome: null,
-      error: "本局引雷已结束",
+      error: "This match has ended.",
     };
   }
 
@@ -430,7 +430,7 @@ export function applyOfflinePvpBank(
       state,
       ok: false,
       volleyOutcome: null,
-      error: "本幕已停手，无法重复收功",
+      error: "You already stopped this round.",
     };
   }
 
@@ -440,7 +440,7 @@ export function applyOfflinePvpBank(
       state,
       ok: false,
       volleyOutcome: null,
-      error: bankRes.error ?? "当前无法收功",
+      error: bankRes.error ?? "Bank unavailable.",
     };
   }
 
@@ -461,7 +461,7 @@ export function applyOfflinePvpBank(
       state: syncPvpMatchFromDuel(state, curDuel),
       ok: false,
       volleyOutcome: null,
-      error: volleyRes.error ?? "雷池对轰结算失败",
+      error: volleyRes.error ?? "Volley resolution failed.",
     };
   }
 
@@ -483,7 +483,7 @@ export function applyOfflinePvpFilter(
     return {
       state,
       ok: false,
-      error: "本局引雷已结束",
+      error: "This match has ended.",
     };
   }
 
@@ -492,7 +492,7 @@ export function applyOfflinePvpFilter(
     return {
       state,
       ok: false,
-      error: filterRes.error ?? "始皇滤波不可用或本局已耗尽",
+      error: filterRes.error ?? "Phase Filter unavailable this match.",
     };
   }
 
@@ -513,7 +513,7 @@ export function applyPvpClashCommit(
       ok: false,
       resolved: false,
       outcome: null,
-      error: "本局引雷已结束",
+      error: "This match has ended.",
     };
   }
 
@@ -526,7 +526,7 @@ export function applyPvpClashCommit(
       ok: false,
       resolved: false,
       outcome: null,
-      error: "当前幕次已推进，请确认最新盘面后再操作",
+      error: "The round advanced. Check the latest board before acting.",
     };
   }
 
@@ -788,7 +788,7 @@ function buildLobbyFighterView(
     return {
       seat,
       username: "waiting_lao",
-      displayName: "待入阵道友",
+      displayName: "Pending Pilot",
       heroArchetype: defArch.id,
       heroTitle: defArch.title,
       heroPillar: defArch.pillar,
@@ -1049,23 +1049,23 @@ export function projectDuelRoomView(
 export function formatPvpReport(state: PvpMatchState): string {
   const outcomeTitle =
     state.winner === "player"
-      ? "【胜】道心稳固 · 机房电路引劫雷轰碎强敌！"
-      : "【败】道心震碎 · 择日重排电路再渡天劫！";
+      ? "WIN · Your Core held. The rival circuit is down."
+      : "LOSS · Core breached. Rewire and try again.";
   const roomBadge = state.roomCode
-    ? `暗号房 #${state.roomCode}`
-    : "全站残影演武";
+    ? `Room #${state.roomCode}`
+    : "Ghost Scrimmage";
   const daoHeartDisplay = (hp: number, maxHp: number) =>
-    `${Math.max(0, hp)}/${Math.max(1, maxHp)} 道心`;
+    `${Math.max(0, hp)}/${Math.max(1, maxHp)} Core`;
 
   const hero = state.player.wheels[0];
   const fellows = state.player.wheels.slice(1, 4);
   const heroLabel = hero
-    ? `本命【${hero.name} ★${hero.starLevel ?? 1}】`
-    : "孤身本命";
+    ? `Core [${hero.name} ★${hero.starLevel ?? 1}]`
+    : "Solo Core";
   const fellowLabel =
     fellows.length > 0
-      ? fellows.map((w) => `【${w.name} ★${w.starLevel ?? 1}】`).join(" → ")
-      : "无串联道友";
+      ? fellows.map((w) => ` [${w.name} ★${w.starLevel ?? 1}]`).join(" → ")
+      : "No linked units";
 
   const roundsPlayed = Math.max(1, state.duel.history.length);
   const maxThunderPool = state.duel.history.reduce(
@@ -1074,20 +1074,20 @@ export function formatPvpReport(state: PvpMatchState): string {
   );
   const filterBadge =
     state.duel.seatA.allInUsed || state.duel.seatB.allInUsed
-      ? "曾启始皇滤波"
-      : "未启始皇滤波";
+      ? "Phase Filter used"
+      : "Phase Filter unused";
   const recentLogs = state.duel.battleLog.slice(-3);
   const shareCode = state.roomCode ?? "8848";
 
   return [
-    `**【引雷过阵战报】VOLT CIRCUIT · 1v1 机房电路论剑**（${roomBadge}）`,
+    `**VOLT CIRCUIT · 1v1 RUN REPORT** (${roomBadge})`,
     `${outcomeTitle}`,
-    `- 对阵：**@${state.player.username}** (${daoHeartDisplay(state.playerHearts, state.playerMaxHearts)}) vs **@${state.rival.username}** (${daoHeartDisplay(state.rivalHearts, state.rivalMaxHearts)})`,
-    `- 战局：机房天象【${state.duel.anomaly.title}】· 共历 **${roundsPlayed} 幕引雷对轰**（单幕峰值雷池 ${maxThunderPool} 道劫雷 · ${filterBadge}）`,
-    `- 四槽电路：${heroLabel} → ${fellowLabel}`,
+    `- Matchup: **@${state.player.username}** (${daoHeartDisplay(state.playerHearts, state.playerMaxHearts)}) vs **@${state.rival.username}** (${daoHeartDisplay(state.rivalHearts, state.rivalMaxHearts)})`,
+    `- Anomaly: [${state.duel.anomaly.title}] · **${roundsPlayed} rounds** (peak pool ${maxThunderPool} · ${filterBadge})`,
+    `- Four-slot circuit:${heroLabel} → ${fellowLabel}`,
     ...(recentLogs.length > 0
-      ? [`- 终局高光：${recentLogs.join(" → ")}`]
+      ? [`- Final highlight:${recentLogs.join(" → ")}`]
       : []),
-    `> 不服来战？打开独立版输入房间暗号 **#${shareCode}**（或带 \`?room=${shareCode}\`）同台引雷过阵！`,
+    `> Rematch? Open Circuit Arena and enter room code **#${shareCode}** (or use \`?room=${shareCode}\`) to join!`,
   ].join("\n");
 }

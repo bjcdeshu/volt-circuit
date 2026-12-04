@@ -66,66 +66,66 @@ export const PILLAR_COUNTER_RING: Record<BuildPillarId, BuildPillarId> = {
 export const STAGE_ANOMALIES: Record<StageAnomalyId, StageAnomalyDef> = {
   clear_rack: {
     id: "clear_rack",
-    title: "标准机房",
-    shortLabel: "标准雷云",
-    desc: "标准渡劫雷云配比（首幕7白3红，逐幕递增），凭电路排布与收功博弈定胜负。",
-    iconGlyph: "稳",
+    title: "Standard Rack",
+    shortLabel: "Standard Cloud",
+    desc: "Round 1 starts with 7 White Bolts and 3 Red Bolts. The cloud grows each round. Wire your circuit and time your Bank.",
+    iconGlyph: "S",
     isPvpSymmetric: true,
   },
   night_3am: {
     id: "night_3am",
-    title: "凌晨三点机房",
-    shortLabel: "白雷+1·收功+1",
-    desc: "深夜超频时段：双方每幕劫云额外混入1道纯白雷，主动收功额外+1雷。",
-    iconGlyph: "狂",
+    title: "3AM Rack",
+    shortLabel: "+1 White · Bank +1",
+    desc: "Late-night overclock. Both clouds gain 1 White Bolt each round. Banking adds 1 to the pool.",
+    iconGlyph: "N",
     isPvpSymmetric: true,
   },
   storm_roll: {
     id: "storm_roll",
-    title: "高压雷云带",
-    shortLabel: "黑白各+1·收功+1",
-    desc: "高压对流席卷机房：双方每幕劫云额外混入1白1红，主动收功额外+1雷。",
-    iconGlyph: "滚",
+    title: "High Voltage Front",
+    shortLabel: "+1 White/Red · Bank +1",
+    desc: "Both clouds gain 1 White Bolt and 1 Red Bolt each round. Banking adds 1 to the pool.",
+    iconGlyph: "H",
     isPvpSymmetric: true,
   },
   surge_open: {
     id: "surge_open",
-    title: "始皇护航局",
-    shortLabel: "每幕开幕+1护盾",
-    desc: "始皇金光笼罩机柜：双方每幕开场自动额外凝结1点护盾。",
-    iconGlyph: "镇",
+    title: "Sovereign Escort",
+    shortLabel: "Open with +1 Shield",
+    desc: "Both pilots open each round with 1 extra shield.",
+    iconGlyph: "E",
     isPvpSymmetric: true,
   },
   boss_repeater: {
     id: "boss_repeater",
-    title: "新手沙盒",
-    shortLabel: "清朗劫云（红雷-1）",
-    desc: "萌新友好沙盒：每幕劫云减少1道红雷，放心引雷体验串联电路裂变。",
-    iconGlyph: "复",
+    title: "Boot Sandbox",
+    shortLabel: "Clear Cloud · -1 Red",
+    desc: "Each cloud has 1 fewer Red Bolt per round. A safe place to learn the circuit.",
+    iconGlyph: "B",
     isPvpSymmetric: false,
   },
   boss_counter: {
     id: "boss_counter",
-    title: "雷达窥探",
-    shortLabel: "逆风追雷",
-    desc: "守关者紧盯双方雷池水位，落后时会果断深抽追分。",
-    iconGlyph: "窥",
+    title: "Radar Sweep",
+    shortLabel: "Draw to Catch Up",
+    desc: "The Gatekeeper tracks both pools and draws deeper when behind.",
+    iconGlyph: "R",
     isPvpSymmetric: false,
   },
   boss_429_allin: {
     id: "boss_429_allin",
-    title: "429 高峰限流",
-    shortLabel: "第3幕起劫云扩容",
-    desc: "高峰期并发拥堵：第3幕起双方劫云额外+1白+1红，主动收功奖励+1雷。",
-    iconGlyph: "限",
+    title: "429 Throttle",
+    shortLabel: "Cloud Boost from R3",
+    desc: "From round 3, both clouds gain 1 White Bolt and 1 Red Bolt. Banking adds 1 to the pool.",
+    iconGlyph: "4",
     isPvpSymmetric: false,
   },
   boss_judge: {
     id: "boss_judge",
-    title: "终审天劫阵",
-    shortLabel: "满压劫云·收功+1",
-    desc: "T4 终审大阵：每幕劫云额外+1白+1红，主动收功额外+1雷。",
-    iconGlyph: "审",
+    title: "Final Audit",
+    shortLabel: "Full Cloud · Bank +1",
+    desc: "Both clouds gain 1 White Bolt and 1 Red Bolt each round. Banking adds 1 to the pool.",
+    iconGlyph: "T",
     isPvpSymmetric: false,
   },
 };
@@ -363,7 +363,7 @@ export function buildClashUnitSlots(
       star2Short: arch.star2Short,
       star3Short: arch.star3Short,
       desc: arch.desc,
-      quote: w.quote || w.fellow?.quote || "引雷入阵，万钧齐发！",
+      quote: w.quote || w.fellow?.quote || "Wire it up. Let the storm rip!",
       signatureCardKind: arch.signatureCardKind,
       accessoryId:
         w.accessoryId ?? w.fellow?.accessoryId ?? arch.defaultAccessory,
@@ -430,7 +430,7 @@ export function slotToWheelDef(slot: ClashUnitSlot): WheelDef {
     author: {
       username: slot.handle,
       trustLevel: slot.trustLevel,
-      initials: slot.name.slice(0, 2).toUpperCase() || "佬",
+      initials: slot.name.slice(0, 2).toUpperCase() || "P",
       notifyOptIn: false,
     },
     evaluate: arch.evaluate,
@@ -500,7 +500,7 @@ function runBoltThroughSlots(
     const boltColorIn = color;
     const boltsIn = pulses;
     let triggered = false;
-    let summary = "电流顺畅通过";
+    let summary = "Clean pass";
     let shieldDelta = 0;
     let poolBonusDelta = 0;
     let rivalPoolDelta = 0;
@@ -529,8 +529,8 @@ function runBoltThroughSlots(
             triggered = true;
             summary =
               rivalPoolDelta < 0
-                ? `红雷净白（${pulses}脉冲），削敌雷池${-rivalPoolDelta}雷`
-                : `红雷净白（${pulses}脉冲），截流+1雷`;
+                ? `Red Bolt turned white (${pulses} pulses), rival pool -${-rivalPoolDelta}`
+                : `Red Bolt turned white (${pulses} pulses), pool +1`;
           }
           break;
         }
@@ -541,14 +541,14 @@ function runBoltThroughSlots(
             pulses = Math.max(2, pulses + 1);
             shieldDelta += 1;
             triggered = true;
-            summary = `首道红雷净白（${pulses}脉冲）并凝1护盾`;
+            summary = `First Red Bolt turned white (${pulses} pulses) and +1 shield`;
           } else {
             const bonus = star === 1 ? 2 : 3;
             const sh = 1;
             poolBonusDelta += bonus;
             shieldDelta += sh;
             triggered = true;
-            summary = `反代容灾：红雷注+${bonus}雷并凝+${sh}护盾`;
+            summary = `Relay Failover: Red Bolt +${bonus} pool, +${sh} shield`;
           }
           break;
         }
@@ -557,7 +557,7 @@ function runBoltThroughSlots(
             slot.deployments += 1;
             poolBonusDelta += 2;
             triggered = true;
-            summary = "千锤锻雷：红雷亦迸发+2雷入池";
+            summary = "Pulse Forge: Red Bolt adds 2 to the pool";
           }
           break;
         }
@@ -565,7 +565,7 @@ function runBoltThroughSlots(
           const bonus = star === 1 ? 3 : star === 2 ? 4 : 5;
           poolBonusDelta += bonus;
           triggered = true;
-          summary = `挂人引战：红雷狂注+${bonus}雷`;
+          summary = `Flame Thread: Red Bolt +${bonus} pool`;
           break;
         }
         default:
@@ -587,7 +587,7 @@ function runBoltThroughSlots(
                   : 1;
             pulses += extra;
             triggered = true;
-            summary = `超频裂雷：脉冲${boltsIn}▸${pulses}`;
+            summary = `Bolt Splitter: pulses ${boltsIn}▸${pulses}`;
           }
           break;
         }
@@ -609,7 +609,7 @@ function runBoltThroughSlots(
               shieldDelta += star === 3 ? 2 : 1;
             }
             triggered = true;
-            summary = `带病并发（${self.lamps}红灯）：脉冲+${add}${shieldDelta > 0 ? `·凝${shieldDelta}盾` : ""}`;
+            summary = `Hot Threads (${self.lamps} lamps): pulses +${add}${shieldDelta > 0 ? ` · +${shieldDelta} shield` : ""}`;
           }
           break;
         }
@@ -620,7 +620,7 @@ function runBoltThroughSlots(
             const add = slot.whitePullsThisRound === 1 ? 2 : 1;
             pulses += add;
             triggered = true;
-            summary = `零依手搓：爆发+${add}脉冲（${boltsIn}▸${pulses}）`;
+            summary = `Bare Metal Burst: +${add} pulses (${boltsIn}▸${pulses})`;
           } else if (star === 2 && slot.whitePullsThisRound <= 2) {
             const add = slot.whitePullsThisRound === 1 ? 3 : 2;
             pulses += add;
@@ -628,7 +628,7 @@ function runBoltThroughSlots(
               shieldDelta += 2;
             }
             triggered = true;
-            summary = `零依手搓：爆发+${add}脉冲${shieldDelta > 0 ? `·锻盾+${shieldDelta}` : ""}`;
+            summary = `Bare Metal Burst: +${add} pulses${shieldDelta > 0 ? ` · shield +${shieldDelta}` : ""}`;
           } else if (star === 3 && slot.deployments <= 3) {
             const add = slot.deployments === 1 ? 3 : 2;
             pulses += add;
@@ -636,7 +636,7 @@ function runBoltThroughSlots(
               shieldDelta += 3;
             }
             triggered = true;
-            summary = `零依手搓：爆发+${add}脉冲${shieldDelta > 0 ? `·锻盾+${shieldDelta}` : ""}`;
+            summary = `Bare Metal Burst: +${add} pulses${shieldDelta > 0 ? ` · shield +${shieldDelta}` : ""}`;
           }
           break;
         }
@@ -663,9 +663,9 @@ function runBoltThroughSlots(
               }
             }
             triggered = true;
-            summary = `浓缩提频：连喷+${added}脉冲${healDelta > 0 ? "·回1道心" : ""}`;
+            summary = `Espresso Clock: +${added} pulses${healDelta > 0 ? " · 1 Core restored" : ""}`;
           } else {
-            summary = `浓缩蓄频（${nextPassed % 2}/2）`;
+            summary = `Espresso charging (${nextPassed % 2}/2)`;
           }
           break;
         }
@@ -677,11 +677,11 @@ function runBoltThroughSlots(
             const burstSize = star === 1 ? 5 : star === 2 ? 6 : 8;
             pulses = bursts * burstSize;
             triggered = true;
-            summary = `小鸡电容满电喷发：${pulses}道白雷冲刷下游！`;
+            summary = `Node Capacitor fires ${pulses} White Bolts downstream!`;
           } else {
             pulses = 0;
             triggered = true;
-            summary = `小鸡电容蓄电中（${slot.capacitorCharge}/3）`;
+            summary = `Node Capacitor charging (${slot.capacitorCharge}/3)`;
           }
           break;
         }
@@ -723,8 +723,8 @@ function runBoltThroughSlots(
             }
             triggered = true;
             summary = isBehind
-              ? `逆风雷达翻倍：脉冲+${add}${rivalPoolDelta < 0 ? "·削敌1雷" : ""}`
-              : `顺手薅雷：脉冲+${add}`;
+              ? `Scrap Radar catch-up: pulses +${add}${rivalPoolDelta < 0 ? " · rival pool -1" : ""}`
+              : `Pulse Scavenge: pulses +${add}`;
           }
           break;
         }
@@ -739,7 +739,7 @@ function runBoltThroughSlots(
               slot.deployments += gained;
               shieldDelta += gained;
               triggered = true;
-              summary = `紫砂满转：过流凝+${shieldDelta}护盾`;
+              summary = `Clay Shield at full tilt: +${shieldDelta} shield`;
             }
           } else {
             const prevPassed = slot.boltsPassedThisRound;
@@ -753,9 +753,9 @@ function runBoltThroughSlots(
               slot.deployments += gained;
               shieldDelta += gained;
               triggered = true;
-              summary = `紫砂凝盾：过流凝结+${shieldDelta}点护盾`;
+              summary = `Clay Shield: +${shieldDelta} shield`;
             } else {
-              summary = `紫砂温养（${nextPassed % 2}/2）`;
+              summary = `Clay Shield charging (${nextPassed % 2}/2)`;
             }
           }
           break;
@@ -766,7 +766,7 @@ function runBoltThroughSlots(
             slot.whitePullsThisRound += 1;
             pulses += 1;
             triggered = true;
-            summary = `图文喂饭：白雷稳压+1脉冲`;
+            summary = `Quickstart: White Bolt +1 pulse`;
           }
           break;
         }
@@ -776,7 +776,7 @@ function runBoltThroughSlots(
             const add = self.lamps * perLamp;
             pulses += add;
             triggered = true;
-            summary = `红温炼丹（${self.lamps}红灯）：白雷+${add}脉冲`;
+            summary = `Redline Forge (${self.lamps} lamps): White Bolt +${add} pulses`;
           }
           break;
         }
@@ -784,7 +784,7 @@ function runBoltThroughSlots(
           if (self.lamps >= 2) {
             pulses += 1;
             triggered = true;
-            summary = "刀尖踏浪：双红灯下白雷+1脉冲";
+            summary = "Redline Ride: White Bolt +1 pulse at 2 lamps";
           }
           break;
         }
@@ -912,7 +912,7 @@ function applyRoundOpeningCircuit(
         name: s.name,
         star: s.starLevel,
         triggered: true,
-        summary: `绿盾护航：开幕凝结+${sh}点护盾`,
+        summary: `Green Clearance: open with +${sh} shield`,
         boltColorIn: "white",
         boltColorOut: "white",
         boltsIn: 0,
@@ -940,7 +940,7 @@ function applyRoundOpeningCircuit(
       name: s.name,
       star: s.starLevel,
       triggered: true,
-      summary: `开幕喂饭：自动向右侧注入${freeBolts}道免费纯白雷`,
+      summary: `Boot Feed: sending ${freeBolts} free White Bolts downstream`,
       boltColorIn: "white",
       boltColorOut: "white",
       boltsIn: 0,
@@ -1089,7 +1089,7 @@ export function createClashMatch(opts: CreateClashMatchOptions): DuelMatchState 
     pullHistory: [],
     history: [],
     battleLog: [
-      `第 1 幕开启 ·【${anomaly.title}】劫云就绪（${recipe.white}白 / ${recipe.red}红）`,
+      `Round 1 · ${anomaly.title} · Cloud ready (${recipe.white} white / ${recipe.red} red)`,
     ],
     winner: null,
   };
@@ -1295,7 +1295,7 @@ export function reorderMatchSlots(
     return {
       ok: false,
       duel,
-      error: "只能在每幕引雷前（本幕0抽）自由调整电路顺序",
+      error: "Reorder your circuit before the first draw of the round.",
     };
   }
 
@@ -1315,7 +1315,7 @@ export function reorderMatchSlots(
       fromIdx >= len ||
       toIndex >= len
     ) {
-      return { ok: false, duel, error: "槽位索引越界" };
+      return { ok: false, duel, error: "Slot index out of range." };
     }
     if (fromIdx === toIndex) {
       return { ok: true, duel: next };
@@ -1326,7 +1326,7 @@ export function reorderMatchSlots(
   } else {
     order = [...orderOrFromIndex];
     if (!isValidSlotPermutation(order, len)) {
-      return { ok: false, duel, error: "非法的槽位排列" };
+      return { ok: false, duel, error: "Invalid slot order." };
     }
   }
 
@@ -1358,14 +1358,14 @@ export function armCircuitFilter(
   seat: DuelSeat
 ): { ok: boolean; duel: DuelMatchState; error?: string } {
   if (!canArmCircuitFilter(duel, seat)) {
-    return { ok: false, duel, error: "始皇滤波不可用或本局已耗尽" };
+    return { ok: false, duel, error: "Phase Filter unavailable this match." };
   }
   const next = cloneClashMatch(duel);
   const { self } = getSeatPair(next, seat);
   self.filterArmed = true;
   self.allInUsed = true;
   next.battleLog.push(
-    `【${self.fighter.displayName}】开启「始皇滤波」：下道劫雷必化纯白双脉冲！`
+    ` [${self.fighter.displayName}] armed Phase Filter. The next bolt fires two white pulses!`
   );
   return { ok: true, duel: next };
 }
@@ -1380,12 +1380,12 @@ function applyActiveBankBonusesInPlace(
 
   if (self.pullsThisRound > 0 && duel.bankBonusThunder > 0) {
     bonusAdded += duel.bankBonusThunder;
-    notes.push(`收功奖励+${duel.bankBonusThunder}`);
+    notes.push(`Bank bonus +${duel.bankBonusThunder}`);
   }
 
   if (isCloudExhausted) {
     bonusAdded += CLOUD_EXHAUST_BONUS;
-    notes.push(`劫云抽空+${CLOUD_EXHAUST_BONUS}`);
+    notes.push(`Cloud drained +${CLOUD_EXHAUST_BONUS}`);
   }
 
   for (const s of self.slots) {
@@ -1406,9 +1406,9 @@ function applyActiveBankBonusesInPlace(
       s.triggersThisMatch += 1;
       if (self.lamps >= 2 && s.starLevel === 3) {
         self.shield += 2;
-        notes.push(`${s.name}双红收功+${add}雷·+2盾`);
+        notes.push(`${s.name} Bank at 2 lamps +${add} pool · +2 shield`);
       } else {
-        notes.push(`${s.name}${self.lamps}红收功+${add}雷`);
+        notes.push(`${s.name}${self.lamps} Bank at lamp count ${add} pool`);
       }
     } else if (s.archetypeId === "arch_sandbox_pass" && self.shield > 0) {
       const cap = s.starLevel === 1 ? 3 : s.starLevel === 2 ? 4 : 6;
@@ -1417,7 +1417,7 @@ function applyActiveBankBonusesInPlace(
         self.shield = Math.max(0, self.shield - converted);
         bonusAdded += converted;
         s.triggersThisMatch += 1;
-        notes.push(`${s.name}绿盾化雷+${converted}`);
+        notes.push(`${s.name} Green Discharge +${converted}`);
       }
     } else if (
       s.archetypeId === "arch_heirloom_vps" &&
@@ -1427,7 +1427,7 @@ function applyActiveBankBonusesInPlace(
       const discharge = s.capacitorCharge;
       s.capacitorCharge = 0;
       bonusAdded += discharge;
-      notes.push(`${s.name}余电释出+${discharge}`);
+      notes.push(`${s.name} stored charge +${discharge}`);
     }
   }
 
@@ -1451,7 +1451,7 @@ export function drawCircuitBolt(
   error?: string;
 } {
   if (!canPullCircuitBolt(duel, seat)) {
-    return { ok: false, duel, error: "当前无法继续引雷" };
+    return { ok: false, duel, error: "Draw unavailable." };
   }
 
   const next = cloneClashMatch(duel);
@@ -1498,11 +1498,11 @@ export function drawCircuitBolt(
     }
     headline = filterUsed
       ? rawColor === "red"
-        ? `始皇滤波净红为白 · 入池 +${boltsIntoPool} 雷`
-        : `始皇滤波双倍白雷 · 入池 +${boltsIntoPool} 雷`
+        ? `Phase Filter turned Red Bolt white · Pool +${boltsIntoPool}`
+        : `Phase Filter doubled White Bolt · Pool +${boltsIntoPool}`
       : rawColor === "red"
-        ? `红雷净白过阵 · 入池 +${boltsIntoPool} 雷`
-        : `引落纯白劫雷 · 入池 +${boltsIntoPool} 雷`;
+        ? `Red Bolt turned white · Pool +${boltsIntoPool}`
+        : `White Bolt drawn · Pool +${boltsIntoPool}`;
   } else {
     // Unpurified red bolt lights a warning red lamp!
     boltsIntoPool = run.poolBonusTotal;
@@ -1574,7 +1574,7 @@ export function drawCircuitBolt(
             self.cloudDeck.splice(insertPos, 0, "red");
           }
         }
-        headline = `【${qinSlot.name}】镇灭三红过载 · 反注 +${shock} 雷！`;
+        headline = ` [${qinSlot.name}] blocked 429 Overload · Pool +${shock}!`;
       } else {
         // 429 Overload Depressurization: halves pool (unless 300floor_king ★2+), ZERO self-damage!
         overloaded = true;
@@ -1598,12 +1598,12 @@ export function drawCircuitBolt(
 
         if (kingStar >= 3) {
           self.thunderPool += 3;
-          headline = `429 过载不折反涨 ·【三百楼对线王】全保雷池再 +3 雷！`;
+          headline = `429 Overload · Thread King keeps the pool and adds 3!`;
         } else if (kingStar === 2) {
-          headline = `429 过载免折半 ·【三百楼对线王】全额锁住 ${self.thunderPool} 雷！`;
+          headline = `429 Overload · Thread King banks the full pool of ${self.thunderPool}!`;
         } else {
           const halved = Math.floor(self.thunderPool / 2);
-          headline = `429 过载泄压 · 雷池折半保留 ${halved} 雷（不伤道心）`;
+          headline = `429 Overload · Pool halved to ${halved} · Core intact`;
           self.thunderPool = halved;
         }
 
@@ -1627,12 +1627,12 @@ export function drawCircuitBolt(
       self.lamps = nextLamps;
       headline =
         boltsIntoPool > 0
-          ? `警报红雷亮灯（${self.lamps}/3）· 炼化 +${boltsIntoPool} 雷`
-          : `警报红雷亮灯（${self.lamps}/3）`;
+          ? `Red Bolt lights lamp ${self.lamps}/3 · Pool +${boltsIntoPool}`
+          : `Red Bolt lights lamp ${self.lamps}/3`;
     }
 
     if (melonLampGain > 0) {
-      detail = `对手前排吃瓜顺势涨雷 +${melonLampGain}。`;
+      detail = `Feed Watcher boosts rival pool by ${melonLampGain}。`;
     }
   }
 
@@ -1640,14 +1640,14 @@ export function drawCircuitBolt(
   if (self.cloudDeck.length === 0 && self.roundStatus === "pulling") {
     cloudExhausted = true;
     const bankRes = applyActiveBankBonusesInPlace(next, self, true);
-    headline = `${headline} · 劫云抽空自动收功（+${bankRes.bonusAdded}雷）`;
+    headline = `${headline} · Cloud empty, auto-Bank (+${bankRes.bonusAdded} pool)`;
   }
 
   const triggeredNames = run.traces
     .filter((t) => t.triggered)
     .map((t) => `${t.name}(${t.summary})`)
     .join(" ▸ ");
-  detail = [triggeredNames || "直通入池", detail].filter(Boolean).join(" | ");
+  detail = [triggeredNames || "Straight to pool", detail].filter(Boolean).join(" | ");
 
   const outcome: CircuitPullOutcome = {
     seat,
@@ -1678,7 +1678,7 @@ export function drawCircuitBolt(
   next.lastPull = outcome;
   next.pullHistory.push(outcome);
   next.battleLog.push(
-    `[第${next.roundNumber}幕·第${self.pullsThisRound}抽] ${self.fighter.displayName}：${headline}`
+    `[Round ${next.roundNumber} · Draw ${self.pullsThisRound}] ${self.fighter.displayName}: ${headline}`
   );
 
   return { ok: true, duel: next, pull: outcome };
@@ -1689,7 +1689,7 @@ export function bankCircuitVolley(
   seat: DuelSeat
 ): { ok: boolean; duel: DuelMatchState; error?: string } {
   if (!canBankCircuitVolley(duel, seat)) {
-    return { ok: false, duel, error: "当前状态无法收功" };
+    return { ok: false, duel, error: "Bank unavailable." };
   }
 
   const next = cloneClashMatch(duel);
@@ -1700,9 +1700,9 @@ export function bankCircuitVolley(
     false
   );
 
-  const noteStr = notes.length > 0 ? `（${notes.join("，")}）` : "";
+  const noteStr = notes.length > 0 ? ` (${notes.join(", ")})` : "";
   next.battleLog.push(
-    `[第${next.roundNumber}幕·收功] ${self.fighter.displayName} 锁定雷池 ${self.thunderPool} 雷${bonusAdded > 0 ? noteStr : ""}`
+    `[Round ${next.roundNumber} · Bank] ${self.fighter.displayName} locks a pool of ${self.thunderPool}${bonusAdded > 0 ? noteStr : ""}`
   );
 
   return { ok: true, duel: next };
@@ -1722,13 +1722,13 @@ export function resolveCircuitVolley(duel: DuelMatchState): {
   error?: string;
 } {
   if (duel.phase !== "playing") {
-    return { ok: false, duel, error: "对局已结束" };
+    return { ok: false, duel, error: "Match already ended." };
   }
   if (
     duel.seatA.roundStatus === "pulling" ||
     duel.seatB.roundStatus === "pulling"
   ) {
-    return { ok: false, duel, error: "尚有道友未完成本幕收功或泄压" };
+    return { ok: false, duel, error: "Both pilots must Bank or overload before the volley." };
   }
 
   const next = cloneClashMatch(duel);
@@ -1851,27 +1851,27 @@ export function resolveCircuitVolley(duel: DuelMatchState): {
           : 1;
   const stampChar: ClashStampChar =
     matchWinner !== null
-      ? "斩"
+      ? "\u65a9"
       : qinLockedA || qinLockedB
-        ? "稳"
+        ? "\u7a33"
         : maxVolley >= 8
-          ? "轰"
+          ? "\u8f70"
           : seatAPool === seatBPool
-            ? "僵"
-            : "破";
+            ? "\u50f5"
+            : "\u7834";
 
   const headline =
     matchWinner !== null
-      ? `第 ${round} 幕双雷齐射（${seatAPool} 对 ${seatBPool}）·【${
+      ? `Round ${round} volley (${seatAPool} vs ${seatBPool})· [${
           matchWinner === "a"
             ? seatA.fighter.displayName
             : seatB.fighter.displayName
-        }】轰破道心获胜！`
-      : `第 ${round} 幕双雷齐射：${seatA.fighter.displayName} ${seatAPool} 雷 vs ${seatB.fighter.displayName} ${seatBPool} 雷`;
+        }] breaches the Core and wins!`
+      : `Round ${round} volley: ${seatA.fighter.displayName} ${seatAPool} vs ${seatB.fighter.displayName} ${seatBPool}`;
 
   const detailParts: string[] = [
-    `${seatA.fighter.displayName}受创-${damageToA}道心（护盾抵${seatAShieldAbsorbed}${qinLockedA ? "·始皇锁1道心" : ""}）`,
-    `${seatB.fighter.displayName}受创-${damageToB}道心（护盾抵${seatBShieldAbsorbed}${qinLockedB ? "·始皇锁1道心" : ""}）`,
+    `${seatA.fighter.displayName} loses ${damageToA} Core (shield absorbed ${seatAShieldAbsorbed}${qinLockedA ? " · Core Lock held at 1" : ""})`,
+    `${seatB.fighter.displayName} loses ${damageToB} Core (shield absorbed ${seatBShieldAbsorbed}${qinLockedB ? " · Core Lock held at 1" : ""})`,
   ];
   const detail = detailParts.join("；");
 
@@ -1928,8 +1928,8 @@ export function resolveCircuitVolley(duel: DuelMatchState): {
     seatAHpAfter: seatA.hp,
     seatBHpBefore,
     seatBHpAfter: seatB.hp,
-    skillTriggeredA: qinLockedA ? "始皇锁元" : null,
-    skillTriggeredB: qinLockedB ? "始皇锁元" : null,
+    skillTriggeredA: qinLockedA ? "Core Lock" : null,
+    skillTriggeredB: qinLockedB ? "Core Lock" : null,
     star3CutIn,
     headline,
     detail,
@@ -1937,7 +1937,7 @@ export function resolveCircuitVolley(duel: DuelMatchState): {
 
   next.lastOutcome = outcome;
   next.history.push(outcome);
-  next.battleLog.push(`${headline}（${detail}）`);
+  next.battleLog.push(`${headline} (${detail})`);
 
   if (matchWinner !== null) {
     next.phase = "finished";
@@ -2000,7 +2000,7 @@ export function resolveCircuitVolley(duel: DuelMatchState): {
   applyRoundOpeningCircuit(seatB, seatA, next.anomaly.id);
 
   next.battleLog.push(
-    `第 ${nextRound} 幕开启 · 劫云刷新（${nextRecipe.white}白 / ${nextRecipe.red}红 · 收功奖励+${nextRecipe.bankBonus}）`
+    `Round ${nextRound} · Cloud refreshed (${nextRecipe.white} white / ${nextRecipe.red} red · Bank bonus +${nextRecipe.bankBonus})`
   );
 
   return { ok: true, duel: next, outcome };

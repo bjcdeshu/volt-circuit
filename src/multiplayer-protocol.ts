@@ -82,27 +82,27 @@ export interface LiveEmoteDef {
 export const LIVE_EMOTES: ReadonlyArray<LiveEmoteDef> = [
   {
     id: "unplug_taunt",
-    icon: "拔",
-    label: "网线拿来！",
-    bubbleText: "网线拿来！",
+    icon: "U",
+    label: "Unplugged!",
+    bubbleText: "Unplugged!",
   },
   {
     id: "qin_shield",
-    icon: "护",
-    label: "始皇护体！",
-    bubbleText: "始皇护体！",
+    icon: "S",
+    label: "Shields Up!",
+    bubbleText: "Shields Up!",
   },
   {
     id: "question_mark",
-    icon: "疑",
-    label: "牌手就这？",
-    bubbleText: "牌手就这？",
+    icon: "?",
+    label: "That all you got?",
+    bubbleText: "That all you got?",
   },
   {
     id: "mercy_boss",
-    icon: "揖",
-    label: "佬手下留情",
-    bubbleText: "佬手下留情",
+    icon: "G",
+    label: "Go easy, pilot.",
+    bubbleText: "Go easy, pilot.",
   },
 ] as const;
 
@@ -159,7 +159,7 @@ function sanitizeCosmeticText(
   if (typeof value !== "string") return fallback;
   const cleaned = value
     .replace(/[\u0000-\u001f\u007f<>]/g, "")
-    .replace(/\u2764\uFE0F?/gu, "道心")
+    .replace(/\u2764\uFE0F?/gu, "Core")
     .replace(RAW_PICTO_RE, "")
     .replace(/\s{2,}/g, " ")
     .trim()
@@ -339,7 +339,7 @@ export function serializeWheel(w: WheelDef): SerializedWheelSnapshot {
 
   return {
     id: sanitizeCosmeticText(w.id, 64, "wheel-vb01"),
-    name: sanitizeCosmeticText(w.name, MAX_COSMETIC_LEN, "神秘道友"),
+    name: sanitizeCosmeticText(w.name, MAX_COSMETIC_LEN, "Unknown Unit"),
     code: sanitizeCosmeticText(w.code, 16, "#0801"),
     rarity,
     starLevel,
@@ -439,7 +439,7 @@ function buildArchetypeBoundTrueCardWheel(
   const quote = sanitizeCosmeticText(
     snap.quote ?? snap.fellow?.quote,
     MAX_COSMETIC_LEN,
-    "同台揭牌，天劫之下见真章！"
+    "Reveal together. Let the circuits decide."
   );
   const avatarSeed = sanitizeCosmeticText(
     snap.fellow?.avatarSeed,
@@ -470,7 +470,7 @@ function buildArchetypeBoundTrueCardWheel(
     rarity,
     starLevel: 1,
     tags: [...arch.tags],
-    desc: `@${username} ·【${arch.title}】真身闪卡：${arch.desc}`,
+    desc: `@${username} · [${arch.title}] Signature Core: ${arch.desc}`,
     shortSkill: arch.shortSkill,
     quote,
     archetypeId: arch.id,
@@ -500,7 +500,7 @@ function buildArchetypeBoundTrueCardWheel(
     author: {
       username,
       trustLevel,
-      initials: name.slice(0, 2).toUpperCase() || "佬",
+      initials: name.slice(0, 2).toUpperCase() || "P",
       notifyOptIn: Boolean(snap.fellow?.notifyOptIn ?? false),
     },
     evaluate: arch.evaluate,
@@ -625,7 +625,7 @@ export function serializeFighter(f: PvpFighter): SerializedFighterSnapshot {
     displayName: sanitizeCosmeticText(
       f.displayName,
       MAX_COSMETIC_LEN,
-      f.username || "论剑道友"
+      f.username || "Arena Pilot"
     ),
     trustLevel: clampTrustLevel(f.trustLevel, 1),
     avatarSeed: sanitizeCosmeticText(
@@ -637,7 +637,7 @@ export function serializeFighter(f: PvpFighter): SerializedFighterSnapshot {
     taunt: sanitizeCosmeticText(
       f.taunt,
       MAX_COSMETIC_LEN,
-      "本命与三道友已就位，天劫对撞见真章！"
+      "Signature Core and three Units wired. Send the storm."
     ),
     wheels: rawWheels.map(serializeWheel),
   };
@@ -666,7 +666,7 @@ export function deserializeFighter(s: SerializedFighterSnapshot): PvpFighter {
     taunt: sanitizeCosmeticText(
       raw.taunt,
       MAX_COSMETIC_LEN,
-      "本命与三道友已就位，天劫对撞见真章！"
+      "Signature Core and three Units wired. Send the storm."
     ),
     wheels: rawWheels.map(deserializeWheel),
   };
