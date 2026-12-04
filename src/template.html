@@ -1,0 +1,1027 @@
+<div id="sim-forum-shell" class="sim-forum-shell" data-sim-viewport="full">
+  <div id="sim-forum-bezel" class="sim-forum-bezel" hidden>
+    <div class="sim-forum-bezel__left">
+      <span class="sim-forum-bezel__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="sim-forum-bezel-text" class="sim-forum-bezel__title">
+        VOLT CIRCUIT · Compact Viewport Preview 880×720
+      </span>
+    </div>
+    <div class="sim-forum-bezel__actions">
+      <button type="button" id="sim-bezel-cycle-btn" class="sim-forum-bezel__btn">
+        Cycle Size
+      </button>
+      <button type="button" id="sim-bezel-full-btn" class="sim-forum-bezel__btn sim-forum-bezel__btn--gold">
+        Full Viewport
+      </button>
+    </div>
+  </div>
+
+  <main class="velvet-stage app-stage xianxia-stage" id="app-stage" data-scene="onboarding">
+    <canvas id="xianxia-backdrop-canvas" class="xianxia-table-canvas" aria-hidden="true"></canvas>
+    <canvas id="vfx-canvas" class="vfx-canvas" aria-hidden="true"></canvas>
+
+    <!-- TOP BAR: lacquered rack nameplate + "more" popover -->
+    <header class="top-bar" id="top-bar" aria-label="Main navigation">
+      <div class="top-bar__left">
+        <span id="brand-seal-mount" class="brand-seal-mount" aria-hidden="true"></span>
+        <strong id="app-title" class="brand-name">VOLT CIRCUIT</strong>
+        <span id="top-stage-badge" class="hud-pill hud-pill--stage" aria-live="polite">
+          Sector I · Ignition
+        </span>
+      </div>
+
+      <div class="top-bar__center">
+        <div id="top-hud-strip" class="top-hud-strip" role="group" aria-label="Core integrity and score">
+          <span id="top-hero-hearts" class="hud-pill hud-pill--hearts" title="Core Integrity" aria-label="Core Integrity"></span>
+          <button
+            type="button"
+            id="top-squad-pill"
+            class="hud-pill hud-pill--squad"
+            title="Inspect 4-slot series circuit (reorder before first surge draw)"
+          >
+            1 Core · 0 Units
+          </button>
+          <span id="top-rep-pill" class="hud-pill hud-pill--rep" title="Run Overclock Score">
+            Score 0
+          </span>
+        </div>
+      </div>
+
+      <div class="top-bar__right">
+        <button type="button" id="open-pvp-btn" class="icon-pill icon-pill--pvp" title="Circuit Arena (1v1 Series Circuit Duel)">
+          <span id="nav-icon-pvp" class="nav-svg-slot" aria-hidden="true"></span>
+          <span class="icon-pill__label">Arena</span>
+        </button>
+        <button type="button" id="open-album-btn" class="icon-pill" title="Pilot Roster & Holo Vault">
+          <span id="nav-icon-album" class="nav-svg-slot" aria-hidden="true"></span>
+          <span class="icon-pill__label">Vault</span>
+          <span id="daily-pack-dot" class="badge-dot" hidden></span>
+        </button>
+        <button type="button" id="open-rank-btn" class="icon-pill" title="Overclock Leaderboard">
+          <span id="nav-icon-rank" class="nav-svg-slot" aria-hidden="true"></span>
+          <span id="rank-pill-label" class="icon-pill__label">Ranks</span>
+        </button>
+
+        <div class="top-more-wrap">
+          <button
+            type="button"
+            id="top-more-btn"
+            class="icon-pill icon-pill--more"
+            aria-expanded="false"
+            aria-controls="top-more-popover"
+            title="More (Foundry / Viewport / Fullscreen / Audio / Settings)"
+          >
+            <span id="nav-icon-more" class="nav-svg-slot" aria-hidden="true"></span>
+            <span class="icon-pill__label">More</span>
+          </button>
+
+          <div id="top-more-popover" class="top-more-popover" role="menu" aria-label="More options" hidden>
+            <button type="button" id="plaza-ticker-btn" class="more-menu-item more-menu-item--ticker" title="Open Pilot Roster & Holo Vault">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="plaza-ticker-text" class="plaza-pill__text">Standalone Silicon Vault Ready</span>
+            </button>
+
+            <div class="more-menu-grid">
+              <button type="button" id="open-workshop-btn" class="more-menu-item" title="Card Foundry">
+                <span id="nav-icon-workshop" class="nav-svg-slot" aria-hidden="true"></span>
+                <span>Foundry</span>
+              </button>
+
+              <button
+                type="button"
+                id="viewport-sim-btn"
+                class="more-menu-item"
+                title="Cycle viewport aspect ratio (Full / 880×720 / 390×740)"
+              >
+                <span id="viewport-sim-icon" class="nav-svg-slot" aria-hidden="true"></span>
+                <span id="viewport-sim-label">Full View</span>
+              </button>
+
+              <button
+                type="button"
+                id="fullscreen-btn"
+                class="more-menu-item"
+                aria-pressed="false"
+                title="Toggle Fullscreen (Shift+F)"
+              >
+                <span id="fullscreen-icon" class="nav-svg-slot" aria-hidden="true"></span>
+                <span>Fullscreen</span>
+              </button>
+
+              <button type="button" id="mute-btn" class="more-menu-item" aria-pressed="false" title="Toggle WebAudio Synth">
+                <span id="mute-icon" class="nav-svg-slot" aria-hidden="true"></span>
+                <span id="mute-label">Audio On</span>
+              </button>
+
+              <button type="button" id="open-settings-btn" class="more-menu-item more-menu-item--wide" title="Settings (Daily Seed & Pilot Profile)">
+                <span id="nav-icon-settings" class="nav-svg-slot" aria-hidden="true"></span>
+                <span>Settings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCENE 1: PERSONA FORGE -->
+    <section id="scene-onboarding" class="stage-scene" aria-label="Signature Wafer Forge">
+      <div class="onboarding-layout">
+        <div class="onboarding-preview-col">
+          <p id="onboarding-kicker" class="scene-kicker">Signature Holographic Wafer Card Ready</p>
+
+          <div id="onboarding-card-mount" class="hero-card-mount"></div>
+
+          <button type="button" id="confirm-true-card-btn" class="gold-cta-btn">
+            FORGE &amp; ENTER
+          </button>
+
+          <div class="subtle-pill-row">
+            <button type="button" id="reroll-true-card-btn" class="ghost-pill">
+              Reroll Archetype
+            </button>
+            <button
+              type="button"
+              id="toggle-persona-studio-btn"
+              class="ghost-pill ghost-pill--gold"
+              aria-expanded="false"
+            >
+              Customize 16 Archetypes &amp; Foil
+            </button>
+          </div>
+        </div>
+
+        <aside id="persona-studio-panel" class="persona-studio-panel" aria-label="Customize Archetype and Foil" hidden>
+          <div class="studio-head-row">
+            <div class="studio-tabs" role="tablist" aria-label="Card customization tabs">
+              <button
+                type="button"
+                id="studio-tab-arch-btn"
+                class="studio-tab is-active"
+                role="tab"
+                aria-selected="true"
+              >
+                16 Archetypes
+              </button>
+              <button
+                type="button"
+                id="studio-tab-meme-btn"
+                class="studio-tab"
+                role="tab"
+                aria-selected="false"
+              >
+                Motto
+              </button>
+              <button
+                type="button"
+                id="studio-tab-cosmetic-btn"
+                class="studio-tab"
+                role="tab"
+                aria-selected="false"
+              >
+                Foil &amp; Gear
+              </button>
+            </div>
+            <button
+              type="button"
+              id="studio-name-toggle-btn"
+              class="studio-mini-btn"
+              title="Toggle between pilot callsign and archetype title"
+            >
+              Swap Title
+            </button>
+          </div>
+
+          <div id="studio-pane-arch" class="studio-pane" role="tabpanel">
+            <div id="studio-pillar-row" class="studio-pillar-row" role="radiogroup" aria-label="Four Circuit Pillars"></div>
+            <p id="studio-pillar-guide" class="studio-pillar-guide">--</p>
+            <div id="studio-arch-grid" class="studio-arch-grid" role="radiogroup" aria-label="Archetype selection"></div>
+            <div id="studio-arch-detail" class="studio-arch-detail" aria-live="polite">
+              <span id="studio-arch-hero-line" class="studio-arch-detail__line">--</span>
+              <span id="studio-arch-assist-line" class="studio-arch-detail__line">--</span>
+              <span id="studio-arch-card-line" class="studio-arch-detail__line">--</span>
+            </div>
+          </div>
+
+          <div id="studio-pane-meme" class="studio-pane" role="tabpanel" hidden>
+            <div class="meme-cycler-box">
+              <div class="meme-cycler-row">
+                <span class="meme-cycler-tag">Prefix</span>
+                <button type="button" id="meme-opener-prev-btn" class="meme-step-btn" aria-label="Previous prefix">‹</button>
+                <span id="meme-opener-text" class="meme-part-text">--</span>
+                <button type="button" id="meme-opener-next-btn" class="meme-step-btn" aria-label="Next prefix">›</button>
+              </div>
+              <div class="meme-cycler-row">
+                <span class="meme-cycler-tag">Suffix</span>
+                <button type="button" id="meme-closer-prev-btn" class="meme-step-btn" aria-label="Previous suffix">‹</button>
+                <span id="meme-closer-text" class="meme-part-text">--</span>
+                <button type="button" id="meme-closer-next-btn" class="meme-step-btn" aria-label="Next suffix">›</button>
+              </div>
+            </div>
+            <div class="meme-preview-bar">
+              <span id="meme-composed-preview" class="meme-composed-preview">--</span>
+              <button type="button" id="meme-random-btn" class="ghost-pill ghost-pill--gold ghost-pill--compact">
+                Random Motto
+              </button>
+            </div>
+          </div>
+
+          <div id="studio-pane-cosmetic" class="studio-pane" role="tabpanel" hidden>
+            <span class="studio-sub-label">Cybernetic Relic Attachment</span>
+            <div id="studio-accessory-grid" class="studio-accessory-grid" role="radiogroup" aria-label="Select relic attachment"></div>
+            <span class="studio-sub-label">Holographic Wafer Foil Tint</span>
+            <div id="studio-foil-row" class="studio-foil-row" role="radiogroup" aria-label="Select foil tint"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCENE 2: 3D CASKET SPIN/TEAR + SLOW-PEEL STACK + 3-CARD FAN -->
+    <section id="scene-pack" class="stage-scene" aria-label="3D Holographic Booster Casket" hidden>
+      <div id="pack-sealed-stage" class="scene-center-stack pack-sealed-stage">
+        <p id="pack-stage-kicker" class="scene-kicker">Run Start · Rip Your First Holo Casket</p>
+
+        <div
+          id="pack-3d-mount"
+          class="pack-3d-mount"
+          tabindex="0"
+          role="group"
+          aria-label="3D Holographic Casket: drag to rotate 360°, swipe right across the top gold seam to rip open"
+        ></div>
+
+        <div class="pack-picker-row">
+          <button type="button" id="pack-prev-btn" class="ghost-pill ghost-pill--compact" title="Previous pack" aria-label="Previous pack">
+            ‹
+          </button>
+          <span id="pack-variant-label" class="pack-variant-pill">Pack 1 / 3</span>
+          <button type="button" id="pack-next-btn" class="ghost-pill ghost-pill--compact" title="Next pack" aria-label="Next pack">
+            ›
+          </button>
+          <button type="button" id="quick-rip-pack-btn" class="ghost-pill ghost-pill--gold ghost-pill--compact">
+            Quick Rip
+          </button>
+        </div>
+
+        <p id="pack-foot-hint" class="pack-foot-hint">Drag 360° to inspect foil · Swipe right across top gold seam to rip</p>
+      </div>
+
+      <div id="pack-peel-stage" class="scene-center-stack pack-peel-stage" hidden>
+        <p id="pack-peel-kicker" class="scene-kicker scene-kicker--bright">
+          Hold &amp; drag top card to slow-peel · or tap to reveal
+        </p>
+
+        <div class="pack-peel-arena">
+          <div id="hero-pull-banner" class="hero-pull-banner" data-rarity="legendary" aria-live="polite" hidden>
+            <span id="hero-pull-badge" class="hero-pull-banner__badge">MYTHIC WAFER PULL</span>
+            <strong id="hero-pull-name" class="hero-pull-banner__name"></strong>
+          </div>
+
+          <div
+            id="pack-peel-stack"
+            class="pack-peel-stack"
+            tabindex="0"
+            role="button"
+            aria-label="Hold to slow-peel top card or tap to reveal next"
+          ></div>
+        </div>
+
+        <div class="subtle-pill-row">
+          <button type="button" id="peel-next-card-btn" class="ghost-pill">
+            Reveal Top Card
+          </button>
+          <button type="button" id="peel-skip-all-btn" class="ghost-pill ghost-pill--gold">
+            Reveal All
+          </button>
+        </div>
+      </div>
+
+      <div id="pack-reveal-stage" class="pack-reveal-stage" hidden>
+        <p id="pack-pick-prompt" class="scene-kicker scene-kicker--bright">Draft 1 Unit into Your 4-Slot Series Circuit</p>
+
+        <div id="pack-replace-bar" class="pack-replace-bar" hidden>
+          <span class="pack-replace-bar__label">Circuit full (1▸2▸3▸4) — choose a slot to replace:</span>
+          <div id="pack-replace-slots" class="pack-replace-slots" role="radiogroup" aria-label="Choose slot to replace"></div>
+        </div>
+
+        <div id="pack-fan-grid" class="pack-fan-grid" role="list"></div>
+
+        <div class="subtle-pill-row">
+          <button type="button" id="flip-all-pack-btn" class="ghost-pill" hidden>
+            Flip All Cards
+          </button>
+          <button type="button" id="skip-draft-tea-btn" class="ghost-pill ghost-pill--jade" hidden>
+            Keep Circuit · Tune Capacitor (+180 Score)
+          </button>
+          <button type="button" id="finish-daily-pack-btn" class="gold-cta-btn" hidden>
+            Added to Vault · Return
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: PVE CIRCUIT CONSOLE -->
+    <section id="scene-table" class="table-scene" aria-label="Series Circuit Console" hidden>
+      <div id="table-toast" class="table-toast" role="status" aria-live="polite" hidden></div>
+
+      <div id="pve-tabletop" class="duel-tabletop clash-tabletop" data-duel-mode="pve">
+        <header class="clash-band clash-band--rival" aria-label="Opponent circuit">
+          <div class="clash-rival-hud">
+            <div class="clash-hud-row clash-hud-row--title">
+              <strong id="pve-rival-name" class="clash-rival-name">Sector Warden</strong>
+              <span id="pve-rival-role-tag" class="clash-role-tag">Sector I · Rate Limiter</span>
+            </div>
+            <div class="clash-hud-row clash-hud-row--vitals">
+              <div id="pve-rival-hearts" class="duel-hearts duel-hearts--rival" aria-label="Opponent Core"></div>
+            </div>
+            <div class="clash-hud-row clash-hud-row--flags">
+              <span id="pve-rival-resonance-pill" class="clash-resonance-pill" data-chain="idle">Sync · Idle</span>
+              <span id="pve-rival-lock-badge" class="clash-lock-badge" data-locked="false">Charging</span>
+            </div>
+          </div>
+          <div id="pve-rival-rail" class="clash-rail clash-rail--rival" role="list" aria-label="Opponent 4-slot circuit"></div>
+        </header>
+
+        <div class="clash-band clash-band--arena" role="region" aria-label="Storm cloud and dual reactors">
+          <div id="pve-bagua-mount" class="bagua-arena-mount" aria-hidden="true"></div>
+
+          <div class="clash-arena-strip">
+            <span id="pve-round-badge" class="clash-round-badge">Round 1 / 4</span>
+            <span id="pve-anomaly-pill" class="clash-anomaly-pill" data-anomaly="normal">Grid · Nominal Load</span>
+            <span id="pve-stake-pill" class="clash-stake-pill" data-allin="1" data-hot="false">Bank Bonus · +1 Volt</span>
+          </div>
+
+          <div id="pve-clash-stage" class="clash-stage" data-phase="pulling" data-hitstop="false">
+            <div id="pve-drop-zone" class="clash-drop-zone" aria-hidden="true"></div>
+
+            <div
+              id="pve-arena-slot-player"
+              class="arena-clash-slot arena-clash-slot--player reactor-pod reactor-pod--player"
+              data-status="pulling"
+              aria-label="Player reactor and overload lamps"
+            >
+              <div class="reactor-pod__head">
+                <span class="reactor-pod__title">YOUR REACTOR</span>
+                <span id="pve-player-status-tag" class="reactor-status-tag" data-status="pulling">CHARGING</span>
+              </div>
+              <div class="reactor-pod__main">
+                <span class="reactor-pod__unit">VOLT POOL</span>
+                <strong id="pve-player-pool-val" class="reactor-pool-val">0</strong>
+                <span id="pve-player-pool-delta" class="reactor-pool-delta" hidden>+0</span>
+              </div>
+              <div class="reactor-pod__sub">
+                <span id="pve-player-shield-pill" class="reactor-shield-pill" data-active="false">
+                  Shield <b id="pve-player-shield-val">0</b>
+                </span>
+                <span id="pve-player-filter-tag" class="reactor-filter-tag" hidden>FILTER ACTIVE</span>
+              </div>
+              <div id="pve-player-lamps" class="wafer-lamps" data-lamps="0" data-danger="false" aria-label="Overload lamps">
+                <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                <span id="pve-player-lamp-label" class="wafer-lamps__label">Alert 0/3</span>
+              </div>
+            </div>
+
+            <div
+              id="pve-arena-vs-core"
+              class="arena-vs-core thunder-cloud-core"
+              role="button"
+              tabindex="0"
+              aria-disabled="false"
+              aria-label="Storm Cloud: click to draw a bolt through your 1▸2▸3▸4 series circuit"
+            >
+              <span id="pve-cloud-safe-pct" class="cloud-core__safe" data-risk="low">Safe 70%</span>
+              <div class="vs-core__seal cloud-core__seal">
+                <span class="vs-core__mult" id="pve-cloud-total">10 left</span>
+                <span class="vs-core__stamp" id="pve-cloud-stamp">DRAW</span>
+              </div>
+              <div class="cloud-core__counts">
+                <span class="cloud-count-chip cloud-count-chip--white">White <b id="pve-cloud-white">×7</b></span>
+                <span class="cloud-count-chip cloud-count-chip--red">Red <b id="pve-cloud-red">×3</b></span>
+              </div>
+              <div id="pve-cloud-matrix" class="cloud-pip-matrix" aria-hidden="true"></div>
+              <span id="pve-cloud-bonus-hint" class="cloud-core__hint">Click or [Space]</span>
+            </div>
+
+            <div
+              id="pve-arena-slot-rival"
+              class="arena-clash-slot arena-clash-slot--rival reactor-pod reactor-pod--rival"
+              data-status="pulling"
+              aria-label="Opponent reactor and overload lamps"
+            >
+              <div class="reactor-pod__head">
+                <span class="reactor-pod__title">RIVAL REACTOR</span>
+                <span id="pve-rival-status-tag" class="reactor-status-tag" data-status="pulling">CHARGING</span>
+              </div>
+              <div class="reactor-pod__main">
+                <span class="reactor-pod__unit">RIVAL POOL</span>
+                <strong id="pve-rival-pool-val" class="reactor-pool-val">0</strong>
+                <span id="pve-rival-pool-delta" class="reactor-pool-delta" hidden>+0</span>
+              </div>
+              <div class="reactor-pod__sub">
+                <span id="pve-rival-shield-pill" class="reactor-shield-pill" data-active="false">
+                  Shield <b id="pve-rival-shield-val">0</b>
+                </span>
+                <span id="pve-rival-filter-tag" class="reactor-filter-tag" hidden>FILTER ACTIVE</span>
+              </div>
+              <div id="pve-rival-lamps" class="wafer-lamps" data-lamps="0" data-danger="false" aria-label="Rival overload lamps">
+                <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                <span id="pve-rival-lamp-label" class="wafer-lamps__label">Alert 0/3</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clash-narration">
+            <strong id="pve-step-banner" class="clash-banner-title">Round 1 · Click the Storm Cloud or [DRAW SURGE] to energize</strong>
+            <p id="pve-step-detail" class="clash-banner-detail">White bolts cascade through slots 1▸2▸3▸4 to charge your pool; Red bolts light alert lamps (3 lamps = overload bust). Drag cards to reorder before drawing.</p>
+            <div id="pve-battle-log" class="clash-log-strip" aria-label="Combat log" hidden></div>
+          </div>
+
+          <div id="pve-cutin-banner" class="clash-cutin-banner" aria-live="assertive" hidden>
+            <strong id="pve-cutin-title" class="clash-cutin-banner__title">★3 OVERCLOCK · SURGE BREAK</strong>
+            <p id="pve-cutin-quote" class="clash-cutin-banner__quote">--</p>
+          </div>
+        </div>
+
+        <footer class="clash-band clash-band--player" aria-label="Player 4-slot series circuit and command deck">
+          <div class="clash-player-hud">
+            <div class="clash-player-hud__vitals">
+              <div id="pve-player-hearts" class="duel-hearts duel-hearts--player" aria-label="Your Core"></div>
+              <span id="pve-player-resonance-pill" class="clash-resonance-pill" data-chain="idle">Sync · Idle</span>
+            </div>
+            <div class="clash-player-hud__actions">
+              <button
+                type="button"
+                id="pve-squad-btn"
+                class="ghost-pill ghost-pill--compact squad-inspect-btn"
+                title="Inspect & reorder 4-slot series circuit before drawing"
+              >
+                Reorder
+              </button>
+            </div>
+          </div>
+
+          <div id="pve-player-rail" class="clash-rail clash-rail--player" role="list" aria-label="Your 1▸2▸3▸4 series circuit"></div>
+
+          <div class="clash-player-command" role="group" aria-label="Circuit commands">
+            <button type="button" id="pve-draw-btn" class="circuit-cmd-btn circuit-cmd-btn--draw">
+              <span id="pve-draw-main" class="circuit-cmd-btn__main">DRAW SURGE</span>
+              <span id="pve-draw-sub" class="circuit-cmd-btn__sub">Safe 70% [Space]</span>
+            </button>
+            <button type="button" id="pve-bank-btn" class="circuit-cmd-btn circuit-cmd-btn--bank">
+              <span id="pve-bank-main" class="circuit-cmd-btn__main">BANK &amp; FIRE · 0V</span>
+              <span id="pve-bank-sub" class="circuit-cmd-btn__sub">Lock Pool [S]</span>
+            </button>
+            <button type="button" id="pve-allin-btn" class="allin-decree-btn circuit-cmd-btn circuit-cmd-btn--filter" aria-pressed="false">
+              <span class="allin-decree-btn__main">PHASE FILTER</span>
+              <span class="allin-decree-btn__sub">Clean +1V [F]</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- SCENE 4: ENDGAME SUMMARY -->
+    <section id="scene-endgame" class="stage-scene" aria-label="Overclock Summary" hidden>
+      <div class="endgame-wrap">
+        <span id="endgame-kicker" class="scene-kicker">OVERCLOCK REPORT</span>
+        <h2 id="endgame-heading" class="endgame-heading">TIER-4 CLEARED · CIRCUIT ASCENDED</h2>
+        <div id="endgame-meta-pill" class="endgame-meta-pill">Score 0 · Rank #--</div>
+
+        <div id="endgame-pm-banner" class="pm-celebrate-pill" hidden></div>
+
+        <div id="endgame-showcase" class="endgame-showcase"></div>
+
+        <div class="endgame-cta-row">
+          <button type="button" id="enter-endless-btn" class="gold-cta-btn" hidden>
+            Enter Endless Overclock (Depth 1)
+          </button>
+          <button type="button" id="play-again-btn" class="gold-cta-btn">
+            New Run (Rip Fresh Pack)
+          </button>
+          <button type="button" id="go-pvp-from-endgame-btn" class="ghost-pill ghost-pill--pvp">
+            Take Circuit to Arena
+          </button>
+          <button type="button" id="send-joy-pm-btn" class="ghost-pill ghost-pill--jade" hidden>
+            Log Signature Assist
+          </button>
+          <button type="button" id="copy-report-btn" class="ghost-pill">
+            Copy Run Report
+          </button>
+          <button type="button" id="open-victory-ugc-btn" class="ghost-pill ghost-pill--gold" hidden>
+            Foundry Unlock · Mint Card
+          </button>
+        </div>
+
+        <p id="endgame-feedback" class="endgame-feedback" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CIRCUIT ARENA (lobby + duel tabletop) -->
+    <section id="scene-pvp" class="pvp-scene" aria-label="Circuit Arena" hidden>
+      <!-- 5A: lineup & mode lobby -->
+      <div id="pvp-lobby-stage" class="pvp-lobby-stage">
+        <div class="pvp-lobby-head">
+          <button type="button" id="pvp-back-btn" class="ghost-pill ghost-pill--compact">
+            ← Back to Run
+          </button>
+          <div class="pvp-lobby-titles">
+            <h2 class="pvp-lobby-heading">CIRCUIT ARENA</h2>
+            <span class="pvp-lobby-sub">1v1 Series Circuit Clash · 1▸2▸3▸4 Cascade / Overload Press-Your-Luck / Phase Filter</span>
+          </div>
+          <span id="pvp-net-badge" class="pvp-rule-badge" data-net-live="false">Standalone Arena</span>
+        </div>
+
+        <div class="pvp-lineup-panel">
+          <div class="pvp-lineup-panel__head">
+            <strong>Active 4-Slot Series Circuit (1▸2▸3▸4)</strong>
+            <span>White bolts cascade left-to-right through slots 1▸2▸3▸4 (reorder freely before each round's first draw)</span>
+          </div>
+          <div id="pvp-lineup-dock" class="guardian-dock pvp-lineup-dock" role="list"></div>
+        </div>
+
+        <div class="pvp-mode-tabs" role="tablist" aria-label="Select arena mode">
+          <button
+            type="button"
+            id="pvp-mode-room-btn"
+            class="pvp-mode-tab"
+            role="tab"
+            aria-selected="false"
+          >
+            Room Code
+          </button>
+          <button
+            type="button"
+            id="pvp-mode-quick-btn"
+            class="pvp-mode-tab"
+            role="tab"
+            aria-selected="false"
+          >
+            Quick Match
+          </button>
+          <button
+            type="button"
+            id="pvp-mode-ai-btn"
+            class="pvp-mode-tab is-active"
+            role="tab"
+            aria-selected="true"
+          >
+            AI Skirmish
+          </button>
+        </div>
+
+        <div id="pvp-lobby-mode-body" class="pvp-mode-body">
+          <div id="pvp-panel-room" class="pvp-entry-card" hidden>
+            <div class="pvp-entry-card__head">
+              <strong>Private Room · Real-time 1v1 Circuit Duel</strong>
+              <span>Requires an online relay server; use AI Skirmish in standalone web demo mode.</span>
+            </div>
+            <div class="pvp-room-row">
+              <input
+                type="text"
+                id="pvp-room-input"
+                class="pvp-room-input"
+                maxlength="8"
+                value="8848"
+                placeholder="8848"
+                aria-label="Room code"
+              />
+              <button type="button" id="pvp-room-join-btn" class="gold-cta-btn gold-cta-btn--sm">
+                Join Room
+              </button>
+              <button type="button" id="pvp-copy-invite-btn" class="ghost-pill ghost-pill--gold ghost-pill--compact">
+                Copy Invite
+              </button>
+            </div>
+            <span id="pvp-room-share-hint" class="pvp-room-hint">
+              Switch to AI Skirmish for instant 1v1 duels in standalone mode.
+            </span>
+          </div>
+
+          <div id="pvp-panel-quick" class="pvp-entry-card" hidden>
+            <div class="pvp-entry-card__head">
+              <strong>Online Quick Match · Ladder Queue</strong>
+              <span>Matches against live pilots or ghost builds when an online relay is connected.</span>
+            </div>
+            <div class="pvp-quick-cta-row">
+              <button type="button" id="pvp-live-quick-btn" class="gold-cta-btn gold-cta-btn--sm">
+                Find Match
+              </button>
+              <span class="pvp-room-hint">Wins count toward the Arena Ladder</span>
+            </div>
+          </div>
+
+          <div id="pvp-panel-ai" class="pvp-entry-card">
+            <div class="pvp-entry-card__head">
+              <strong>Simulated Boss Circuits · Instant 1v1 Skirmish</strong>
+              <span>Pick an AI pilot archetype and test your 4-slot series build immediately.</span>
+            </div>
+            <div id="pvp-rival-list" class="pvp-rival-list" role="radiogroup" aria-label="Select AI opponent"></div>
+            <button type="button" id="pvp-quick-match-btn" class="gold-cta-btn gold-cta-btn--sm">
+              Start 1v1 Skirmish
+            </button>
+          </div>
+
+          <div id="pvp-wait-panel" class="pvp-entry-card pvp-wait-card" hidden>
+            <div class="pvp-wait-head">
+              <span class="live-dot live-dot--amber" aria-hidden="true"></span>
+              <strong id="pvp-wait-title">Room #8848 Ready · Waiting for opponent…</strong>
+            </div>
+            <p id="pvp-wait-sub" class="pvp-wait-sub">
+              Share the room code or switch to AI Skirmish for an immediate match.
+            </p>
+            <div class="subtle-pill-row">
+              <button type="button" id="pvp-wait-copy-btn" class="ghost-pill ghost-pill--gold ghost-pill--compact">
+                Copy Invite
+              </button>
+              <button type="button" id="pvp-wait-ai-fallback-btn" class="ghost-pill ghost-pill--jade ghost-pill--compact">
+                Play AI Skirmish
+              </button>
+              <button type="button" id="pvp-wait-cancel-btn" class="ghost-pill ghost-pill--compact">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5B: PvP circuit console -->
+      <div id="pvp-duel-stage" class="pvp-duel-stage" hidden>
+        <div id="pvp-tabletop" class="duel-tabletop clash-tabletop" data-duel-mode="pvp">
+          <header class="clash-band clash-band--rival" aria-label="Opponent arena circuit">
+            <div class="clash-rival-hud">
+              <div class="clash-hud-row clash-hud-row--title">
+                <strong id="pvp-rival-name" class="clash-rival-name">@rival</strong>
+                <span id="pvp-rival-role-tag" class="clash-role-tag">Arena Pilot</span>
+                <span id="pvp-rival-status-pill" class="pvp-status-chip" hidden>LIVE</span>
+                <button type="button" id="pvp-duel-quit-btn" class="ghost-pill ghost-pill--xs clash-quit-btn">Switch</button>
+              </div>
+              <div class="clash-hud-row clash-hud-row--vitals">
+                <div id="pvp-rival-hearts" class="duel-hearts duel-hearts--rival" aria-label="Opponent Core"></div>
+              </div>
+              <div class="clash-hud-row clash-hud-row--flags">
+                <span id="pvp-rival-resonance-pill" class="clash-resonance-pill" data-chain="idle">Sync · Idle</span>
+                <span id="pvp-rival-lock-badge" class="clash-lock-badge" data-locked="false">Charging</span>
+              </div>
+              <div
+                id="pvp-rival-emote-bubble"
+                class="pvp-emote-bubble pvp-emote-bubble--rival"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </div>
+            <div id="pvp-rival-rail" class="clash-rail clash-rail--rival" role="list" aria-label="Opponent 4-slot circuit"></div>
+          </header>
+
+          <div class="clash-band clash-band--arena" role="region" aria-label="Arena storm cloud and dual reactors">
+            <div id="pvp-bagua-mount" class="bagua-arena-mount" aria-hidden="true"></div>
+
+            <div class="clash-arena-strip">
+              <span id="pvp-round-badge" class="clash-round-badge">Round 1 / 4</span>
+              <span id="pvp-anomaly-pill" class="clash-anomaly-pill" data-anomaly="normal">Grid · Nominal Load</span>
+              <span id="pvp-stake-pill" class="clash-stake-pill" data-allin="1" data-hot="false">Bank Bonus · +1 Volt</span>
+              <span id="pvp-timer-pill" class="pvp-timer-pill" hidden>18s</span>
+            </div>
+
+            <div id="pvp-clash-stage" class="clash-stage" data-phase="pulling" data-hitstop="false">
+              <div id="pvp-drop-zone" class="clash-drop-zone" aria-hidden="true"></div>
+
+              <div
+                id="pvp-arena-slot-player"
+                class="arena-clash-slot arena-clash-slot--player reactor-pod reactor-pod--player"
+                data-status="pulling"
+                aria-label="Player reactor and overload lamps"
+              >
+                <div class="reactor-pod__head">
+                  <span class="reactor-pod__title">YOUR REACTOR</span>
+                  <span id="pvp-player-status-tag" class="reactor-status-tag" data-status="pulling">CHARGING</span>
+                </div>
+                <div class="reactor-pod__main">
+                  <span class="reactor-pod__unit">VOLT POOL</span>
+                  <strong id="pvp-player-pool-val" class="reactor-pool-val">0</strong>
+                  <span id="pvp-player-pool-delta" class="reactor-pool-delta" hidden>+0</span>
+                </div>
+                <div class="reactor-pod__sub">
+                  <span id="pvp-player-shield-pill" class="reactor-shield-pill" data-active="false">
+                    Shield <b id="pvp-player-shield-val">0</b>
+                  </span>
+                  <span id="pvp-player-filter-tag" class="reactor-filter-tag" hidden>FILTER ACTIVE</span>
+                </div>
+                <div id="pvp-player-lamps" class="wafer-lamps" data-lamps="0" data-danger="false" aria-label="Player overload lamps">
+                  <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                  <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                  <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                  <span id="pvp-player-lamp-label" class="wafer-lamps__label">Alert 0/3</span>
+                </div>
+              </div>
+
+              <div
+                id="pvp-arena-vs-core"
+                class="arena-vs-core thunder-cloud-core"
+                role="button"
+                tabindex="0"
+                aria-disabled="false"
+                aria-label="Storm Cloud: click to draw a bolt through your 1▸2▸3▸4 series circuit"
+              >
+                <span id="pvp-cloud-safe-pct" class="cloud-core__safe" data-risk="low">Safe 70%</span>
+                <div class="vs-core__seal cloud-core__seal">
+                  <span class="vs-core__mult" id="pvp-cloud-total">10 left</span>
+                  <span class="vs-core__stamp" id="pvp-cloud-stamp">DRAW</span>
+                </div>
+                <div class="cloud-core__counts">
+                  <span class="cloud-count-chip cloud-count-chip--white">White <b id="pvp-cloud-white">×7</b></span>
+                  <span class="cloud-count-chip cloud-count-chip--red">Red <b id="pvp-cloud-red">×3</b></span>
+                </div>
+                <div id="pvp-cloud-matrix" class="cloud-pip-matrix" aria-hidden="true"></div>
+                <span id="pvp-cloud-bonus-hint" class="cloud-core__hint">Click or [Space]</span>
+              </div>
+
+              <div
+                id="pvp-arena-slot-rival"
+                class="arena-clash-slot arena-clash-slot--rival reactor-pod reactor-pod--rival"
+                data-status="pulling"
+                aria-label="Opponent reactor and overload lamps"
+              >
+                <div class="reactor-pod__head">
+                  <span class="reactor-pod__title">RIVAL REACTOR</span>
+                  <span id="pvp-rival-status-tag" class="reactor-status-tag" data-status="pulling">CHARGING</span>
+                </div>
+                <div class="reactor-pod__main">
+                  <span class="reactor-pod__unit">RIVAL POOL</span>
+                  <strong id="pvp-rival-pool-val" class="reactor-pool-val">0</strong>
+                  <span id="pvp-rival-pool-delta" class="reactor-pool-delta" hidden>+0</span>
+                </div>
+                <div class="reactor-pod__sub">
+                  <span id="pvp-rival-shield-pill" class="reactor-shield-pill" data-active="false">
+                    Shield <b id="pvp-rival-shield-val">0</b>
+                  </span>
+                  <span id="pvp-rival-filter-tag" class="reactor-filter-tag" hidden>FILTER ACTIVE</span>
+                </div>
+                <div id="pvp-rival-lamps" class="wafer-lamps" data-lamps="0" data-danger="false" aria-label="Rival overload lamps">
+                  <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                  <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                  <span class="wafer-lamp" data-lit="false" aria-hidden="true"><i class="wafer-lamp__core"></i></span>
+                  <span id="pvp-rival-lamp-label" class="wafer-lamps__label">Alert 0/3</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="clash-narration">
+              <strong id="pvp-step-banner" class="clash-banner-title">Arena Live · Click the Storm Cloud or [DRAW SURGE]</strong>
+              <p id="pve-step-detail-dup" hidden></p>
+              <p id="pvp-step-detail" class="clash-banner-detail">White bolts cascade through slots 1▸2▸3▸4 to charge your pool; Red bolts light alert lamps (3 lamps = overload bust).</p>
+              <div id="pvp-battle-log" class="clash-log-strip" aria-label="Duel log" hidden></div>
+            </div>
+
+            <div id="pvp-cutin-banner" class="clash-cutin-banner" aria-live="assertive" hidden>
+              <strong id="pvp-cutin-title" class="clash-cutin-banner__title">★3 OVERCLOCK · SURGE BREAK</strong>
+              <p id="pvp-cutin-quote" class="clash-cutin-banner__quote">--</p>
+            </div>
+
+            <div id="pvp-result-panel" class="pvp-result-panel" hidden>
+              <div class="pvp-result-head-row">
+                <h3 id="pvp-result-title" class="pvp-result-title">ARENA VICTORY</h3>
+                <span id="pvp-rating-pill" class="pvp-rating-pill" hidden>Rating +24</span>
+              </div>
+              <p id="pvp-result-summary" class="pvp-result-summary"></p>
+              <p id="pvp-rematch-status" class="pvp-rematch-status" hidden></p>
+              <div class="subtle-pill-row">
+                <button type="button" id="pvp-copy-report-btn" class="gold-cta-btn gold-cta-btn--sm">
+                  Copy Duel Report
+                </button>
+                <button type="button" id="pvp-rematch-btn" class="ghost-pill ghost-pill--pvp">
+                  Rematch
+                </button>
+                <button type="button" id="pvp-to-lobby-btn" class="ghost-pill">
+                  Switch Rival
+                </button>
+                <button type="button" id="pvp-exit-table-btn" class="ghost-pill ghost-pill--jade">
+                  Back to Campaign
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="clash-band clash-band--player" aria-label="Player 4-slot series circuit and command deck">
+            <div class="clash-player-hud">
+              <div class="clash-player-hud__vitals">
+                <div id="pvp-player-hearts" class="duel-hearts duel-hearts--player" aria-label="Your Core"></div>
+                <span id="pvp-player-resonance-pill" class="clash-resonance-pill" data-chain="idle">Sync · Idle</span>
+              </div>
+              <div class="clash-player-hud__actions">
+                <button
+                  type="button"
+                  id="pvp-squad-btn"
+                  class="ghost-pill ghost-pill--compact squad-inspect-btn"
+                  title="Inspect & reorder 4-slot series circuit before drawing"
+                >
+                  Reorder
+                </button>
+                <div id="pvp-emote-bar" class="pvp-emote-bar" role="group" aria-label="Quick emotes"></div>
+              </div>
+              <div
+                id="pvp-player-emote-bubble"
+                class="pvp-emote-bubble pvp-emote-bubble--player"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </div>
+
+            <div id="pvp-player-rail" class="clash-rail clash-rail--player" role="list" aria-label="Your 1▸2▸3▸4 series circuit"></div>
+
+            <div class="clash-player-command" role="group" aria-label="Circuit commands">
+              <button type="button" id="pvp-draw-btn" class="circuit-cmd-btn circuit-cmd-btn--draw">
+                <span id="pvp-draw-main" class="circuit-cmd-btn__main">DRAW SURGE</span>
+                <span id="pvp-draw-sub" class="circuit-cmd-btn__sub">Safe 70% [Space]</span>
+              </button>
+              <button type="button" id="pvp-bank-btn" class="circuit-cmd-btn circuit-cmd-btn--bank">
+                <span id="pvp-bank-main" class="circuit-cmd-btn__main">BANK &amp; FIRE · 0V</span>
+                <span id="pvp-bank-sub" class="circuit-cmd-btn__sub">Lock Pool [S]</span>
+              </button>
+              <button type="button" id="pvp-allin-btn" class="allin-decree-btn circuit-cmd-btn circuit-cmd-btn--filter" aria-pressed="false">
+                <span class="allin-decree-btn__main">PHASE FILTER</span>
+                <span class="allin-decree-btn__sub">Clean +1V [F]</span>
+              </button>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAWER 0: SQUAD INSPECT & CIRCUIT REORDER -->
+    <div id="drawer-squad" class="velvet-drawer" role="dialog" aria-modal="true" aria-labelledby="squad-drawer-title" hidden>
+      <div class="drawer-sheet drawer-sheet--wide">
+        <header class="drawer-head">
+          <div class="drawer-head__stack">
+            <h2 id="squad-drawer-title" class="drawer-title">4-Slot Series Circuit (1▸2▸3▸4)</h2>
+            <span id="squad-swap-hint" class="drawer-caption">
+              White bolts cascade left-to-right through slots 1▸2▸3▸4; reorder freely before drawing the first bolt of each round.
+            </span>
+          </div>
+          <button type="button" id="close-squad-btn" class="icon-close-btn" aria-label="Close circuit"></button>
+        </header>
+        <div class="drawer-body">
+          <div id="squad-modal-grid" class="guardian-dock squad-modal-grid" role="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAWER 1: PILOT VAULT & TRADE WALL -->
+    <div id="drawer-album" class="velvet-drawer" role="dialog" aria-modal="true" aria-labelledby="album-drawer-title" hidden>
+      <div class="drawer-sheet drawer-sheet--wide">
+        <header class="drawer-head">
+          <div class="drawer-tabs" role="tablist">
+            <button type="button" id="tab-collection-btn" class="drawer-tab is-active" role="tab" aria-selected="true">
+              Holo Vault (<span id="album-count-num">0</span>)
+            </button>
+            <button type="button" id="tab-trade-btn" class="drawer-tab" role="tab" aria-selected="false">
+              Swap Terminal
+            </button>
+          </div>
+          <h2 id="album-drawer-title" class="sr-only">Pilot Roster and Holo Vault</h2>
+          <button type="button" id="close-album-btn" class="icon-close-btn" aria-label="Close vault"></button>
+        </header>
+
+        <div id="album-tab-collection" class="drawer-body">
+          <div class="album-hero-bar">
+            <div class="album-hero-bar__info">
+              <strong id="album-my-card-title">Signature Wafer Registered in Vault</strong>
+              <span class="album-hero-bar__sub">Click any unit card to open the 3D Holo Inspector</span>
+            </div>
+            <div class="album-hero-bar__actions">
+              <button type="button" id="claim-daily-pack-btn" class="gold-cta-btn gold-cta-btn--sm">
+                Open Daily Booster Pack
+              </button>
+              <button type="button" id="recast-true-card-btn" class="ghost-pill">
+                Reforge Signature Card
+              </button>
+            </div>
+          </div>
+
+          <div id="album-grid" class="album-grid" role="list"></div>
+        </div>
+
+        <div id="album-tab-trade" class="drawer-body" hidden>
+          <p class="drawer-subnote">
+            Swap unlocked units of matching pillars to expand your Holographic Wafer Vault.
+          </p>
+          <div id="trade-wall-grid" class="trade-wall-grid" role="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAWER 2: DUAL LEADERBOARD -->
+    <div id="drawer-leaderboard" class="velvet-drawer" role="dialog" aria-modal="true" aria-labelledby="lb-drawer-title" hidden>
+      <div class="drawer-sheet">
+        <header class="drawer-head">
+          <div class="drawer-head__stack">
+            <h2 id="lb-drawer-title" class="drawer-title">Overclock Leaderboard</h2>
+            <span id="lb-weather-caption" class="drawer-caption">--</span>
+          </div>
+          <button type="button" id="close-rank-btn" class="icon-close-btn" aria-label="Close leaderboard"></button>
+        </header>
+        <div class="drawer-tabs" role="tablist" aria-label="Switch leaderboard">
+          <button type="button" id="lb-tab-pve-btn" class="drawer-tab is-active" role="tab" aria-selected="true">
+            Campaign Score
+          </button>
+          <button type="button" id="lb-tab-pvp-btn" class="drawer-tab" role="tab" aria-selected="false">
+            Arena Ladder
+          </button>
+        </div>
+        <div id="leaderboard-list" class="drawer-body rank-list" role="list"></div>
+      </div>
+    </div>
+
+    <!-- DRAWER 3: CARD FOUNDRY -->
+    <div id="drawer-workshop" class="velvet-drawer" role="dialog" aria-modal="true" aria-labelledby="ws-drawer-title" hidden>
+      <div class="drawer-sheet">
+        <header class="drawer-head">
+          <div class="drawer-head__stack">
+            <h2 id="ws-drawer-title" class="drawer-title">Card Foundry</h2>
+            <span class="drawer-caption">Custom Events · Auto-Balanced Circuit Specs</span>
+          </div>
+          <button type="button" id="close-workshop-btn" class="icon-close-btn" aria-label="Close foundry"></button>
+        </header>
+
+        <div class="drawer-body">
+          <div id="ugc-gate-banner" class="ugc-gate-banner">
+            <span>Clear Tier-4 Overclock (or select T4 Pilot) to mint custom cards!</span>
+            <button type="button" id="dev-unlock-ugc-btn" class="ghost-pill" hidden>Unlock Preview</button>
+          </div>
+
+          <div id="ugc-form-box" class="ugc-form-box" hidden>
+            <div class="ugc-fields-row">
+              <input type="text" id="ugc-title-input" maxlength="24" placeholder="Event Title (4–24 chars)" />
+              <textarea id="ugc-body-input" rows="2" maxlength="90" placeholder="Short scenario flavor text (10–90 chars)"></textarea>
+              <div class="ugc-split-inputs">
+                <input type="text" id="ugc-left-input" maxlength="8" placeholder="‹ Left Choice" />
+                <input type="text" id="ugc-right-input" maxlength="8" placeholder="Right Choice ›" />
+              </div>
+            </div>
+            <div class="ugc-submit-bar">
+              <button type="button" id="ugc-submit-btn" class="gold-cta-btn gold-cta-btn--sm">Mint Card</button>
+              <span id="ugc-feedback" class="ugc-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div id="workshop-list" class="workshop-list" role="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAWER 4: SETTINGS -->
+    <div id="drawer-settings" class="velvet-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-drawer-title" hidden>
+      <div class="drawer-sheet">
+        <header class="drawer-head">
+          <div class="drawer-head__stack">
+            <h2 id="settings-drawer-title" class="drawer-title">Settings</h2>
+            <span id="settings-env-caption" class="drawer-caption">Standalone WebGL2 Build</span>
+          </div>
+          <button type="button" id="close-settings-btn" class="icon-close-btn" aria-label="Close settings"></button>
+        </header>
+
+        <div class="drawer-body settings-stack">
+          <div class="settings-group">
+            <span class="settings-label">Run Mode</span>
+            <div class="segmented-row">
+              <button type="button" id="set-mode-daily" class="seg-btn is-active">Daily Seed Trial</button>
+              <button type="button" id="set-mode-free" class="seg-btn">Free Overclock</button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <span class="settings-label">Grid Anomaly Pulse</span>
+            <div id="settings-pulse-list" class="choice-stack"></div>
+          </div>
+
+          <div id="settings-profile-group" class="settings-group" hidden>
+            <span class="settings-label">Pilot Callsign &amp; Tier (T0 ~ T4)</span>
+            <div id="settings-profile-list" class="choice-stack"></div>
+          </div>
+
+          <div class="settings-group">
+            <span class="settings-label">Run Controls</span>
+            <div class="subtle-pill-row">
+              <button type="button" id="settings-recast-btn" class="ghost-pill">Reforge Signature Card</button>
+              <button type="button" id="settings-restart-btn" class="ghost-pill ghost-pill--jade">Restart Run (New Pack)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JUMBO 3D HOLO CARD SHOWCASE -->
+    <div id="jumbo-card-modal" class="velvet-drawer velvet-drawer--spotlight" role="dialog" aria-modal="true" aria-label="3D Holographic Card Inspector" hidden>
+      <div class="jumbo-stage">
+        <div id="jumbo-card-mount" class="jumbo-card-mount"></div>
+        <p id="jumbo-card-detail" class="jumbo-card-detail"></p>
+        <button type="button" id="close-jumbo-btn" class="ghost-pill">Close Inspector</button>
+      </div>
+    </div>
+
+    <div id="global-toast" class="global-toast" role="status" aria-live="polite" hidden></div>
+  </main>
+</div>

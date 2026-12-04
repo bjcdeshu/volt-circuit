@@ -1,0 +1,23 @@
+{
+  "name": "volt-circuit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Black-gold silicon wafer holographic deckbuilder with WebGL2 3D booster pack ripping and 4-slot series circuit combat.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,1238 @@
+/* ==========================================================================
+   LV4-ASCENSION v2.0 — "SERVER-RACK TRIBULATION" BLACK-GOLD SILICON WAFER
+   PHOTOLITHOGRAPHY HOLO-FOIL, MICRO-GLITTER, 2.5D SHADOWBOX & 3D CASKET STAGE
+   (ZERO EXTERNAL ASSETS / ZERO INLINE STYLES / UNIFIED WAFER TOKENS)
+   ========================================================================== */
+
+:root {
+  --wafer-void-0: #05070e;
+  --wafer-void-1: #080c18;
+  --wafer-void-2: #0e1324;
+  --wafer-void-3: #151d34;
+  --wafer-gold: #c9a45c;
+  --wafer-gold-hi: #e2c280;
+  --wafer-alert: #b8332a;
+  --wafer-alert-hi: #d84b3e;
+  --wafer-jade: #7fd1c1;
+  --wafer-ice: #7fb2d8;
+  --wafer-amber: #d8863e;
+  --wafer-paper: #f3ead6;
+}
+
+/* --------------------------------------------------------------------------
+   1. WebGL2 3D Pillow-Mesh Booster Pack Stage Container & Bleed-Free Canvas
+   -------------------------------------------------------------------------- */
+
+.pack3d-stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 2.58 / 3.56;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+  isolation: isolate;
+}
+
+.pack3d-stage-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 14% 14% 8% 14%;
+  border-radius: 10px;
+  background: radial-gradient(
+    ellipse at 50% 56%,
+    rgba(5, 7, 14, 0.88) 0%,
+    rgba(8, 12, 24, 0.54) 58%,
+    rgba(5, 7, 14, 0) 100%
+  );
+  filter: blur(18px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pack3d-stage-wrap[data-dragging="spin"] {
+  cursor: grabbing;
+}
+
+.pack3d-stage-wrap[data-zone="tear"] {
+  cursor: ew-resize;
+}
+
+.pack3d-stage-wrap[data-dragging="tear"] {
+  cursor: ew-resize;
+}
+
+.pack3d-canvas {
+  position: absolute;
+  left: -32%;
+  top: -52%;
+  width: 164%;
+  height: 164%;
+  z-index: 1;
+  display: block;
+  border-radius: 0;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Unified Obsidian Silicon-Wafer Card Surface, 4% Wafer Radius & Bevels
+      (Overrides legacy neon/purple backgrounds in style.css cleanly)
+   -------------------------------------------------------------------------- */
+
+.holo-card,
+.holo-card[data-rarity="common"],
+.holo-card[data-rarity="rare"],
+.holo-card[data-rarity="phantom"],
+.holo-card[data-rarity="legendary"] {
+  border-radius: 4% / 2.86%;
+  background-color: #080c18;
+  background-image:
+    /* Subtle orthogonal silicon-wafer photolithography trace grid */
+    repeating-linear-gradient(
+      0deg,
+      rgba(201, 164, 92, 0.045) 0px,
+      rgba(201, 164, 92, 0.045) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(127, 178, 216, 0.035) 0px,
+      rgba(127, 178, 216, 0.035) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    radial-gradient(
+      circle at 50% 24%,
+      rgba(21, 29, 52, 0.92) 0%,
+      rgba(14, 19, 36, 0.96) 52%,
+      rgba(5, 7, 14, 0.99) 100%
+    );
+}
+
+/* Rarity distinguished strictly by metallic bevel rim & anti-counterfeit optical film */
+.holo-card,
+.holo-card[data-rarity="common"],
+.holo-card.holo-card--optical,
+.holo-card.holo-card--optical[data-rarity="common"] {
+  isolation: isolate;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  border: 1.5px solid rgba(143, 163, 188, 0.54);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.78),
+    0 1px 0 rgba(243, 234, 214, 0.14),
+    inset 0 1px 0 rgba(243, 234, 214, 0.24),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px rgba(201, 164, 92, 0.14);
+}
+
+.holo-card[data-rarity="rare"],
+.holo-card.holo-card--optical[data-rarity="rare"] {
+  border: 1.5px solid #7fb2d8;
+  box-shadow:
+    0 18px 42px rgba(5, 7, 14, 0.84),
+    0 0 18px rgba(127, 178, 216, 0.28),
+    0 0 32px rgba(201, 164, 92, 0.14),
+    inset 0 1px 0 rgba(243, 234, 214, 0.44),
+    inset 0 0 0 1.2px rgba(127, 178, 216, 0.46);
+}
+
+.holo-card[data-rarity="phantom"],
+.holo-card.holo-card--optical[data-rarity="phantom"] {
+  border: 1.6px solid #c9a45c;
+  box-shadow:
+    0 20px 46px rgba(5, 7, 14, 0.86),
+    0 0 22px rgba(201, 164, 92, 0.36),
+    0 0 40px rgba(127, 209, 193, 0.22),
+    inset 0 1.5px 0 rgba(243, 234, 214, 0.66),
+    inset 0 0 0 1.4px rgba(127, 209, 193, 0.48);
+}
+
+.holo-card[data-rarity="legendary"],
+.holo-card.holo-card--optical[data-rarity="legendary"] {
+  border: 1.8px solid #e2c280;
+  box-shadow:
+    0 22px 52px rgba(5, 7, 14, 0.9),
+    0 0 26px rgba(226, 194, 128, 0.52),
+    0 0 48px rgba(216, 134, 62, 0.28),
+    0 0 68px rgba(127, 209, 193, 0.18),
+    inset 0 1.8px 0 rgba(243, 234, 214, 0.88),
+    inset 0 0 0 1.6px rgba(226, 194, 128, 0.78);
+}
+
+/* Keep compact dock halos crisp so neighbor cards & callouts stay clean */
+.dock-slot .holo-card.holo-card--optical[data-rarity="rare"],
+.pvp-mini-dock .holo-card.holo-card--optical[data-rarity="rare"] {
+  box-shadow:
+    0 12px 24px rgba(5, 7, 14, 0.8),
+    0 0 10px rgba(127, 178, 216, 0.24),
+    inset 0 0 0 1px rgba(127, 178, 216, 0.42);
+}
+
+.dock-slot .holo-card.holo-card--optical[data-rarity="phantom"],
+.pvp-mini-dock .holo-card.holo-card--optical[data-rarity="phantom"] {
+  box-shadow:
+    0 12px 26px rgba(5, 7, 14, 0.82),
+    0 0 12px rgba(201, 164, 92, 0.32),
+    inset 0 0 0 1.2px rgba(127, 209, 193, 0.44);
+}
+
+.dock-slot .holo-card.holo-card--optical[data-rarity="legendary"],
+.pvp-mini-dock .holo-card.holo-card--optical[data-rarity="legendary"] {
+  box-shadow:
+    0 14px 28px rgba(5, 7, 14, 0.86),
+    0 0 16px rgba(226, 194, 128, 0.44),
+    0 0 24px rgba(216, 134, 62, 0.2),
+    inset 0 0 0 1.4px rgba(226, 194, 128, 0.72);
+}
+
+.holo-card.holo-card--optical.is-tilting {
+  z-index: 16;
+}
+
+/* Defer legacy single-layer unmasked overlays to the 4-layer optical rig */
+.holo-card.holo-card--optical > .holo-card__foil,
+.holo-card.holo-card--optical > .holo-card__glare {
+  opacity: 0;
+}
+
+.holo-card__foil {
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(243, 234, 214, 0) 0%,
+    rgba(226, 194, 128, 0.24) 8%,
+    rgba(127, 209, 193, 0.22) 16%,
+    rgba(127, 178, 216, 0.22) 24%,
+    rgba(243, 234, 214, 0) 32%
+  );
+}
+
+/* 2.5D Shadowbox Parallax Support (HTML & SVG inner layers) */
+.holo-card [data-parallax] {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   2B. Inner Wafer Anatomy, Photolithography Crest & 4-Pillar Seal Badges
+   -------------------------------------------------------------------------- */
+
+/* Background photolithography signature-move crest watermark */
+.holo-card__crest {
+  position: absolute;
+  inset: 7% 8% 9% 8%;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  transition: opacity 0.2s ease, transform 0.24s ease;
+}
+
+.holo-card__crest svg,
+.holo-card__crest .talisman-etched-crest-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.holo-card:hover .holo-card__crest,
+.holo-card.is-tilting .holo-card__crest,
+.holo-card.is-spotlight .holo-card__crest,
+.holo-card.is-hero-zoom .holo-card__crest,
+.holo-card[data-size="stage"] .holo-card__crest,
+.holo-card[data-size="jumbo"] .holo-card__crest {
+  opacity: 0.28;
+}
+
+.holo-card .holo-portrait-frame {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #080c18;
+  border: 1px solid rgba(201, 164, 92, 0.32);
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.82),
+    0 1px 0 rgba(243, 234, 214, 0.14);
+}
+
+.holo-card .fellow-portrait__img--framed {
+  border-color: rgba(226, 194, 128, 0.74);
+}
+
+/* Compact signature-move lithography sigil tucked in bottom-left of portrait */
+.holo-portrait-crest {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 24px;
+  height: 24px;
+  padding: 1px;
+  border-radius: 3px;
+  z-index: 4;
+  pointer-events: none;
+  background: rgba(5, 7, 14, 0.88);
+  border: 1px solid rgba(201, 164, 92, 0.58);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.76),
+    inset 0 0 6px rgba(201, 164, 92, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holo-portrait-crest svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Wafer-chamfered badges & plaques (zero 999px SaaS pills) */
+.holo-card .holo-rarity-badge {
+  border-radius: 2px;
+  padding: 1px 5px;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  background: rgba(21, 29, 52, 0.92);
+  border: 1px solid rgba(143, 163, 188, 0.48);
+  color: #cbd5e1;
+}
+
+.holo-card[data-rarity="rare"] .holo-rarity-badge {
+  background: linear-gradient(90deg, rgba(14, 27, 46, 0.96), rgba(21, 39, 64, 0.96));
+  border-color: rgba(127, 178, 216, 0.72);
+  color: #bae6fd;
+}
+
+.holo-card[data-rarity="phantom"] .holo-rarity-badge {
+  background: linear-gradient(90deg, rgba(16, 32, 32, 0.96), rgba(36, 29, 16, 0.96));
+  border-color: rgba(127, 209, 193, 0.72);
+  color: #e2c280;
+}
+
+.holo-card[data-rarity="legendary"] .holo-rarity-badge {
+  background: linear-gradient(90deg, #e2c280, #c9a45c);
+  border-color: #f3ead6;
+  color: #080c18;
+}
+
+/* 4-Pillar Sect Badge (狂 / 破 / 奇 / 镇) */
+.holo-pillar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 15px;
+  padding: 0 3.5px;
+  border-radius: 2px;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  background: rgba(8, 12, 24, 0.92);
+  border: 1px solid rgba(201, 164, 92, 0.56);
+  color: #e2c280;
+}
+
+.holo-pillar-badge[data-pillar="berserk"],
+.holo-card[data-pillar="berserk"] .holo-pillar-badge {
+  border-color: rgba(216, 134, 62, 0.78);
+  color: #d8863e;
+  background: rgba(34, 18, 10, 0.9);
+}
+
+.holo-pillar-badge[data-pillar="drama"],
+.holo-card[data-pillar="drama"] .holo-pillar-badge {
+  border-color: rgba(216, 75, 62, 0.8);
+  color: #d84b3e;
+  background: rgba(36, 12, 14, 0.9);
+}
+
+.holo-pillar-badge[data-pillar="hoarder"],
+.holo-card[data-pillar="hoarder"] .holo-pillar-badge {
+  border-color: rgba(127, 178, 216, 0.78);
+  color: #7fb2d8;
+  background: rgba(10, 22, 38, 0.9);
+}
+
+.holo-pillar-badge[data-pillar="guardian"],
+.holo-card[data-pillar="guardian"] .holo-pillar-badge {
+  border-color: rgba(127, 209, 193, 0.78);
+  color: #7fd1c1;
+  background: rgba(8, 28, 28, 0.9);
+}
+
+.holo-card .holo-star-pips {
+  color: #c9a45c;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.holo-card[data-star="2"] .holo-star-pips {
+  color: #e2c280;
+  text-shadow: 0 0 8px rgba(201, 164, 92, 0.82);
+}
+
+.holo-card[data-star="3"] .holo-star-pips {
+  color: #f3ead6;
+  text-shadow:
+    0 0 9px rgba(226, 194, 128, 0.95),
+    0 0 16px rgba(216, 134, 62, 0.65);
+}
+
+.holo-card .holo-lv-tag {
+  border-radius: 2px;
+  background: rgba(5, 7, 14, 0.9);
+  border: 1px solid rgba(201, 164, 92, 0.58);
+  color: #e2c280;
+}
+
+.holo-card .holo-sworn-pill {
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(42, 24, 10, 0.94), rgba(12, 34, 32, 0.94));
+  border: 1px solid rgba(226, 194, 128, 0.78);
+  color: #f3ead6;
+}
+
+.holo-card .holo-assist-badge {
+  border-radius: 2px;
+  background: rgba(5, 7, 14, 0.9);
+  border: 1px solid rgba(216, 134, 62, 0.68);
+  color: #e2c280;
+}
+
+.holo-card .holo-title {
+  color: #f3ead6;
+  letter-spacing: 0.02em;
+}
+
+.holo-card .holo-handle {
+  color: rgba(201, 164, 92, 0.78);
+}
+
+.holo-card .holo-skill-pill {
+  border-radius: 3px;
+  background: rgba(5, 7, 14, 0.9);
+  border: 1px solid rgba(201, 164, 92, 0.44);
+  color: #e2c280;
+  box-shadow: inset 0 1px 0 rgba(243, 234, 214, 0.08);
+}
+
+.holo-card[data-pillar="berserk"] .holo-skill-pill {
+  border-left: 2.5px solid #d8863e;
+}
+
+.holo-card[data-pillar="drama"] .holo-skill-pill {
+  border-left: 2.5px solid #d84b3e;
+}
+
+.holo-card[data-pillar="hoarder"] .holo-skill-pill {
+  border-left: 2.5px solid #7fb2d8;
+}
+
+.holo-card[data-pillar="guardian"] .holo-skill-pill {
+  border-left: 2.5px solid #7fd1c1;
+}
+
+.holo-card .holo-quote {
+  color: rgba(243, 234, 214, 0.68);
+}
+
+/* Harmonized Custom Foil Tints (zero neon magenta/purple) */
+.holo-card.holo-tint-gold {
+  border-color: #e2c280;
+}
+.holo-card.holo-tint-gold .holo-portrait-frame {
+  border-color: rgba(226, 194, 128, 0.56);
+}
+.holo-card.holo-tint-gold .holo-skill-pill {
+  border-color: rgba(226, 194, 128, 0.62);
+  color: #f3ead6;
+}
+
+.holo-card.holo-tint-cyan {
+  border-color: #7fb2d8;
+}
+.holo-card.holo-tint-cyan .holo-portrait-frame {
+  border-color: rgba(127, 178, 216, 0.56);
+}
+.holo-card.holo-tint-cyan .holo-skill-pill {
+  border-color: rgba(127, 178, 216, 0.58);
+  color: #d8ecf8;
+}
+
+.holo-card.holo-tint-violet {
+  border-color: #d8863e;
+}
+.holo-card.holo-tint-violet .holo-portrait-frame {
+  border-color: rgba(216, 134, 62, 0.56);
+}
+.holo-card.holo-tint-violet .holo-skill-pill {
+  border-color: rgba(216, 134, 62, 0.58);
+  color: #f3ead6;
+}
+
+.holo-card.holo-tint-emerald {
+  border-color: #7fd1c1;
+}
+.holo-card.holo-tint-emerald .holo-portrait-frame {
+  border-color: rgba(127, 209, 193, 0.56);
+}
+.holo-card.holo-tint-emerald .holo-skill-pill {
+  border-color: rgba(127, 209, 193, 0.58);
+  color: #d4f3ec;
+}
+
+/* Hero Commander Slot ([data-hero="true"]) & Resting Fellow State ([data-rest]) */
+.holo-card[data-hero="true"] {
+  border-color: #e2c280;
+}
+
+.holo-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  height: 15px;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #b8332a, #8f221b);
+  border: 1px solid rgba(226, 194, 128, 0.8);
+  color: #f3ead6;
+}
+
+.holo-card[data-rest="1"],
+.holo-card[data-rest="2"],
+.holo-card.is-resting {
+  filter: saturate(0.42) brightness(0.7);
+}
+
+.holo-rest-badge {
+  position: absolute;
+  inset: auto 6px 6px 6px;
+  z-index: 8;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(5, 7, 14, 0.92);
+  border: 1px solid rgba(201, 164, 92, 0.48);
+  color: rgba(243, 234, 214, 0.86);
+  font-size: 9.5px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+/* Compact / Enemy Lineup Scaling Hooks */
+.holo-card[data-size="enemy"] .holo-portrait-crest,
+.holo-card[data-size="enemy"] .holo-quote,
+.holo-card[data-size="enemy"] .holo-serial,
+.pvp-mini-dock .holo-portrait-crest {
+  display: none;
+}
+
+.holo-card[data-size="compact"] .holo-quote,
+.holo-card[data-size="rail"] .holo-quote {
+  display: none;
+}
+
+/* Obsidian-Gold Wafer Card Back (.holo-card--back) for Simultaneous Clash Lock */
+.holo-card.holo-card--back {
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.6px solid #c9a45c;
+  background: #080c18;
+}
+
+.holo-card.holo-card--back svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Optical Rig Container clipped strictly to card curvature */
+.holo-foil-rig {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* --------------------------------------------------------------------------
+   3. Layer 1: Silicon-Wafer Thin-Film Etched Diffraction (.holo-etch-layer)
+      Gold-leaf, celadon-jade, ice-silicon & copper-amber iridescence
+      Masked away from center character face & bottom skill text for clarity
+   -------------------------------------------------------------------------- */
+
+.holo-etch-layer {
+  position: absolute;
+  inset: -55%;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: 0.24;
+  background-image:
+    /* Fine micromachined concentric wafer guilloche rings */
+    repeating-radial-gradient(
+      circle at 50% 42%,
+      rgba(243, 234, 214, 0) 0px,
+      rgba(226, 194, 128, 0.2) 1.5px,
+      rgba(0, 0, 0, 0) 3.2px,
+      rgba(127, 209, 193, 0.11) 4.9px
+    ),
+    /* Wafer thin-film gold / celadon / ice-cyan / warm-copper diffraction */
+    conic-gradient(
+      from 25deg at 50% 42%,
+      rgba(201, 164, 92, 0.62) 0deg,
+      rgba(226, 194, 128, 0.68) 64deg,
+      rgba(127, 209, 193, 0.6) 132deg,
+      rgba(127, 178, 216, 0.62) 204deg,
+      rgba(216, 134, 62, 0.56) 278deg,
+      rgba(216, 75, 62, 0.48) 324deg,
+      rgba(201, 164, 92, 0.62) 360deg
+    ),
+    /* Diagonal photolithography grating */
+    repeating-linear-gradient(
+      118deg,
+      rgba(243, 234, 214, 0) 0%,
+      rgba(226, 194, 128, 0.4) 6%,
+      rgba(127, 209, 193, 0.38) 12%,
+      rgba(127, 178, 216, 0.38) 18%,
+      rgba(216, 134, 62, 0.34) 23%,
+      rgba(243, 234, 214, 0) 28%
+    );
+  background-blend-mode: overlay, screen, normal;
+  /* Dual-window optical subject mask: protects face (50% 37%) & skill plaque (50% 80%) */
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 22% 15.5% at 50% 37%,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0.24) 56%,
+      rgba(0, 0, 0, 0.98) 86%,
+      #000 100%
+    ),
+    radial-gradient(
+      ellipse 38% 13.5% at 50% 80%,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 0.52) 64%,
+      #000 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(
+      ellipse 22% 15.5% at 50% 37%,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0.24) 56%,
+      rgba(0, 0, 0, 0.98) 86%,
+      #000 100%
+    ),
+    radial-gradient(
+      ellipse 38% 13.5% at 50% 80%,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(0, 0, 0, 0.52) 64%,
+      #000 100%
+    );
+  mask-composite: intersect;
+  will-change: transform, opacity;
+}
+
+.holo-card[data-rarity="common"] .holo-etch-layer {
+  opacity: 0.14;
+  background-image:
+    repeating-linear-gradient(
+      124deg,
+      rgba(243, 234, 214, 0) 0%,
+      rgba(127, 178, 216, 0.34) 9%,
+      rgba(201, 164, 92, 0.24) 16%,
+      rgba(243, 234, 214, 0) 25%
+    );
+}
+
+.holo-card[data-rarity="rare"] .holo-etch-layer {
+  opacity: 0.36;
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 41%,
+      rgba(127, 178, 216, 0) 0px,
+      rgba(127, 178, 216, 0.24) 1.5px,
+      rgba(0, 0, 0, 0) 3.1px,
+      rgba(201, 164, 92, 0.16) 4.7px
+    ),
+    conic-gradient(
+      from 18deg at 50% 41%,
+      rgba(127, 178, 216, 0.66) 0deg,
+      rgba(127, 209, 193, 0.58) 96deg,
+      rgba(201, 164, 92, 0.56) 196deg,
+      rgba(226, 194, 128, 0.54) 280deg,
+      rgba(127, 178, 216, 0.66) 360deg
+    ),
+    repeating-linear-gradient(
+      116deg,
+      rgba(243, 234, 214, 0) 0%,
+      rgba(127, 178, 216, 0.42) 6%,
+      rgba(127, 209, 193, 0.36) 12%,
+      rgba(201, 164, 92, 0.34) 18%,
+      rgba(243, 234, 214, 0) 24%
+    );
+}
+
+.holo-card[data-rarity="phantom"] .holo-etch-layer {
+  opacity: 0.54;
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 40%,
+      rgba(226, 194, 128, 0) 0px,
+      rgba(226, 194, 128, 0.28) 1.4px,
+      rgba(127, 209, 193, 0) 3px,
+      rgba(127, 209, 193, 0.24) 4.5px
+    ),
+    conic-gradient(
+      from 0deg at 50% 40%,
+      rgba(226, 194, 128, 0.72),
+      rgba(127, 209, 193, 0.66),
+      rgba(127, 178, 216, 0.6),
+      rgba(201, 164, 92, 0.68),
+      rgba(226, 194, 128, 0.72)
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgba(243, 234, 214, 0) 0%,
+      rgba(226, 194, 128, 0.46) 6%,
+      rgba(127, 209, 193, 0.44) 12%,
+      rgba(127, 178, 216, 0.38) 18%,
+      rgba(201, 164, 92, 0.38) 23%,
+      rgba(243, 234, 214, 0) 28%
+    );
+}
+
+.holo-card[data-rarity="legendary"] .holo-etch-layer {
+  opacity: 0.68;
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 38%,
+      rgba(243, 234, 214, 0) 0px,
+      rgba(226, 194, 128, 0.38) 1.35px,
+      rgba(0, 0, 0, 0) 2.7px,
+      rgba(216, 134, 62, 0.26) 4.05px
+    ),
+    conic-gradient(
+      from 15deg at 50% 38%,
+      rgba(243, 234, 214, 0.82) 0deg,
+      rgba(226, 194, 128, 0.78) 56deg,
+      rgba(216, 134, 62, 0.7) 118deg,
+      rgba(216, 75, 62, 0.58) 168deg,
+      rgba(127, 209, 193, 0.7) 232deg,
+      rgba(127, 178, 216, 0.68) 298deg,
+      rgba(243, 234, 214, 0.82) 360deg
+    ),
+    repeating-linear-gradient(
+      112deg,
+      rgba(243, 234, 214, 0) 0%,
+      rgba(226, 194, 128, 0.54) 4.5%,
+      rgba(216, 134, 62, 0.44) 9%,
+      rgba(127, 209, 193, 0.46) 13.5%,
+      rgba(127, 178, 216, 0.42) 18%,
+      rgba(243, 234, 214, 0) 22.5%
+    );
+}
+
+/* Ambient wafer foil breathe when SSR/UR cards are at rest (yields cleanly to WAAPI on .is-tilting) */
+.holo-card:not(.is-tilting)[data-rarity="phantom"] .holo-etch-layer {
+  animation: holoAmbientPrismDrift 5.4s ease-in-out infinite;
+}
+
+.holo-card:not(.is-tilting)[data-rarity="legendary"] .holo-etch-layer {
+  animation: holoAmbientPrismDrift 4.2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layers 2 & 3: Counter-Shifting Gold & Celadon Micro-Glitter (.holo-glitter-a/b)
+      Prime-spaced wafer-dust matrices that flash sharply on 1-deg pointer tilt
+   -------------------------------------------------------------------------- */
+
+.holo-glitter-a,
+.holo-glitter-b {
+  position: absolute;
+  inset: -24%;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 21% 15% at 50% 37%,
+      rgba(0, 0, 0, 0.06) 0%,
+      rgba(0, 0, 0, 0.9) 78%,
+      #000 100%
+    ),
+    radial-gradient(
+      ellipse 36% 12.5% at 50% 80%,
+      rgba(0, 0, 0, 0.22) 0%,
+      #000 76%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(
+      ellipse 21% 15% at 50% 37%,
+      rgba(0, 0, 0, 0.06) 0%,
+      rgba(0, 0, 0, 0.9) 78%,
+      #000 100%
+    ),
+    radial-gradient(
+      ellipse 36% 12.5% at 50% 80%,
+      rgba(0, 0, 0, 0.22) 0%,
+      #000 76%
+    );
+  mask-composite: intersect;
+  will-change: transform, opacity;
+}
+
+.holo-glitter-a {
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(243, 234, 214, 0.98) 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 62%, rgba(226, 194, 128, 0.96) 0 1.15px, transparent 2.25px),
+    radial-gradient(circle at 42% 84%, rgba(127, 178, 216, 0.94) 0 0.95px, transparent 1.95px),
+    radial-gradient(circle at 86% 19%, rgba(216, 134, 62, 0.92) 0 1px, transparent 2.1px),
+    radial-gradient(circle at 53% 14%, rgba(243, 234, 214, 0.95) 0 0.9px, transparent 1.85px);
+  background-size: 23px 23px, 31px 31px, 37px 37px, 43px 43px, 53px 53px;
+  background-position: 0 0, 7px 11px, 13px 5px, 3px 17px, 19px 9px;
+}
+
+.holo-glitter-b {
+  background-image:
+    radial-gradient(circle at 64% 31%, rgba(243, 234, 214, 0.98) 0 1.05px, transparent 2.1px),
+    radial-gradient(circle at 27% 71%, rgba(127, 209, 193, 0.94) 0 1px, transparent 2.05px),
+    radial-gradient(circle at 81% 78%, rgba(201, 164, 92, 0.96) 0 1.2px, transparent 2.35px),
+    radial-gradient(circle at 14% 48%, rgba(127, 178, 216, 0.92) 0 0.95px, transparent 1.95px),
+    radial-gradient(circle at 47% 66%, rgba(243, 234, 214, 0.95) 0 0.9px, transparent 1.9px);
+  background-size: 29px 29px, 41px 41px, 19px 19px, 47px 47px, 59px 59px;
+  background-position: 5px 9px, 15px 3px, 9px 13px, 21px 7px, 11px 23px;
+}
+
+/* Resting ambient sparkle across SR, SSR & UR cards */
+.holo-card[data-rarity="rare"] .holo-glitter-a {
+  opacity: 0.14;
+}
+
+.holo-card[data-rarity="rare"] .holo-glitter-b {
+  opacity: 0.1;
+}
+
+.holo-card[data-rarity="phantom"] .holo-glitter-a {
+  opacity: 0.32;
+}
+
+.holo-card[data-rarity="phantom"] .holo-glitter-b {
+  opacity: 0.24;
+}
+
+.holo-card[data-rarity="legendary"] .holo-glitter-a {
+  opacity: 0.48;
+}
+
+.holo-card[data-rarity="legendary"] .holo-glitter-b {
+  opacity: 0.38;
+}
+
+/* --------------------------------------------------------------------------
+   5. Layer 4: Specular Spotlight & Anisotropic Gold-Leaf Beam (.holo-glare-spot)
+   -------------------------------------------------------------------------- */
+
+.holo-glare-spot {
+  position: absolute;
+  inset: -65%;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0.26;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(243, 234, 214, 0.94) 0%,
+      rgba(226, 194, 128, 0.42) 18%,
+      rgba(201, 164, 92, 0.16) 36%,
+      rgba(243, 234, 214, 0) 58%
+    ),
+    linear-gradient(
+      115deg,
+      rgba(243, 234, 214, 0) 34%,
+      rgba(127, 209, 193, 0.24) 46%,
+      rgba(243, 234, 214, 0.6) 50%,
+      rgba(226, 194, 128, 0.32) 54%,
+      rgba(243, 234, 214, 0) 66%
+    );
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   6. Beveled 3D Wafer-Stock Edge & Anti-Counterfeit Security Micro-Seal
+   -------------------------------------------------------------------------- */
+
+.holo-edge-bevel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 7;
+  box-shadow:
+    inset 0 1.5px 0 rgba(243, 234, 214, 0.42),
+    inset 1px 0 0 rgba(226, 194, 128, 0.24),
+    inset -1px 0 0 rgba(226, 194, 128, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.68);
+}
+
+.holo-security-seal {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  width: 11px;
+  height: 7px;
+  border-radius: 1.5px;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0.86;
+  background: conic-gradient(
+    from 40deg,
+    #e2c280,
+    #7fd1c1,
+    #c9a45c,
+    #b8332a,
+    #e2c280
+  );
+  border: 0.8px solid rgba(243, 234, 214, 0.76);
+  box-shadow: 0 0 7px rgba(201, 164, 92, 0.46);
+}
+
+/* Hide bottom-right security micro-seal on compact cards so .holo-skill-pill is 100% unobstructed */
+.dock-slot .holo-security-seal,
+.pvp-mini-dock .holo-security-seal,
+#guardian-dock .holo-security-seal,
+#pvp-lineup-dock .holo-security-seal,
+#pvp-player-dock .holo-security-seal,
+#pvp-rival-dock .holo-security-seal,
+.pantheon-squad-grid .holo-security-seal,
+.album-grid .holo-security-seal,
+.trade-wall-grid .holo-security-seal,
+.holo-card[data-size="enemy"] .holo-security-seal,
+.holo-card[data-size="compact"] .holo-security-seal,
+.holo-card[data-size="rail"] .holo-security-seal {
+  display: none;
+}
+
+[data-sim-viewport="mobile"] .pack-fan-grid .holo-security-seal {
+  display: none;
+}
+
+@container stage (max-width: 780px) {
+  .pack-fan-grid .holo-security-seal {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .pack-fan-grid .holo-security-seal {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Gilded Star-Up Card Fusion Aesthetics ([data-star="2"] & [data-star="3"])
+   -------------------------------------------------------------------------- */
+
+.holo-card[data-star="2"],
+.holo-card.holo-card--optical[data-star="2"] {
+  border-color: #c9a45c;
+  box-shadow:
+    0 18px 44px rgba(201, 164, 92, 0.34),
+    0 0 18px rgba(226, 194, 128, 0.34),
+    inset 0 0 0 1.5px rgba(243, 234, 214, 0.68);
+}
+
+.holo-card[data-star="2"] .holo-edge-bevel {
+  box-shadow:
+    inset 0 1.5px 0 rgba(243, 234, 214, 0.84),
+    inset 0 0 0 1px rgba(201, 164, 92, 0.5),
+    inset 0 -2px 0 rgba(88, 52, 16, 0.76);
+}
+
+.holo-card[data-star="2"] .holo-etch-layer {
+  opacity: 0.58;
+}
+
+.holo-card[data-star="2"] .holo-glitter-a {
+  opacity: 0.36;
+}
+
+.holo-card[data-star="2"] .holo-glitter-b {
+  opacity: 0.28;
+}
+
+.holo-card[data-star="3"],
+.holo-card.holo-card--optical[data-star="3"] {
+  border-color: #e2c280;
+  box-shadow:
+    0 22px 52px rgba(201, 164, 92, 0.48),
+    0 0 26px rgba(226, 194, 128, 0.56),
+    0 0 44px rgba(127, 209, 193, 0.24),
+    inset 0 0 0 2px rgba(243, 234, 214, 0.92);
+  animation: holoSovereignStarAura 3.2s ease-in-out infinite;
+}
+
+.holo-card[data-star="3"] .holo-edge-bevel {
+  box-shadow:
+    inset 0 2px 0 rgba(243, 234, 214, 0.96),
+    inset 0 0 14px rgba(226, 194, 128, 0.42),
+    inset 0 -2px 0 rgba(120, 62, 16, 0.82);
+}
+
+.holo-card[data-star="3"] .holo-etch-layer {
+  opacity: 0.74;
+}
+
+.holo-card[data-star="3"] .holo-glitter-a {
+  opacity: 0.54;
+}
+
+.holo-card[data-star="3"] .holo-glitter-b {
+  opacity: 0.44;
+}
+
+.holo-card[data-star="3"] .holo-security-seal {
+  width: 13px;
+  height: 8px;
+  opacity: 0.96;
+  box-shadow: 0 0 10px rgba(226, 194, 128, 0.88);
+}
+
+/* --------------------------------------------------------------------------
+   8. Hero Pull Spotlight & Close-Up Celebration Aura
+      (.holo-card.is-hero-zoom / .holo-card.is-spotlight)
+   -------------------------------------------------------------------------- */
+
+.holo-card.is-hero-zoom,
+.holo-card.is-spotlight,
+.holo-card.holo-card--optical.is-hero-zoom,
+.holo-card.holo-card--optical.is-spotlight {
+  z-index: 24;
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.88),
+    0 0 32px rgba(127, 178, 216, 0.48),
+    0 0 64px rgba(201, 164, 92, 0.34),
+    inset 0 2px 0 rgba(243, 234, 214, 0.88),
+    inset 0 0 0 2px rgba(226, 194, 128, 0.78);
+  animation: holoHeroCelebrationPulse 2.4s ease-in-out infinite;
+}
+
+.holo-card.is-hero-zoom[data-rarity="rare"],
+.holo-card.is-spotlight[data-rarity="rare"],
+.holo-card.holo-card--optical.is-hero-zoom[data-rarity="rare"],
+.holo-card.holo-card--optical.is-spotlight[data-rarity="rare"] {
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.88),
+    0 0 34px rgba(127, 178, 216, 0.58),
+    0 0 68px rgba(201, 164, 92, 0.32),
+    inset 0 2px 0 rgba(243, 234, 214, 0.9),
+    inset 0 0 0 2px rgba(127, 178, 216, 0.82);
+}
+
+.holo-card.is-hero-zoom[data-rarity="phantom"],
+.holo-card.is-spotlight[data-rarity="phantom"],
+.holo-card.holo-card--optical.is-hero-zoom[data-rarity="phantom"],
+.holo-card.holo-card--optical.is-spotlight[data-rarity="phantom"] {
+  box-shadow:
+    0 30px 72px rgba(0, 0, 0, 0.9),
+    0 0 38px rgba(201, 164, 92, 0.68),
+    0 0 76px rgba(127, 209, 193, 0.42),
+    0 0 112px rgba(127, 178, 216, 0.24),
+    inset 0 2px 0 rgba(243, 234, 214, 0.94),
+    inset 0 0 0 2.2px rgba(226, 194, 128, 0.92);
+  animation: holoHeroCelebrationGold 2.2s ease-in-out infinite;
+}
+
+.holo-card.is-hero-zoom[data-rarity="legendary"],
+.holo-card.is-spotlight[data-rarity="legendary"],
+.holo-card.holo-card--optical.is-hero-zoom[data-rarity="legendary"],
+.holo-card.holo-card--optical.is-spotlight[data-rarity="legendary"] {
+  box-shadow:
+    0 32px 78px rgba(0, 0, 0, 0.92),
+    0 0 44px rgba(226, 194, 128, 0.86),
+    0 0 86px rgba(216, 134, 62, 0.48),
+    0 0 128px rgba(127, 209, 193, 0.34),
+    inset 0 2px 0 #f3ead6,
+    inset 0 0 0 2.4px rgba(243, 234, 214, 0.96);
+  animation: holoHeroCelebrationSovereign 2s ease-in-out infinite;
+}
+
+.holo-card.is-hero-zoom .holo-etch-layer,
+.holo-card.is-spotlight .holo-etch-layer {
+  opacity: 0.72;
+}
+
+.holo-card.is-hero-zoom[data-rarity="legendary"] .holo-etch-layer,
+.holo-card.is-spotlight[data-rarity="legendary"] .holo-etch-layer {
+  opacity: 0.82;
+}
+
+.holo-card.is-hero-zoom .holo-glitter-a,
+.holo-card.is-spotlight .holo-glitter-a {
+  opacity: 0.56;
+}
+
+.holo-card.is-hero-zoom .holo-glitter-b,
+.holo-card.is-spotlight .holo-glitter-b {
+  opacity: 0.46;
+}
+
+.holo-card.is-hero-zoom .holo-glare-spot,
+.holo-card.is-spotlight .holo-glare-spot {
+  opacity: 0.4;
+}
+
+.holo-card.is-hero-zoom .holo-edge-bevel,
+.holo-card.is-spotlight .holo-edge-bevel {
+  box-shadow:
+    inset 0 2px 0 rgba(243, 234, 214, 0.96),
+    inset 0 0 16px rgba(226, 194, 128, 0.42),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.68);
+}
+
+/* --------------------------------------------------------------------------
+   9. Keyframes & Reduced-Motion Compliance
+   -------------------------------------------------------------------------- */
+
+@keyframes holoAmbientPrismDrift {
+  0%,
+  100% {
+    transform: translate3d(-3.5%, -2.5%, 0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translate3d(3.5%, 2.5%, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes holoSovereignStarAura {
+  0%,
+  100% {
+    box-shadow:
+      0 22px 50px rgba(201, 164, 92, 0.42),
+      0 0 22px rgba(226, 194, 128, 0.46),
+      0 0 38px rgba(127, 209, 193, 0.22),
+      inset 0 0 0 2px rgba(243, 234, 214, 0.88);
+  }
+  50% {
+    box-shadow:
+      0 24px 56px rgba(226, 194, 128, 0.58),
+      0 0 32px rgba(243, 234, 214, 0.72),
+      0 0 52px rgba(216, 134, 62, 0.36),
+      inset 0 0 0 2px rgba(243, 234, 214, 0.98);
+  }
+}
+
+@keyframes holoHeroCelebrationPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 28px 66px rgba(0, 0, 0, 0.88),
+      0 0 28px rgba(127, 178, 216, 0.44),
+      0 0 56px rgba(201, 164, 92, 0.3),
+      inset 0 2px 0 rgba(243, 234, 214, 0.86),
+      inset 0 0 0 2px rgba(226, 194, 128, 0.76);
+  }
+  50% {
+    box-shadow:
+      0 32px 74px rgba(0, 0, 0, 0.9),
+      0 0 40px rgba(127, 178, 216, 0.64),
+      0 0 78px rgba(226, 194, 128, 0.46),
+      inset 0 2px 0 #f3ead6,
+      inset 0 0 0 2.2px rgba(243, 234, 214, 0.94);
+  }
+}
+
+@keyframes holoHeroCelebrationGold {
+  0%,
+  100% {
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.9),
+      0 0 34px rgba(201, 164, 92, 0.62),
+      0 0 68px rgba(127, 209, 193, 0.38),
+      0 0 100px rgba(127, 178, 216, 0.24),
+      inset 0 2px 0 rgba(243, 234, 214, 0.92),
+      inset 0 0 0 2.2px rgba(226, 194, 128, 0.88);
+  }
+  50% {
+    box-shadow:
+      0 34px 80px rgba(0, 0, 0, 0.92),
+      0 0 48px rgba(226, 194, 128, 0.86),
+      0 0 92px rgba(127, 209, 193, 0.54),
+      0 0 128px rgba(127, 178, 216, 0.34),
+      inset 0 2px 0 #f3ead6,
+      inset 0 0 0 2.4px #f3ead6;
+  }
+}
+
+@keyframes holoHeroCelebrationSovereign {
+  0%,
+  100% {
+    box-shadow:
+      0 32px 76px rgba(0, 0, 0, 0.92),
+      0 0 40px rgba(226, 194, 128, 0.78),
+      0 0 78px rgba(216, 134, 62, 0.44),
+      0 0 116px rgba(127, 209, 193, 0.32),
+      inset 0 2px 0 #f3ead6,
+      inset 0 0 0 2.4px rgba(243, 234, 214, 0.94);
+  }
+  50% {
+    box-shadow:
+      0 36px 86px rgba(0, 0, 0, 0.94),
+      0 0 56px rgba(243, 234, 214, 0.96),
+      0 0 104px rgba(216, 134, 62, 0.62),
+      0 0 148px rgba(127, 209, 193, 0.46),
+      inset 0 2px 0 #f3ead6,
+      inset 0 0 0 2.6px #f3ead6;
+  }
+}
+
+html[data-reduced-motion="true"] .holo-card[data-star="3"],
+html[data-reduced-motion="true"] .holo-card.holo-card--optical[data-star="3"],
+html[data-reduced-motion="true"] .holo-card.is-hero-zoom,
+html[data-reduced-motion="true"] .holo-card.is-spotlight,
+html[data-reduced-motion="true"] .holo-card.holo-card--optical.is-hero-zoom,
+html[data-reduced-motion="true"] .holo-card.holo-card--optical.is-spotlight,
+html[data-reduced-motion="true"] .holo-card.holo-card--optical.is-hero-zoom[data-rarity],
+html[data-reduced-motion="true"] .holo-card.holo-card--optical.is-spotlight[data-rarity],
+html[data-reduced-motion="true"] .holo-card:not(.is-tilting)[data-rarity="phantom"] .holo-etch-layer,
+html[data-reduced-motion="true"] .holo-card:not(.is-tilting)[data-rarity="legendary"] .holo-etch-layer {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card[data-star="3"],
+  .holo-card.holo-card--optical[data-star="3"],
+  .holo-card.is-hero-zoom,
+  .holo-card.is-spotlight,
+  .holo-card.holo-card--optical.is-hero-zoom,
+  .holo-card.holo-card--optical.is-spotlight,
+  .holo-card.holo-card--optical.is-hero-zoom[data-rarity],
+  .holo-card.holo-card--optical.is-spotlight[data-rarity],
+  .holo-card:not(.is-tilting)[data-rarity="phantom"] .holo-etch-layer,
+  .holo-card:not(.is-tilting)[data-rarity="legendary"] .holo-etch-layer {
+    animation: none;
+  }
+}

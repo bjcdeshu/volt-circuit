@@ -1,0 +1,30 @@
+{
+  "en": {
+    "appTitle": "VOLT CIRCUIT",
+    "tagline": "Rip 3D holographic wafer caskets, wire a 4-slot series circuit, press your luck in the storm cloud, and clear the Tier-4 Overclock.",
+    "modeDaily": "Daily Pulse Trial",
+    "modeFree": "Free Overclock",
+    "leaderboard": "Overclock Leaderboard",
+    "workshop": "Card Foundry",
+    "binder": "Pilot Roster & Vault",
+    "copyReport": "Copy Run Report",
+    "copied": "Run report copied to clipboard!",
+    "skipDraft": "Keep Circuit · Tune Capacitor (+180 Score)",
+    "sandboxConnected": "Online Relay Active · Profile synced",
+    "localPreview": "Standalone Arcade · Switch pilot callsigns & daily seeds freely"
+  },
+  "zh_CN": {
+    "appTitle": "VOLT CIRCUIT · 高压回路",
+    "tagline": "撕开 3D 全息晶圆卡匣，排布四槽串联电路，引雷过阵冲破四阶超频。",
+    "modeDaily": "今日天象试炼",
+    "modeFree": "自在超频",
+    "leaderboard": "超频荣耀榜",
+    "workshop": "卡牌工坊",
+    "binder": "牌手名录与典藏库",
+    "copyReport": "复制战报",
+    "copied": "已复制战报到剪贴板！",
+    "skipDraft": "不换槽 · 静心调谐 (+180 分)",
+    "sandboxConnected": "联机中继已连通 · 档案已同步",
+    "localPreview": "独立单机模式 · 可随时切换牌手身份与今日种子"
+  }
+}
